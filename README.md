@@ -1,4 +1,4 @@
-# ChatBI · 经营分析工作台
+# ChatBI · 可信智能问数与数据分析 Agent
 
 面向 Olist 电商历史数据的单用户分析应用。React、TypeScript、Tailwind CSS 和 ECharts 提供六个工作页面，FastAPI 负责同源静态托管、只读查询、问数和归档。业务引擎沿用 V6.5.4 的 `main-agent-fact-report-3`。
 
