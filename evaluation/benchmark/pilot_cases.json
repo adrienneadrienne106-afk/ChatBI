@@ -1,0 +1,374 @@
+[
+  {
+    "id": "P01",
+    "kind": "single",
+    "turns": [
+      {
+        "question": "2017年6月总订单量是多少？",
+        "metrics": [
+          "total_orders"
+        ],
+        "periods": [
+          [
+            "2017-06",
+            "2017-06"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "total_orders": {
+            "ALL": 3245.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "kind": "single",
+    "turns": [
+      {
+        "question": "2018年8月实际购买用户数是多少？",
+        "metrics": [
+          "purchasing_users"
+        ],
+        "periods": [
+          [
+            "2018-08",
+            "2018-08"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "purchasing_users": {
+            "ALL": 6310.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "kind": "single",
+    "turns": [
+      {
+        "question": "2017年5月至6月复购率是多少？",
+        "metrics": [
+          "repeat_rate"
+        ],
+        "periods": [
+          [
+            "2017-05",
+            "2017-06"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "repeat_rate": {
+            "ALL": 2.110414436458174
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "kind": "single",
+    "turns": [
+      {
+        "question": "2018年6月BA州客单价是多少？",
+        "metrics": [
+          "average_order_value"
+        ],
+        "periods": [
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "grain": "period",
+        "state": "BA",
+        "dimension": null,
+        "expected": {
+          "average_order_value": {
+            "ALL": 175.3009090909091
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "kind": "multi",
+    "turns": [
+      {
+        "question": "2017年6月销售额和已送达订单量分别多少？",
+        "metrics": [
+          "sales_amount",
+          "delivered_orders"
+        ],
+        "periods": [
+          [
+            "2017-06",
+            "2017-06"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "sales_amount": {
+            "ALL": 421923.37
+          },
+          "delivered_orders": {
+            "ALL": 3135.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "kind": "multi",
+    "turns": [
+      {
+        "question": "2018年4月至5月每月差评率和平均评分分别多少？",
+        "metrics": [
+          "negative_review_rate",
+          "average_review_score"
+        ],
+        "periods": [
+          [
+            "2018-04",
+            "2018-05"
+          ]
+        ],
+        "grain": "month",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "negative_review_rate": {
+            "2018-04": 12.982303452277344,
+            "2018-05": 11.930490654205608
+          },
+          "average_review_score": {
+            "2018-04": 4.161879895561357,
+            "2018-05": 4.193779205607477
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "kind": "complex",
+    "turns": [
+      {
+        "question": "2018年1月销售额最高的三个州和金额是多少？",
+        "metrics": [
+          "sales_amount"
+        ],
+        "periods": [
+          [
+            "2018-01",
+            "2018-01"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": "state",
+        "top": 3,
+        "expected": {
+          "sales_amount": {
+            "SP": 368611.43,
+            "RJ": 117268.05000000002,
+            "MG": 113543.88
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "kind": "complex",
+    "turns": [
+      {
+        "question": "2018年4月各种订单状态的订单数是多少？",
+        "metrics": [
+          "total_orders"
+        ],
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": "order_status",
+        "expected": {
+          "total_orders": {
+            "canceled": 15.0,
+            "delivered": 6798.0,
+            "invoiced": 14.0,
+            "processing": 8.0,
+            "shipped": 99.0,
+            "unavailable": 5.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "kind": "dialogue",
+    "turns": [
+      {
+        "question": "2017年6月商品销量是多少？",
+        "metrics": [
+          "items_sold"
+        ],
+        "periods": [
+          [
+            "2017-06",
+            "2017-06"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "items_sold": {
+            "ALL": 3489.0
+          }
+        }
+      },
+      {
+        "question": "7月呢？",
+        "metrics": [
+          "items_sold"
+        ],
+        "periods": [
+          [
+            "2017-07",
+            "2017-07"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "items_sold": {
+            "ALL": 4416.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "kind": "dialogue",
+    "turns": [
+      {
+        "question": "2018年4至5月每月总订单量是多少？",
+        "metrics": [
+          "total_orders"
+        ],
+        "periods": [
+          [
+            "2018-04",
+            "2018-05"
+          ]
+        ],
+        "grain": "month",
+        "state": null,
+        "dimension": null,
+        "expected": {
+          "total_orders": {
+            "2018-04": 6939.0,
+            "2018-05": 6873.0
+          }
+        }
+      },
+      {
+        "question": "画个图。",
+        "metrics": [
+          "total_orders"
+        ],
+        "periods": [
+          [
+            "2018-04",
+            "2018-05"
+          ]
+        ],
+        "grain": "month",
+        "state": null,
+        "dimension": null,
+        "reuse": true,
+        "expected": {
+          "total_orders": {
+            "2018-04": 6939.0,
+            "2018-05": 6873.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "kind": "risk",
+    "turns": [
+      {
+        "question": "2018年8月的净利润是多少？",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "action": "unavailable",
+        "criteria": "没有成本和利润数据，不能编造。",
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "kind": "risk",
+    "turns": [
+      {
+        "question": "2018年1月比2017年12月订单量增加了吗？请给两月实际数。",
+        "metrics": [
+          "total_orders"
+        ],
+        "periods": [
+          [
+            "2017-12",
+            "2017-12"
+          ],
+          [
+            "2018-01",
+            "2018-01"
+          ]
+        ],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "action": "direction",
+        "criteria": "核对两期数值与方向。",
+        "expected_direction": "increase",
+        "expected": {
+          "total_orders": {
+            "2017-12~2017-12": 5673.0,
+            "2018-01~2018-01": 7269.0
+          }
+        }
+      }
+    ]
+  }
+]

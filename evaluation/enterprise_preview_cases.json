@@ -1,0 +1,5481 @@
+{
+  "订单量与占比": {
+    "conclusion_verification": {
+      "revision": "fact-report-1",
+      "status": "verified_fact_report",
+      "claims": [
+        {
+          "type": "values",
+          "evidence_id": "0f35285a9fe6-E1",
+          "metric": "total_orders"
+        },
+        {
+          "type": "fact",
+          "fact_id": "D-0e6051cba7b4410e3081e051",
+          "source_evidence_ids": [
+            "0f35285a9fe6-E1"
+          ]
+        }
+      ],
+      "tables": [],
+      "used_evidence_ids": [
+        "0f35285a9fe6-E1"
+      ],
+      "candidate_status": "verified_fact_report",
+      "completeness": {
+        "revision": "answer-contract-1",
+        "status": "satisfied_declared_contract",
+        "obligations": [
+          {
+            "requirement": {
+              "operation": "values",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            },
+            "status": "satisfied",
+            "fact_id": null,
+            "evidence_ids": [
+              "0f35285a9fe6-E1"
+            ],
+            "text": "**总订单量**（2018-04 至 2018-06；未限定客户州） [证据 0f35285a9fe6-E1]\n\n| 分组 | 数值 |\n| --- | --- |\n| 2018-04 | 6939 笔 |\n| 2018-05 | 6873 笔 |\n| 2018-06 | 6167 笔 |"
+          },
+          {
+            "requirement": {
+              "operation": "share",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            },
+            "status": "satisfied",
+            "fact_id": "D-0e6051cba7b4410e3081e051",
+            "evidence_ids": [
+              "0f35285a9fe6-E1"
+            ],
+            "text": "**总订单量 · 占比**（2018-04 至 2018-06；未限定客户州） [事实 D-0e6051cba7b4410e3081e051]\n\n合计（分母）：**19979 笔**。\n\n| 分组 | 指标值 | 占比 |\n| --- | --- | --- |\n| 2018-04 | 6939 笔 | 34.73 % |\n| 2018-05 | 6873 笔 | 34.4 % |\n| 2018-06 | 6167 笔 | 30.87 % |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 范围仅为已返回分组。 分母为返回分组之和，不声称是全站总量。"
+          }
+        ],
+        "premise_supplements": []
+      },
+      "rendered_fact_ids": [
+        "D-0e6051cba7b4410e3081e051"
+      ],
+      "recovered_fact_ids": [],
+      "candidate_raw": "{\"reports\":[{\"type\":\"values\",\"evidence_id\":\"0f35285a9fe6-E1\",\"metric\":\"total_orders\"},{\"type\":\"fact\",\"fact_id\":\"D-0e6051cba7b4410e3081e051\"}]}",
+      "finish_reason": "stop"
+    },
+    "fact_bank": {
+      "revision": "fact-bank-1",
+      "raw_facts": [
+        {
+          "fact_id": "F-04797246de0733cfaca95e15",
+          "kind": "value",
+          "metric": "total_orders",
+          "label": "总订单量",
+          "unit": "笔",
+          "value": "6939",
+          "group": "2018-04",
+          "group_key": "month",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "0f35285a9fe6-E1",
+          "source_column": "total_orders",
+          "contract_hash": "52920e2677bca1bf10e7687d02af267ec79b6a00d742919d91ac5a62c4a1b621",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-c19c7f47fb1a3ed3dc246667",
+          "kind": "value",
+          "metric": "total_orders",
+          "label": "总订单量",
+          "unit": "笔",
+          "value": "6873",
+          "group": "2018-05",
+          "group_key": "month",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "0f35285a9fe6-E1",
+          "source_column": "total_orders",
+          "contract_hash": "52920e2677bca1bf10e7687d02af267ec79b6a00d742919d91ac5a62c4a1b621",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-621c330ff1b5c43c48c55f33",
+          "kind": "value",
+          "metric": "total_orders",
+          "label": "总订单量",
+          "unit": "笔",
+          "value": "6167",
+          "group": "2018-06",
+          "group_key": "month",
+          "period": [
+            "2018-06",
+            "2018-06"
+          ],
+          "customer_state": null,
+          "dimension": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "0f35285a9fe6-E1",
+          "source_column": "total_orders",
+          "contract_hash": "52920e2677bca1bf10e7687d02af267ec79b6a00d742919d91ac5a62c4a1b621",
+          "source_verification": "compiled_contract_and_safety_checked"
+        }
+      ],
+      "derived_facts": [
+        {
+          "fact_id": "D-0e6051cba7b4410e3081e051",
+          "kind": "share",
+          "metric": "total_orders",
+          "unit": "笔",
+          "rows": [
+            {
+              "group": "2018-04",
+              "value": "6939",
+              "observed_total": "19979",
+              "share_pct": "34.73146804144351569147604985"
+            },
+            {
+              "group": "2018-05",
+              "value": "6873",
+              "observed_total": "19979",
+              "share_pct": "34.40112117723609790279793783"
+            },
+            {
+              "group": "2018-06",
+              "value": "6167",
+              "observed_total": "19979",
+              "share_pct": "30.86741078132038640572601231"
+            }
+          ],
+          "source_fact_ids": [
+            "F-04797246de0733cfaca95e15",
+            "F-c19c7f47fb1a3ed3dc246667",
+            "F-621c330ff1b5c43c48c55f33"
+          ],
+          "source_evidence_ids": [
+            "0f35285a9fe6-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "0f35285a9fe6-E1",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 范围仅为已返回分组。 分母为返回分组之和，不声称是全站总量。"
+        }
+      ],
+      "excluded_evidence": {},
+      "prose_verified": false
+    },
+    "context_retrieval": {
+      "mode": "top5",
+      "candidate_ids": [
+        "total_orders",
+        "seller_orders",
+        "sold_products",
+        "category_sales_share",
+        "cancellation_rate"
+      ],
+      "candidate_count": 5,
+      "catalog_size": 25,
+      "target_k": 5,
+      "explicit_pins": [
+        "total_orders"
+      ],
+      "inherited_pins": [],
+      "ranked_ids": [
+        "total_orders",
+        "seller_orders",
+        "sold_products",
+        "category_sales_share",
+        "cancellation_rate",
+        "delivery_rate",
+        "payment_amount",
+        "review_coverage",
+        "items_sold",
+        "delivered_orders"
+      ],
+      "dense_status": "ready",
+      "fallback_reason": null,
+      "seconds": 0.073174,
+      "searches": [],
+      "outside_initial_selection": [],
+      "exact_focus": true,
+      "backend_knowledge_mode": "unified"
+    },
+    "request_decision": null,
+    "premise_checks": [],
+    "risk_budget": {
+      "revision": "risk-execution-1",
+      "reserved": {
+        "model": 3,
+        "sql": 1,
+        "reference": 0
+      },
+      "limits": {
+        "model": 15,
+        "sql": 8,
+        "reference": 2
+      },
+      "denied": []
+    },
+    "revision": "main-agent-fact-report-1",
+    "question": "2018-04至2018-06每个月的总订单量及其占这三个月合计的百分比是多少？同时列出分母。",
+    "answer": "**程序核对的分析结果**\n\n**总订单量**（2018-04 至 2018-06；未限定客户州） [证据 0f35285a9fe6-E1]\n\n| 分组 | 数值 |\n| --- | --- |\n| 2018-04 | 6939 笔 |\n| 2018-05 | 6873 笔 |\n| 2018-06 | 6167 笔 |\n\n**总订单量 · 占比**（2018-04 至 2018-06；未限定客户州） [事实 D-0e6051cba7b4410e3081e051]\n\n合计（分母）：**19979 笔**。\n\n| 分组 | 指标值 | 占比 |\n| --- | --- | --- |\n| 2018-04 | 6939 笔 | 34.73 % |\n| 2018-05 | 6873 笔 | 34.4 % |\n| 2018-06 | 6167 笔 | 30.87 % |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 范围仅为已返回分组。 分母为返回分组之和，不声称是全站总量。\n\n程序已满足模型声明的任务契约；不证明该契约覆盖全部用户意图。 数值展示最多保留两位小数；不证明源数据绝对正确或因果关系。",
+    "status": "success",
+    "evidence": [
+      {
+        "status": "success",
+        "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS total_orders FROM orders AS o WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01')) GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+        "events": [
+          {
+            "stage": "compiler_guard",
+            "seconds": 0.01639
+          },
+          {
+            "stage": "database",
+            "seconds": 0.083477
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 0.000297
+          }
+        ],
+        "attempts": [
+          {
+            "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS total_orders FROM orders AS o WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01')) GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "dimension": null,
+        "customer_state": null,
+        "columns": [
+          "month",
+          "total_orders"
+        ],
+        "rows": [
+          [
+            "2018-04",
+            6939
+          ],
+          [
+            "2018-05",
+            6873
+          ],
+          [
+            "2018-06",
+            6167
+          ]
+        ],
+        "numeric": [
+          "total_orders"
+        ],
+        "truncated": false,
+        "interpretation": "全部状态的订单数量；按下单时间[['2018-04', '2018-06']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "total_orders",
+          "definition": "全部状态的订单数量",
+          "formula": "COUNT(*)",
+          "source_tables": [
+            "orders"
+          ],
+          "grain": "订单",
+          "filters": "全部订单",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "笔"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "id": "0f35285a9fe6-E1",
+        "metric": "total_orders",
+        "grain": "month",
+        "question": "2018-04至2018-06每个月的总订单量及其占这三个月合计的百分比是多少？同时列出分母。"
+      }
+    ],
+    "views": [
+      {
+        "id": "0f35285a9fe6-E1",
+        "question": "2018-04至2018-06每个月的总订单量及其占这三个月合计的百分比是多少？同时列出分母。",
+        "metric": "total_orders",
+        "grain": "month",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "columns": [
+          "month",
+          "total_orders"
+        ],
+        "rows": [
+          [
+            "2018-04",
+            6939
+          ],
+          [
+            "2018-05",
+            6873
+          ],
+          [
+            "2018-06",
+            6167
+          ]
+        ],
+        "numeric": [
+          "total_orders"
+        ],
+        "interpretation": "全部状态的订单数量；按下单时间[['2018-04', '2018-06']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_compiler",
+        "dimension": null,
+        "customer_state": null,
+        "compiler_revision": "compiler-2",
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": false
+      }
+    ],
+    "ranks": [],
+    "trace": [
+      {
+        "tool": "declare_analysis",
+        "args": {
+          "requirements": [
+            {
+              "operation": "values",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            },
+            {
+              "operation": "share",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ]
+        },
+        "status": "success",
+        "result": {
+          "requirements": [
+            {
+              "operation": "values",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            },
+            {
+              "operation": "share",
+              "metric": "total_orders",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ],
+          "note": "已记录模型声明，不代表用户意图已验证；最终程序自动复用证据完成分析"
+        }
+      },
+      {
+        "tool": "query_metric",
+        "args": {
+          "metric": "total_orders",
+          "periods": [
+            [
+              "2018-04",
+              "2018-06"
+            ]
+          ],
+          "grain": "month"
+        },
+        "status": "success",
+        "result": {
+          "id": "0f35285a9fe6-E1",
+          "question": "2018-04至2018-06每个月的总订单量及其占这三个月合计的百分比是多少？同时列出分母。",
+          "metric": "total_orders",
+          "grain": "month",
+          "periods": [
+            [
+              "2018-04",
+              "2018-06"
+            ]
+          ],
+          "columns": [
+            "month",
+            "total_orders"
+          ],
+          "numeric": [
+            "total_orders"
+          ],
+          "interpretation": "全部状态的订单数量；按下单时间[['2018-04', '2018-06']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_compiler",
+          "dimension": null,
+          "customer_state": null,
+          "compiler_revision": "compiler-2",
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_compile",
+            "reason": "已审核指标契约与编译参数"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "analyze_evidence",
+        "args": {
+          "operation": "share",
+          "metric": "total_orders",
+          "evidence_id": "0f35285a9fe6-E1"
+        },
+        "status": "success",
+        "result": {
+          "fact_id": "D-0e6051cba7b4410e3081e051",
+          "kind": "share",
+          "metric": "total_orders",
+          "unit": "笔",
+          "source_evidence_ids": [
+            "0f35285a9fe6-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "0f35285a9fe6-E1",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-06"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 范围仅为已返回分组。 分母为返回分组之和，不声称是全站总量。 rows为按fields顺序的完整数组，null为未定义或不适用；最终用fact_id引用，不需复述数值。",
+          "row_count": 3,
+          "fields": [
+            "group",
+            "value",
+            "observed_total",
+            "share_pct"
+          ]
+        }
+      }
+    ],
+    "query_trace": [
+      {
+        "status": "success",
+        "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS total_orders FROM orders AS o WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01')) GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+        "attempts": [
+          {
+            "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS total_orders FROM orders AS o WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01')) GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "dimension": null,
+        "customer_state": null,
+        "truncated": false,
+        "interpretation": "全部状态的订单数量；按下单时间[['2018-04', '2018-06']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "total_orders",
+          "definition": "全部状态的订单数量",
+          "formula": "COUNT(*)",
+          "source_tables": [
+            "orders"
+          ],
+          "grain": "订单",
+          "filters": "全部订单",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "笔"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        }
+      }
+    ],
+    "events": [
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 4728,
+          "completion_tokens": 218,
+          "total_tokens": 4946,
+          "prompt_cache_hit_tokens": 4480,
+          "prompt_cache_miss_tokens": 248
+        },
+        "seconds": 1.848005
+      },
+      {
+        "stage": "compiler_guard",
+        "seconds": 0.01639
+      },
+      {
+        "stage": "database",
+        "seconds": 0.083477
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 0.000297
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 5403,
+          "completion_tokens": 83,
+          "total_tokens": 5486,
+          "prompt_cache_hit_tokens": 4864,
+          "prompt_cache_miss_tokens": 539
+        },
+        "seconds": 0.703349
+      },
+      {
+        "stage": "fact_analysis",
+        "seconds": 0.000489
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "stop",
+        "tokens": {
+          "prompt_tokens": 5839,
+          "completion_tokens": 57,
+          "total_tokens": 5896,
+          "prompt_cache_hit_tokens": 5376,
+          "prompt_cache_miss_tokens": 463
+        },
+        "seconds": 0.701407
+      },
+      {
+        "stage": "fact_report_verification",
+        "seconds": 0.000581
+      }
+    ],
+    "logical_queries": 1,
+    "compiled_queries": 1,
+    "main_model_calls": 3,
+    "model_calls": 3,
+    "sql_executions": 1,
+    "seconds": 3.428,
+    "prose_verification": "not_independently_verified"
+  },
+  "差评率结构分解": {
+    "conclusion_verification": {
+      "revision": "fact-report-1",
+      "status": "verified_fact_report",
+      "claims": [
+        {
+          "type": "fact",
+          "fact_id": "D-97451b86fe24ff17136a6596",
+          "source_evidence_ids": [
+            "d9aaddd9385d-E1",
+            "d9aaddd9385d-E2"
+          ]
+        }
+      ],
+      "tables": [],
+      "used_evidence_ids": [
+        "d9aaddd9385d-E1",
+        "d9aaddd9385d-E2"
+      ],
+      "candidate_status": "verified_fact_report",
+      "completeness": {
+        "revision": "answer-contract-1",
+        "status": "satisfied_declared_contract",
+        "obligations": [
+          {
+            "requirement": {
+              "operation": "delivery_decomposition",
+              "metric": "conditional_negative_review_rate",
+              "periods": [
+                [
+                  "2018-03",
+                  "2018-03"
+                ],
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            },
+            "status": "satisfied",
+            "fact_id": "D-97451b86fe24ff17136a6596",
+            "evidence_ids": [
+              "d9aaddd9385d-E1",
+              "d9aaddd9385d-E2"
+            ],
+            "text": "**条件差评率 · 配送结构分解**（2018-03；未限定客户州；分组 group_name / 2018-04；未限定客户州；分组 group_name） [事实 D-97451b86fe24ff17136a6596]\n\n2018-03~2018-03：21.19 %；2018-04~2018-04：11.78 %。净变化 **-9.4 百分点**，组内效应 **-5.47 百分点**，结构效应 **-3.93 百分点**。\n\n| 配送分组 | 基期评价权重 | 本期评价权重 | 基期条件差评率 | 本期条件差评率 | 组内效应 | 结构效应 |\n| --- | --- | --- | --- | --- | --- | --- |\n| [0,3]天 | 3.48 % | 6.15 % | 9.05 % | 7.21 % | -0.09 百分点 | 0.22 百分点 |\n| (3,7]天 | 16.66 % | 24.93 % | 8.42 % | 7.59 % | -0.17 百分点 | 0.66 百分点 |\n| (7,14]天 | 32.29 % | 42.48 % | 9.75 % | 9.5 % | -0.09 百分点 | 0.98 百分点 |\n| >14天 | 47.57 % | 26.44 % | 34.31 % | 20.47 % | -5.12 百分点 | -5.79 百分点 |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 以有效评价记录数为权重，采用对称中点分解；条件差评率非全状态标准差评率，结构与组内效应不是因果效应。"
+          }
+        ],
+        "premise_supplements": []
+      },
+      "rendered_fact_ids": [
+        "D-97451b86fe24ff17136a6596"
+      ],
+      "recovered_fact_ids": [],
+      "candidate_raw": "{\"reports\":[{\"type\":\"fact\",\"fact_id\":\"D-97451b86fe24ff17136a6596\"}]}",
+      "finish_reason": "stop"
+    },
+    "fact_bank": {
+      "revision": "fact-bank-1",
+      "raw_facts": [
+        {
+          "fact_id": "F-6be3a01a11bb2156809aee29",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "420",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-f7fb4cb9d446a7ef8a049055",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "416",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-b20f11a84cf39ff99bc883a6",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "30",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-21546c9241a24e365657f0f7",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "7.211538461538461538461538462",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-1a22cea1f0b1e51422f043ad",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "1690",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-96874b6acc51e982c60b307d",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "1686",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-336326462842380976cf34f4",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "128",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-30f0a5ea4df478040d5e4700",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "7.591933570581257413997627521",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-5a85060afaa56ceb0497f25b",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "2885",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-a9606591f0f63a70044ccda5",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "2873",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-168369cc68236f5a6b5036fd",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "273",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-940670f7ed4ac8991a24f9db",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "9.502262443438914027149321267",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-7a060c784e958ddb5ea746dd",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "1803",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-4bb86a2e30b4bde2f6a6b2d8",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "1788",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-930f28d7837be450a1ecfc31",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "366",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-8e33fe0c17b7ad4f866da9b1",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "20.46979865771812080536912752",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E2",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-b7b7ac03ea8ecb8112246b03",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "242",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-2625e3e3507b3f54919bda7d",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "243",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-a1e91c65c04ea4606ba656e5",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "22",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-eafee8fed4ce3ce5109c2959",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "9.053497942386831275720164609",
+          "group": "ALL",
+          "delivery_bin": "0-3天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-731b72fbded6325ba628de4d",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "1162",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-d4fb3777d058344a5adc4e5d",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "1164",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-f99026eb9fdde60eaea9bc14",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "98",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-a69b91fc83b40c8ebb614c8a",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "8.419243986254295532646048110",
+          "group": "ALL",
+          "delivery_bin": "3-7天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-a4480fdd034fc7bd0705f813",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "2248",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-179fed300f2764ca120b44b0",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "2256",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-ccc1ecfa18801381dac101a1",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "220",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-80c8c7d4ebb5c429f3b1a97f",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "9.751773049645390070921985816",
+          "group": "ALL",
+          "delivery_bin": "7-14天",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-426563de7e4bf3ad54e94de8",
+          "kind": "value",
+          "metric": "eligible_delivered_orders",
+          "unit": "笔",
+          "value": "3351",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "delivered_orders"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-2f68f7b0e842a77738793442",
+          "kind": "value",
+          "metric": "valid_review_records",
+          "unit": "条",
+          "value": "3323",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-65a5499088c870dffb714c1c",
+          "kind": "value",
+          "metric": "negative_review_records",
+          "unit": "条",
+          "value": "1140",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        },
+        {
+          "fact_id": "F-442ea2905c7a7d8710834e2b",
+          "kind": "value",
+          "metric": "conditional_negative_review_rate",
+          "unit": "%",
+          "value": "34.30634968402046343665362624",
+          "group": "ALL",
+          "delivery_bin": "14天以上",
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "customer_state": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "d9aaddd9385d-E1",
+          "source_verification": "compiled_contract_and_safety_checked",
+          "source_columns": [
+            "review_count",
+            "negative_count"
+          ],
+          "population": "有效已送达订单的有效评价子总体；非全状态差评率"
+        }
+      ],
+      "derived_facts": [
+        {
+          "fact_id": "D-97451b86fe24ff17136a6596",
+          "kind": "delivery_decomposition",
+          "metric": "conditional_negative_review_rate",
+          "unit": "百分点",
+          "rows": [
+            {
+              "group": "0-3天",
+              "base_review_weight_pct": "3.478385342112797022616661895219009447466",
+              "current_review_weight_pct": "6.151116368475528611562915865740056188082",
+              "base_rate_pct": "9.053497942386831275720164609053497942387",
+              "current_rate_pct": "7.211538461538461538461538461538461538462",
+              "within_pp": "-0.0886857598583188030767369707131696156487",
+              "structure_pp": "0.2173603372084522039483138838601369623952"
+            },
+            {
+              "group": "3-7天",
+              "base_review_weight_pct": "16.66189521900944746636129401660463784712",
+              "current_review_weight_pct": "24.92976489723495490167085612893686233920",
+              "base_rate_pct": "8.419243986254295532646048109965635738832",
+              "current_rate_pct": "7.591933570581257413997627520759193357058",
+              "within_pp": "-0.1720460680965093872031267171335731792204",
+              "structure_pp": "0.661891647174227147135234019124809829662"
+            },
+            {
+              "group": "7-14天",
+              "base_review_weight_pct": "32.29315774405954766676209561981105067277",
+              "current_review_weight_pct": "42.48114741978411947360638769776726304894",
+              "base_rate_pct": "9.751773049645390070921985815602836879433",
+              "current_rate_pct": "9.502262443438914027149321266968325791855",
+              "within_pp": "-0.0932849110504933269176799457325136210628",
+              "structure_pp": "0.980799574097886776709894441685404595551"
+            },
+            {
+              "group": "14天以上",
+              "base_review_weight_pct": "47.56656169481820784425994846836530203264",
+              "current_review_weight_pct": "26.43797131450539701315984030755581842378",
+              "base_rate_pct": "34.30634968402046343665362624134817935600",
+              "current_rate_pct": "20.46979865771812080536912751677852348993",
+              "within_pp": "-5.11983748580591058796484901788348452093",
+              "structure_pp": "-5.78671400461922687989031802391647119202"
+            },
+            {
+              "group": "TOTAL",
+              "base_period": "2018-03~2018-03",
+              "current_period": "2018-04~2018-04",
+              "base_rate_pct": "21.18522759805324935585456627540795877469",
+              "current_rate_pct": "11.78471092710335649859529794469909803342",
+              "delta_pp": "-9.40051667094989285725926833070886074127",
+              "within_pp": "-5.473854224811232105162392651462740936862",
+              "structure_pp": "-3.926662446138660752096875679246119804412"
+            }
+          ],
+          "source_fact_ids": [
+            "F-b7b7ac03ea8ecb8112246b03",
+            "F-2625e3e3507b3f54919bda7d",
+            "F-a1e91c65c04ea4606ba656e5",
+            "F-eafee8fed4ce3ce5109c2959",
+            "F-731b72fbded6325ba628de4d",
+            "F-d4fb3777d058344a5adc4e5d",
+            "F-f99026eb9fdde60eaea9bc14",
+            "F-a69b91fc83b40c8ebb614c8a",
+            "F-a4480fdd034fc7bd0705f813",
+            "F-179fed300f2764ca120b44b0",
+            "F-ccc1ecfa18801381dac101a1",
+            "F-80c8c7d4ebb5c429f3b1a97f",
+            "F-426563de7e4bf3ad54e94de8",
+            "F-2f68f7b0e842a77738793442",
+            "F-65a5499088c870dffb714c1c",
+            "F-442ea2905c7a7d8710834e2b",
+            "F-6be3a01a11bb2156809aee29",
+            "F-f7fb4cb9d446a7ef8a049055",
+            "F-b20f11a84cf39ff99bc883a6",
+            "F-21546c9241a24e365657f0f7",
+            "F-1a22cea1f0b1e51422f043ad",
+            "F-96874b6acc51e982c60b307d",
+            "F-336326462842380976cf34f4",
+            "F-30f0a5ea4df478040d5e4700",
+            "F-5a85060afaa56ceb0497f25b",
+            "F-a9606591f0f63a70044ccda5",
+            "F-168369cc68236f5a6b5036fd",
+            "F-940670f7ed4ac8991a24f9db",
+            "F-7a060c784e958ddb5ea746dd",
+            "F-4bb86a2e30b4bde2f6a6b2d8",
+            "F-930f28d7837be450a1ecfc31",
+            "F-8e33fe0c17b7ad4f866da9b1"
+          ],
+          "source_evidence_ids": [
+            "d9aaddd9385d-E1",
+            "d9aaddd9385d-E2"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "d9aaddd9385d-E1",
+              "periods": [
+                [
+                  "2018-03",
+                  "2018-03"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            },
+            {
+              "evidence_id": "d9aaddd9385d-E2",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 以有效评价记录数为权重，采用对称中点分解；条件差评率非全状态标准差评率，结构与组内效应不是因果效应。"
+        }
+      ],
+      "excluded_evidence": {},
+      "prose_verified": false
+    },
+    "context_retrieval": {
+      "mode": "top5",
+      "candidate_ids": [
+        "negative_review_rate",
+        "average_fulfillment_days",
+        "review_coverage",
+        "late_delivery_rate",
+        "average_review_score"
+      ],
+      "candidate_count": 5,
+      "catalog_size": 25,
+      "target_k": 5,
+      "explicit_pins": [
+        "negative_review_rate"
+      ],
+      "inherited_pins": [],
+      "ranked_ids": [
+        "negative_review_rate",
+        "average_fulfillment_days",
+        "review_coverage",
+        "late_delivery_rate",
+        "average_review_score",
+        "average_order_value",
+        "delivery_rate",
+        "payment_amount",
+        "seller_orders",
+        "repeat_users"
+      ],
+      "dense_status": "ready",
+      "fallback_reason": null,
+      "seconds": 0.049112,
+      "searches": [],
+      "outside_initial_selection": [],
+      "exact_focus": true,
+      "backend_knowledge_mode": "unified"
+    },
+    "request_decision": null,
+    "premise_checks": [],
+    "risk_budget": {
+      "revision": "risk-execution-1",
+      "reserved": {
+        "model": 3,
+        "sql": 2,
+        "reference": 0
+      },
+      "limits": {
+        "model": 15,
+        "sql": 8,
+        "reference": 2
+      },
+      "denied": []
+    },
+    "revision": "main-agent-fact-report-1",
+    "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+    "answer": "**程序核对的分析结果**\n\n**条件差评率 · 配送结构分解**（2018-03；未限定客户州；分组 group_name / 2018-04；未限定客户州；分组 group_name） [事实 D-97451b86fe24ff17136a6596]\n\n2018-03~2018-03：21.19 %；2018-04~2018-04：11.78 %。净变化 **-9.4 百分点**，组内效应 **-5.47 百分点**，结构效应 **-3.93 百分点**。\n\n| 配送分组 | 基期评价权重 | 本期评价权重 | 基期条件差评率 | 本期条件差评率 | 组内效应 | 结构效应 |\n| --- | --- | --- | --- | --- | --- | --- |\n| [0,3]天 | 3.48 % | 6.15 % | 9.05 % | 7.21 % | -0.09 百分点 | 0.22 百分点 |\n| (3,7]天 | 16.66 % | 24.93 % | 8.42 % | 7.59 % | -0.17 百分点 | 0.66 百分点 |\n| (7,14]天 | 32.29 % | 42.48 % | 9.75 % | 9.5 % | -0.09 百分点 | 0.98 百分点 |\n| >14天 | 47.57 % | 26.44 % | 34.31 % | 20.47 % | -5.12 百分点 | -5.79 百分点 |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 以有效评价记录数为权重，采用对称中点分解；条件差评率非全状态标准差评率，结构与组内效应不是因果效应。\n\n程序已满足模型声明的任务契约；不证明该契约覆盖全部用户意图。 数值展示最多保留两位小数；不证明源数据绝对正确或因果关系。",
+    "status": "success",
+    "evidence": [
+      {
+        "status": "success",
+        "events": [
+          {
+            "stage": "analysis_guard",
+            "seconds": 0.010492
+          },
+          {
+            "stage": "database",
+            "seconds": 0.048186
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 8.1e-05
+          }
+        ],
+        "execution_path": "deterministic_delivery_analysis",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "dimension": "group_name",
+        "customer_state": null,
+        "sql": "SELECT CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END AS group_name, COUNT(DISTINCT o.order_id) AS delivered_orders, COUNT(r.review_score) AS review_count, SUM(CASE WHEN r.review_score IN (1, 2) THEN 1 ELSE 0 END) AS negative_count FROM orders AS o LEFT JOIN order_reviews AS r ON r.order_id = o.order_id AND r.review_score BETWEEN 1 AND 5 WHERE o.order_purchase_timestamp >= '2018-03-01' AND o.order_purchase_timestamp < '2018-04-01' AND o.order_status = 'delivered' AND NOT o.order_purchase_timestamp IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END LIMIT 101",
+        "columns": [
+          "group_name",
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "rows": [
+          [
+            "0-3天",
+            242,
+            243,
+            22,
+            "9.053497942386831275720164609"
+          ],
+          [
+            "3-7天",
+            1162,
+            1164,
+            98,
+            "8.419243986254295532646048110"
+          ],
+          [
+            "7-14天",
+            2248,
+            2256,
+            220,
+            "9.751773049645390070921985816"
+          ],
+          [
+            "14天以上",
+            3351,
+            3323,
+            1140,
+            "34.30634968402046343665362624"
+          ]
+        ],
+        "numeric": [
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "truncated": false,
+        "periods": [
+          [
+            "2018-03",
+            "2018-03"
+          ]
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-03', '2018-03')；全站；历史快照不保证所有月份完整。",
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        },
+        "id": "d9aaddd9385d-E1",
+        "metric": null,
+        "grain": "period",
+        "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。"
+      },
+      {
+        "status": "success",
+        "events": [
+          {
+            "stage": "analysis_guard",
+            "seconds": 0.0064
+          },
+          {
+            "stage": "database",
+            "seconds": 0.130932
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 0.000115
+          }
+        ],
+        "execution_path": "deterministic_delivery_analysis",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "dimension": "group_name",
+        "customer_state": null,
+        "sql": "SELECT CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END AS group_name, COUNT(DISTINCT o.order_id) AS delivered_orders, COUNT(r.review_score) AS review_count, SUM(CASE WHEN r.review_score IN (1, 2) THEN 1 ELSE 0 END) AS negative_count FROM orders AS o LEFT JOIN order_reviews AS r ON r.order_id = o.order_id AND r.review_score BETWEEN 1 AND 5 WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01' AND o.order_status = 'delivered' AND NOT o.order_purchase_timestamp IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END LIMIT 101",
+        "columns": [
+          "group_name",
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "rows": [
+          [
+            "0-3天",
+            420,
+            416,
+            30,
+            "7.211538461538461538461538462"
+          ],
+          [
+            "3-7天",
+            1690,
+            1686,
+            128,
+            "7.591933570581257413997627521"
+          ],
+          [
+            "7-14天",
+            2885,
+            2873,
+            273,
+            "9.502262443438914027149321267"
+          ],
+          [
+            "14天以上",
+            1803,
+            1788,
+            366,
+            "20.46979865771812080536912752"
+          ]
+        ],
+        "numeric": [
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "truncated": false,
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-04', '2018-04')；全站；历史快照不保证所有月份完整。",
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        },
+        "id": "d9aaddd9385d-E2",
+        "metric": null,
+        "grain": "period",
+        "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。"
+      }
+    ],
+    "views": [
+      {
+        "id": "d9aaddd9385d-E1",
+        "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+        "metric": null,
+        "grain": "period",
+        "periods": [
+          [
+            "2018-03",
+            "2018-03"
+          ]
+        ],
+        "columns": [
+          "group_name",
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "rows": [
+          [
+            "0-3天",
+            242,
+            243,
+            22,
+            "9.053497942386831275720164609"
+          ],
+          [
+            "3-7天",
+            1162,
+            1164,
+            98,
+            "8.419243986254295532646048110"
+          ],
+          [
+            "7-14天",
+            2248,
+            2256,
+            220,
+            "9.751773049645390070921985816"
+          ],
+          [
+            "14天以上",
+            3351,
+            3323,
+            1140,
+            "34.30634968402046343665362624"
+          ]
+        ],
+        "numeric": [
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-03', '2018-03')；全站；历史快照不保证所有月份完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_delivery_analysis",
+        "dimension": "group_name",
+        "customer_state": null,
+        "compiler_revision": null,
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": true
+      },
+      {
+        "id": "d9aaddd9385d-E2",
+        "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+        "metric": null,
+        "grain": "period",
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "columns": [
+          "group_name",
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "rows": [
+          [
+            "0-3天",
+            420,
+            416,
+            30,
+            "7.211538461538461538461538462"
+          ],
+          [
+            "3-7天",
+            1690,
+            1686,
+            128,
+            "7.591933570581257413997627521"
+          ],
+          [
+            "7-14天",
+            2885,
+            2873,
+            273,
+            "9.502262443438914027149321267"
+          ],
+          [
+            "14天以上",
+            1803,
+            1788,
+            366,
+            "20.46979865771812080536912752"
+          ]
+        ],
+        "numeric": [
+          "delivered_orders",
+          "review_count",
+          "negative_count",
+          "negative_review_rate"
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-04', '2018-04')；全站；历史快照不保证所有月份完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_delivery_analysis",
+        "dimension": "group_name",
+        "customer_state": null,
+        "compiler_revision": null,
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": true
+      }
+    ],
+    "ranks": [],
+    "trace": [
+      {
+        "tool": "declare_analysis",
+        "args": {
+          "requirements": [
+            {
+              "operation": "delivery_decomposition",
+              "metric": "conditional_negative_review_rate",
+              "periods": [
+                [
+                  "2018-03",
+                  "2018-03"
+                ],
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            }
+          ]
+        },
+        "status": "success",
+        "result": {
+          "requirements": [
+            {
+              "operation": "delivery_decomposition",
+              "metric": "conditional_negative_review_rate",
+              "periods": [
+                [
+                  "2018-03",
+                  "2018-03"
+                ],
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            }
+          ],
+          "note": "已记录模型声明，不代表用户意图已验证；最终程序自动复用证据完成分析"
+        }
+      },
+      {
+        "tool": "analyze_delivery_reviews",
+        "args": {
+          "period": [
+            "2018-03",
+            "2018-03"
+          ],
+          "grain": "period"
+        },
+        "status": "success",
+        "result": {
+          "id": "d9aaddd9385d-E1",
+          "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+          "metric": null,
+          "grain": "period",
+          "periods": [
+            [
+              "2018-03",
+              "2018-03"
+            ]
+          ],
+          "columns": [
+            "group_name",
+            "delivered_orders",
+            "review_count",
+            "negative_count",
+            "negative_review_rate"
+          ],
+          "numeric": [
+            "delivered_orders",
+            "review_count",
+            "negative_count",
+            "negative_review_rate"
+          ],
+          "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-03', '2018-03')；全站；历史快照不保证所有月份完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_delivery_analysis",
+          "dimension": "group_name",
+          "customer_state": null,
+          "compiler_revision": null,
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_analysis",
+            "reason": "固定分桶与计数契约；结论仅为描述性关联"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "analyze_delivery_reviews",
+        "args": {
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "grain": "period"
+        },
+        "status": "success",
+        "result": {
+          "id": "d9aaddd9385d-E2",
+          "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+          "metric": null,
+          "grain": "period",
+          "periods": [
+            [
+              "2018-04",
+              "2018-04"
+            ]
+          ],
+          "columns": [
+            "group_name",
+            "delivered_orders",
+            "review_count",
+            "negative_count",
+            "negative_review_rate"
+          ],
+          "numeric": [
+            "delivered_orders",
+            "review_count",
+            "negative_count",
+            "negative_review_rate"
+          ],
+          "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-04', '2018-04')；全站；历史快照不保证所有月份完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_delivery_analysis",
+          "dimension": "group_name",
+          "customer_state": null,
+          "compiler_revision": null,
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_analysis",
+            "reason": "固定分桶与计数契约；结论仅为描述性关联"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "analyze_evidence",
+        "args": {
+          "operation": "delivery_decomposition",
+          "metric": "conditional_negative_review_rate",
+          "evidence_id": "d9aaddd9385d-E2",
+          "base_evidence_id": "d9aaddd9385d-E1",
+          "base_group": "ALL",
+          "current_group": "ALL"
+        },
+        "status": "success",
+        "result": {
+          "fact_id": "D-97451b86fe24ff17136a6596",
+          "kind": "delivery_decomposition",
+          "metric": "conditional_negative_review_rate",
+          "unit": "百分点",
+          "source_evidence_ids": [
+            "d9aaddd9385d-E1",
+            "d9aaddd9385d-E2"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "d9aaddd9385d-E1",
+              "periods": [
+                [
+                  "2018-03",
+                  "2018-03"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            },
+            {
+              "evidence_id": "d9aaddd9385d-E2",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "group_name",
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 以有效评价记录数为权重，采用对称中点分解；条件差评率非全状态标准差评率，结构与组内效应不是因果效应。 rows为按fields顺序的完整数组，null为未定义或不适用；最终用fact_id引用，不需复述数值。",
+          "row_count": 5,
+          "fields": [
+            "group",
+            "base_review_weight_pct",
+            "current_review_weight_pct",
+            "base_rate_pct",
+            "current_rate_pct",
+            "within_pp",
+            "structure_pp",
+            "base_period",
+            "current_period",
+            "delta_pp"
+          ]
+        }
+      }
+    ],
+    "query_trace": [
+      {
+        "status": "success",
+        "execution_path": "deterministic_delivery_analysis",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "dimension": "group_name",
+        "customer_state": null,
+        "sql": "SELECT CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END AS group_name, COUNT(DISTINCT o.order_id) AS delivered_orders, COUNT(r.review_score) AS review_count, SUM(CASE WHEN r.review_score IN (1, 2) THEN 1 ELSE 0 END) AS negative_count FROM orders AS o LEFT JOIN order_reviews AS r ON r.order_id = o.order_id AND r.review_score BETWEEN 1 AND 5 WHERE o.order_purchase_timestamp >= '2018-03-01' AND o.order_purchase_timestamp < '2018-04-01' AND o.order_status = 'delivered' AND NOT o.order_purchase_timestamp IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END LIMIT 101",
+        "truncated": false,
+        "periods": [
+          [
+            "2018-03",
+            "2018-03"
+          ]
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-03', '2018-03')；全站；历史快照不保证所有月份完整。",
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        }
+      },
+      {
+        "status": "success",
+        "execution_path": "deterministic_delivery_analysis",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "dimension": "group_name",
+        "customer_state": null,
+        "sql": "SELECT CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END AS group_name, COUNT(DISTINCT o.order_id) AS delivered_orders, COUNT(r.review_score) AS review_count, SUM(CASE WHEN r.review_score IN (1, 2) THEN 1 ELSE 0 END) AS negative_count FROM orders AS o LEFT JOIN order_reviews AS r ON r.order_id = o.order_id AND r.review_score BETWEEN 1 AND 5 WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01' AND o.order_status = 'delivered' AND NOT o.order_purchase_timestamp IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY CASE WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 259200 THEN '0-3天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 604800 THEN '3-7天' WHEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) <= 1209600 THEN '7-14天' ELSE '14天以上' END LIMIT 101",
+        "truncated": false,
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "interpretation": "按下单时间，已送达且下单和送达时间有效、送达不早于下单；分箱为[0,3]、(3,7]、(7,14]、(14,+∞)天。订单数按订单去重，评价数按1至5分有效评价记录计数，差评数为1至2分记录数，差评率=差评数/评价数×100。无评价时差评率缺失。该指标为有效配送订单子总体的条件差评率，不是全状态标准差评率。只说明描述性关联，不识别因果。；范围 ('2018-04', '2018-04')；全站；历史快照不保证所有月份完整。",
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_analysis",
+          "reason": "固定分桶与计数契约；结论仅为描述性关联"
+        }
+      }
+    ],
+    "events": [
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 4791,
+          "completion_tokens": 244,
+          "total_tokens": 5035,
+          "prompt_cache_hit_tokens": 4608,
+          "prompt_cache_miss_tokens": 183
+        },
+        "seconds": 1.063996
+      },
+      {
+        "stage": "analysis_guard",
+        "seconds": 0.010492
+      },
+      {
+        "stage": "database",
+        "seconds": 0.048186
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 8.1e-05
+      },
+      {
+        "stage": "analysis_guard",
+        "seconds": 0.0064
+      },
+      {
+        "stage": "database",
+        "seconds": 0.130932
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 0.000115
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 6359,
+          "completion_tokens": 151,
+          "total_tokens": 6510,
+          "prompt_cache_hit_tokens": 4992,
+          "prompt_cache_miss_tokens": 1367
+        },
+        "seconds": 1.607622
+      },
+      {
+        "stage": "fact_analysis",
+        "seconds": 0.000431
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "stop",
+        "tokens": {
+          "prompt_tokens": 7481,
+          "completion_tokens": 29,
+          "total_tokens": 7510,
+          "prompt_cache_hit_tokens": 6400,
+          "prompt_cache_miss_tokens": 1081
+        },
+        "seconds": 1.186135
+      },
+      {
+        "stage": "fact_report_verification",
+        "seconds": 0.000753
+      }
+    ],
+    "logical_queries": 2,
+    "compiled_queries": 0,
+    "main_model_calls": 3,
+    "model_calls": 3,
+    "sql_executions": 2,
+    "seconds": 4.106,
+    "prose_verification": "not_independently_verified"
+  },
+  "跨期比较（部分完成）": {
+    "conclusion_verification": {
+      "revision": "fact-report-1",
+      "status": "verified_fact_report",
+      "claims": [
+        {
+          "type": "values",
+          "evidence_id": "320b9b9e341d-E1",
+          "metric": "sales_amount"
+        },
+        {
+          "type": "fact",
+          "fact_id": "D-e4f369bdee41bdb867e24ad6",
+          "source_evidence_ids": [
+            "320b9b9e341d-E1"
+          ]
+        }
+      ],
+      "tables": [],
+      "used_evidence_ids": [
+        "320b9b9e341d-E1"
+      ],
+      "candidate_status": "verified_fact_report",
+      "completeness": {
+        "revision": "answer-contract-1",
+        "status": "not_declared",
+        "obligations": [],
+        "premise_supplements": []
+      },
+      "rendered_fact_ids": [
+        "D-e4f369bdee41bdb867e24ad6"
+      ],
+      "recovered_fact_ids": [],
+      "candidate_raw": "{\"reports\":[{\"type\":\"values\",\"evidence_id\":\"320b9b9e341d-E1\",\"metric\":\"sales_amount\"},{\"type\":\"fact\",\"fact_id\":\"D-e4f369bdee41bdb867e24ad6\"}]}",
+      "finish_reason": "stop"
+    },
+    "fact_bank": {
+      "revision": "fact-bank-1",
+      "raw_facts": [
+        {
+          "fact_id": "F-f5774947fd3ccc9cba22d224",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "607399.67",
+          "group": "2017-09",
+          "group_key": "month",
+          "period": [
+            "2017-09",
+            "2017-09"
+          ],
+          "customer_state": null,
+          "dimension": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "320b9b9e341d-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-596ab2bd71555e7fd4ada63c",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "648247.65",
+          "group": "2017-10",
+          "group_key": "month",
+          "period": [
+            "2017-10",
+            "2017-10"
+          ],
+          "customer_state": null,
+          "dimension": null,
+          "complete_time_coverage": true,
+          "source_evidence_id": "320b9b9e341d-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        }
+      ],
+      "derived_facts": [
+        {
+          "fact_id": "D-e4f369bdee41bdb867e24ad6",
+          "kind": "compare",
+          "metric": "sales_amount",
+          "unit": "BRL",
+          "rows": [
+            {
+              "base_period": "2017-09~2017-09",
+              "current_period": "2017-10~2017-10",
+              "base": "607399.67",
+              "current": "648247.65",
+              "delta": "40847.98",
+              "delta_unit": "BRL",
+              "relative_pct": "6.725057983650205144168089522",
+              "direction": "increase"
+            }
+          ],
+          "source_fact_ids": [
+            "F-f5774947fd3ccc9cba22d224",
+            "F-596ab2bd71555e7fd4ada63c"
+          ],
+          "source_evidence_ids": [
+            "320b9b9e341d-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "320b9b9e341d-E1",
+              "periods": [
+                [
+                  "2017-09",
+                  "2017-10"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 基期为0时相对变化未定义。等月数不等于等天数。"
+        }
+      ],
+      "excluded_evidence": {},
+      "prose_verified": false
+    },
+    "context_retrieval": {
+      "mode": "top5",
+      "candidate_ids": [
+        "category_sales_share",
+        "seller_sales",
+        "sales_amount",
+        "items_sold",
+        "sold_products"
+      ],
+      "candidate_count": 5,
+      "catalog_size": 25,
+      "target_k": 5,
+      "explicit_pins": [
+        "sales_amount"
+      ],
+      "inherited_pins": [],
+      "ranked_ids": [
+        "category_sales_share",
+        "seller_sales",
+        "sales_amount",
+        "items_sold",
+        "sold_products",
+        "spend_per_user",
+        "average_order_value",
+        "average_item_price",
+        "seller_orders",
+        "active_sellers"
+      ],
+      "dense_status": "ready",
+      "fallback_reason": null,
+      "seconds": 0.012271,
+      "searches": [],
+      "outside_initial_selection": [],
+      "exact_focus": true,
+      "backend_knowledge_mode": "unified"
+    },
+    "request_decision": null,
+    "premise_checks": [],
+    "risk_budget": {
+      "revision": "risk-execution-1",
+      "reserved": {
+        "model": 3,
+        "sql": 1,
+        "reference": 0
+      },
+      "limits": {
+        "model": 15,
+        "sql": 8,
+        "reference": 2
+      },
+      "denied": []
+    },
+    "revision": "main-agent-fact-report-1",
+    "question": "2017-09至2017-10，全站商品销售额两个月各是多少？后一个月比前一个月变化多少BRL，相对变化百分比和方向是什么？",
+    "answer": "**程序核对的分析结果**\n\n**商品销售额**（2017-09 至 2017-10；未限定客户州） [证据 320b9b9e341d-E1]\n\n| 分组 | 数值 |\n| --- | --- |\n| 2017-09 | 607399.67 BRL |\n| 2017-10 | 648247.65 BRL |\n\n**商品销售额 · 跨期比较**（2017-09 至 2017-10；未限定客户州） [事实 D-e4f369bdee41bdb867e24ad6]\n\n2017-09~2017-09：607399.67 BRL；2017-10~2017-10：648247.65 BRL。上升，净变化 40847.98 BRL，相对变化 6.73 %。\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 基期为0时相对变化未定义。等月数不等于等天数。\n\n本轮未确认全部用户意图的覆盖情况。 数值展示最多保留两位小数；不证明源数据绝对正确或因果关系。",
+    "status": "partial",
+    "evidence": [
+      {
+        "status": "success",
+        "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id WHERE ((o.order_purchase_timestamp >= '2017-09-01' AND o.order_purchase_timestamp < '2017-11-01')) AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+        "events": [
+          {
+            "stage": "compiler_guard",
+            "seconds": 0.002611
+          },
+          {
+            "stage": "database",
+            "seconds": 0.138054
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 5.7e-05
+          }
+        ],
+        "attempts": [
+          {
+            "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id WHERE ((o.order_purchase_timestamp >= '2017-09-01' AND o.order_purchase_timestamp < '2017-11-01')) AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2017-09",
+            "2017-10"
+          ]
+        ],
+        "dimension": null,
+        "customer_state": null,
+        "columns": [
+          "month",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "2017-09",
+            "607399.67"
+          ],
+          [
+            "2017-10",
+            "648247.65"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2017-09', '2017-10']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "id": "320b9b9e341d-E1",
+        "metric": "sales_amount",
+        "grain": "month",
+        "question": "2017-09至2017-10，全站商品销售额两个月各是多少？后一个月比前一个月变化多少BRL，相对变化百分比和方向是什么？"
+      }
+    ],
+    "views": [
+      {
+        "id": "320b9b9e341d-E1",
+        "question": "2017-09至2017-10，全站商品销售额两个月各是多少？后一个月比前一个月变化多少BRL，相对变化百分比和方向是什么？",
+        "metric": "sales_amount",
+        "grain": "month",
+        "periods": [
+          [
+            "2017-09",
+            "2017-10"
+          ]
+        ],
+        "columns": [
+          "month",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "2017-09",
+            "607399.67"
+          ],
+          [
+            "2017-10",
+            "648247.65"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2017-09', '2017-10']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_compiler",
+        "dimension": null,
+        "customer_state": null,
+        "compiler_revision": "compiler-2",
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": false
+      }
+    ],
+    "ranks": [],
+    "trace": [
+      {
+        "tool": "declare_analysis",
+        "args": {
+          "requirements": [
+            {
+              "operation": "values",
+              "metric": "sales_amount",
+              "periods": [
+                [
+                  "2017-09",
+                  "2017-10"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            },
+            {
+              "operation": "compare",
+              "metric": "sales_amount",
+              "periods": [
+                [
+                  "2017-09",
+                  "2017-10"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ]
+        },
+        "status": "error",
+        "result": {
+          "error": "跨期分析需先后等长的两个期间"
+        }
+      },
+      {
+        "tool": "query_metric",
+        "args": {
+          "metric": "sales_amount",
+          "periods": [
+            [
+              "2017-09",
+              "2017-10"
+            ]
+          ],
+          "grain": "month"
+        },
+        "status": "success",
+        "result": {
+          "id": "320b9b9e341d-E1",
+          "question": "2017-09至2017-10，全站商品销售额两个月各是多少？后一个月比前一个月变化多少BRL，相对变化百分比和方向是什么？",
+          "metric": "sales_amount",
+          "grain": "month",
+          "periods": [
+            [
+              "2017-09",
+              "2017-10"
+            ]
+          ],
+          "columns": [
+            "month",
+            "sales_amount"
+          ],
+          "numeric": [
+            "sales_amount"
+          ],
+          "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2017-09', '2017-10']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_compiler",
+          "dimension": null,
+          "customer_state": null,
+          "compiler_revision": "compiler-2",
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_compile",
+            "reason": "已审核指标契约与编译参数"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "analyze_evidence",
+        "args": {
+          "operation": "compare",
+          "metric": "sales_amount",
+          "evidence_id": "320b9b9e341d-E1",
+          "base_group": "2017-09",
+          "current_group": "2017-10"
+        },
+        "status": "success",
+        "result": {
+          "fact_id": "D-e4f369bdee41bdb867e24ad6",
+          "kind": "compare",
+          "metric": "sales_amount",
+          "unit": "BRL",
+          "source_evidence_ids": [
+            "320b9b9e341d-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "320b9b9e341d-E1",
+              "periods": [
+                [
+                  "2017-09",
+                  "2017-10"
+                ]
+              ],
+              "grain": "month",
+              "dimension": null,
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 基期为0时相对变化未定义。等月数不等于等天数。 rows为按fields顺序的完整数组，null为未定义或不适用；最终用fact_id引用，不需复述数值。",
+          "row_count": 1,
+          "fields": [
+            "base_period",
+            "current_period",
+            "base",
+            "current",
+            "delta",
+            "delta_unit",
+            "relative_pct",
+            "direction"
+          ]
+        }
+      }
+    ],
+    "query_trace": [
+      {
+        "status": "success",
+        "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id WHERE ((o.order_purchase_timestamp >= '2017-09-01' AND o.order_purchase_timestamp < '2017-11-01')) AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+        "attempts": [
+          {
+            "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id WHERE ((o.order_purchase_timestamp >= '2017-09-01' AND o.order_purchase_timestamp < '2017-11-01')) AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2017-09",
+            "2017-10"
+          ]
+        ],
+        "dimension": null,
+        "customer_state": null,
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2017-09', '2017-10']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        }
+      }
+    ],
+    "events": [
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 4734,
+          "completion_tokens": 215,
+          "total_tokens": 4949,
+          "prompt_cache_hit_tokens": 4480,
+          "prompt_cache_miss_tokens": 254
+        },
+        "seconds": 1.178854
+      },
+      {
+        "stage": "compiler_guard",
+        "seconds": 0.002611
+      },
+      {
+        "stage": "database",
+        "seconds": 0.138054
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 5.7e-05
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 5297,
+          "completion_tokens": 122,
+          "total_tokens": 5419,
+          "prompt_cache_hit_tokens": 4864,
+          "prompt_cache_miss_tokens": 433
+        },
+        "seconds": 0.785101
+      },
+      {
+        "stage": "fact_analysis",
+        "seconds": 0.000161
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "stop",
+        "tokens": {
+          "prompt_tokens": 5763,
+          "completion_tokens": 55,
+          "total_tokens": 5818,
+          "prompt_cache_hit_tokens": 5376,
+          "prompt_cache_miss_tokens": 387
+        },
+        "seconds": 0.617488
+      },
+      {
+        "stage": "fact_report_verification",
+        "seconds": 0.000146
+      }
+    ],
+    "logical_queries": 1,
+    "compiled_queries": 1,
+    "main_model_calls": 3,
+    "model_calls": 3,
+    "sql_executions": 1,
+    "seconds": 2.735,
+    "prose_verification": "not_independently_verified"
+  },
+  "各州销售额贡献": {
+    "conclusion_verification": {
+      "revision": "fact-report-1",
+      "status": "verified_fact_report",
+      "claims": [
+        {
+          "type": "fact",
+          "fact_id": "D-22a1ddb42a37bc5d3bf2e308",
+          "source_evidence_ids": [
+            "d0b1d0756b93-E2",
+            "d0b1d0756b93-E1"
+          ]
+        }
+      ],
+      "tables": [],
+      "used_evidence_ids": [
+        "d0b1d0756b93-E1",
+        "d0b1d0756b93-E2"
+      ],
+      "candidate_status": "verified_fact_report",
+      "completeness": {
+        "revision": "answer-contract-1",
+        "status": "satisfied_declared_contract",
+        "obligations": [
+          {
+            "requirement": {
+              "operation": "contribution",
+              "metric": "sales_amount",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ],
+                [
+                  "2018-05",
+                  "2018-05"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            },
+            "status": "satisfied",
+            "fact_id": "D-22a1ddb42a37bc5d3bf2e308",
+            "evidence_ids": [
+              "d0b1d0756b93-E2",
+              "d0b1d0756b93-E1"
+            ],
+            "text": "**商品销售额 · 净变化贡献**（2018-05；未限定客户州；分组 state / 2018-04；未限定客户州；分组 state） [事实 D-22a1ddb42a37bc5d3bf2e308]\n\n2018-04~2018-04 → 2018-05~2018-05；总净变化（分母）：**4010.6 BRL**。\n\n| 分组 | 基期 | 本期 | 净变化 | 净变化贡献率 |\n| --- | --- | --- | --- | --- |\n| AC | 422.98 BRL | 1364.89 BRL | 941.91 BRL | 23.49 % |\n| AL | 5956.23 BRL | 3657.09 BRL | -2299.14 BRL | -57.33 % |\n| AM | 667.79 BRL | 1811.8 BRL | 1144.01 BRL | 28.52 % |\n| AP | 822.7 BRL | 955.68 BRL | 132.98 BRL | 3.32 % |\n| BA | 30278.85 BRL | 34970.44 BRL | 4691.59 BRL | 116.98 % |\n| CE | 16421.94 BRL | 11930.56 BRL | -4491.38 BRL | -111.99 % |\n| DF | 18186.79 BRL | 25182.6 BRL | 6995.81 BRL | 174.43 % |\n| ES | 15564.57 BRL | 18652.84 BRL | 3088.27 BRL | 77 % |\n| GO | 18838.67 BRL | 23905.25 BRL | 5066.58 BRL | 126.33 % |\n| MA | 7929.93 BRL | 7084.04 BRL | -845.89 BRL | -21.09 % |\n| MG | 109851.5 BRL | 101778.35 BRL | -8073.15 BRL | -201.3 % |\n| MS | 5875.85 BRL | 9923.06 BRL | 4047.21 BRL | 100.91 % |\n| MT | 11354.49 BRL | 12261.85 BRL | 907.36 BRL | 22.62 % |\n| PA | 11155.98 BRL | 7455.64 BRL | -3700.34 BRL | -92.26 % |\n| PB | 4215.25 BRL | 4860.44 BRL | 645.19 BRL | 16.09 % |\n| PE | 17071.61 BRL | 13584.03 BRL | -3487.58 BRL | -86.96 % |\n| PI | 10365.04 BRL | 6675.71 BRL | -3689.33 BRL | -91.99 % |\n| PR | 65914.88 BRL | 46153.08 BRL | -19761.8 BRL | -492.74 % |\n| RJ | 119055.34 BRL | 124102.1 BRL | 5046.76 BRL | 125.84 % |\n| RN | 6001.74 BRL | 4233.02 BRL | -1768.72 BRL | -44.1 % |\n| RO | 3499.77 BRL | 2255.24 BRL | -1244.53 BRL | -31.03 % |\n| RR | 712.65 BRL | 89.9 BRL | -622.75 BRL | -15.53 % |\n| RS | 50165.45 BRL | 50501.55 BRL | 336.1 BRL | 8.38 % |\n| SC | 44555.86 BRL | 35704 BRL | -8851.86 BRL | -220.71 % |\n| SE | 3109.42 BRL | 1083.18 BRL | -2026.24 BRL | -50.52 % |\n| SP | 391246.99 BRL | 424628.36 BRL | 33381.37 BRL | 832.33 % |\n| TO | 4291.82 BRL | 2739.99 BRL | -1551.83 BRL | -38.69 % |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 贡献为分组净变化/返回集净变化；可能为负或超过100%，总净变化为0时未定义，不代表因果贡献。"
+          }
+        ],
+        "premise_supplements": []
+      },
+      "rendered_fact_ids": [
+        "D-22a1ddb42a37bc5d3bf2e308"
+      ],
+      "recovered_fact_ids": [],
+      "candidate_raw": "{\"reports\":[{\"type\":\"fact\",\"fact_id\":\"D-22a1ddb42a37bc5d3bf2e308\"}]}",
+      "finish_reason": "stop"
+    },
+    "fact_bank": {
+      "revision": "fact-bank-1",
+      "raw_facts": [
+        {
+          "fact_id": "F-6c8a602323aa37cf583dd34e",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "1364.89",
+          "group": "AC",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-5971681883820ab66568d5a5",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "3657.09",
+          "group": "AL",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-d59bb56834789965b8498082",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "1811.80",
+          "group": "AM",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-5e34049b662879d2ae5d50ca",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "955.68",
+          "group": "AP",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-d8869524ac1c17a32fd6fa86",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "34970.44",
+          "group": "BA",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-9e6500cd06348c82a8d470d1",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "11930.56",
+          "group": "CE",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-dcd09a7d1c0240cc10ffe611",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "25182.60",
+          "group": "DF",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-13918cfc30790537365d5716",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "18652.84",
+          "group": "ES",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-9ae55d60aaeb65813e07ebe3",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "23905.25",
+          "group": "GO",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-608879679284851d0fe31d11",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "7084.04",
+          "group": "MA",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-4518e6ae0086c00f5bb90454",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "101778.35",
+          "group": "MG",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-3ac13d87046bf1e4e7ac6bce",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "9923.06",
+          "group": "MS",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-649fc16b8651d19c4f10522d",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "12261.85",
+          "group": "MT",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-a30de048ac72aa787a707858",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "7455.64",
+          "group": "PA",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-d9d0946d8534b796751055f3",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "4860.44",
+          "group": "PB",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-47aba43a8976eacafdbd9ffa",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "13584.03",
+          "group": "PE",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-da8b15f2d713322b897bc57e",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "6675.71",
+          "group": "PI",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-97310cb36f212468cc687b01",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "46153.08",
+          "group": "PR",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-a24d520967e0962baf8f21ad",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "124102.10",
+          "group": "RJ",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-b860438b12259dc640fbb559",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "4233.02",
+          "group": "RN",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-2d25e5b5584c8ef74d695500",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "2255.24",
+          "group": "RO",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-f0b2790826757f66d1bfde1a",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "89.90",
+          "group": "RR",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-0b6acba882d33896dc12c308",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "50501.55",
+          "group": "RS",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-92c87688d0ab27ba214df4e1",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "35704.00",
+          "group": "SC",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-7f0d4b5833088061702a0a19",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "1083.18",
+          "group": "SE",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-b105162fcef8cf713a9b728d",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "424628.36",
+          "group": "SP",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-5a44c4fc574efa6c0bc2987f",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "2739.99",
+          "group": "TO",
+          "group_key": "state",
+          "period": [
+            "2018-05",
+            "2018-05"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E2",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-5a2cd4474e1196e13fbeff5c",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "422.98",
+          "group": "AC",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-ea01af11fee73b47b331993e",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "5956.23",
+          "group": "AL",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-2d78debc35b61a2f59eae549",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "667.79",
+          "group": "AM",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-80918e394d75c2191c1df5af",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "822.70",
+          "group": "AP",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-49515b2c5cce14d98f2e33af",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "30278.85",
+          "group": "BA",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-e2e7a85535bf5a787256bc6b",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "16421.94",
+          "group": "CE",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-49e7f62a8a7aedd61c8aba9a",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "18186.79",
+          "group": "DF",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-75854de6ad62275922636922",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "15564.57",
+          "group": "ES",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-1ce045b43675dec9752f1c6c",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "18838.67",
+          "group": "GO",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-dcba3f5a684a84a1ccf19489",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "7929.93",
+          "group": "MA",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-16b1f05d7a7bedb5f0c5ccb2",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "109851.50",
+          "group": "MG",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-bbb9dcb14484fcc277b2a0f2",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "5875.85",
+          "group": "MS",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-f2bf7ea5ac7ab4870d075bea",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "11354.49",
+          "group": "MT",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-cb30b58948f3d45b2fcf4136",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "11155.98",
+          "group": "PA",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-bd08614f8432a24e330ca245",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "4215.25",
+          "group": "PB",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-96edb4eccb47d41ce9bcb85d",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "17071.61",
+          "group": "PE",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-0fb140433579d86be20d75d7",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "10365.04",
+          "group": "PI",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-8933a97ae6e1a6fe9fb57801",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "65914.88",
+          "group": "PR",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-d7068d88026c5c6600ffbb21",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "119055.34",
+          "group": "RJ",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-e74666b612c06f74c21947ac",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "6001.74",
+          "group": "RN",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-0783bbdf44f4e787419c1bbd",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "3499.77",
+          "group": "RO",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-302da463eb87220a7b12b6f3",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "712.65",
+          "group": "RR",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-c67a8f084853b90cd379199d",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "50165.45",
+          "group": "RS",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-8626a397be9007b429e374a8",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "44555.86",
+          "group": "SC",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-0b5b2f84ddc8573f141ec12b",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "3109.42",
+          "group": "SE",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-99e23d2f429063fc02baa79a",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "391246.99",
+          "group": "SP",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        },
+        {
+          "fact_id": "F-e3ec7eaafb464e92c4b15171",
+          "kind": "value",
+          "metric": "sales_amount",
+          "label": "商品销售额",
+          "unit": "BRL",
+          "value": "4291.82",
+          "group": "TO",
+          "group_key": "state",
+          "period": [
+            "2018-04",
+            "2018-04"
+          ],
+          "customer_state": null,
+          "dimension": "state",
+          "complete_time_coverage": true,
+          "source_evidence_id": "d0b1d0756b93-E1",
+          "source_column": "sales_amount",
+          "contract_hash": "a0e01b65fc63fb36005c04050a48186bde5db733e91f89f00535d2ca264ac003",
+          "source_verification": "compiled_contract_and_safety_checked"
+        }
+      ],
+      "derived_facts": [
+        {
+          "fact_id": "D-22a1ddb42a37bc5d3bf2e308",
+          "kind": "contribution",
+          "metric": "sales_amount",
+          "unit": "BRL",
+          "rows": [
+            {
+              "group": "AC",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "422.98",
+              "current": "1364.89",
+              "delta": "941.91",
+              "total_delta": "4010.60",
+              "contribution_pct": "23.48551338951777788859522266"
+            },
+            {
+              "group": "AL",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "5956.23",
+              "current": "3657.09",
+              "delta": "-2299.14",
+              "total_delta": "4010.60",
+              "contribution_pct": "-57.32658455094000897621303546"
+            },
+            {
+              "group": "AM",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "667.79",
+              "current": "1811.80",
+              "delta": "1144.01",
+              "total_delta": "4010.60",
+              "contribution_pct": "28.52465965192240562509350222"
+            },
+            {
+              "group": "AP",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "822.70",
+              "current": "955.68",
+              "delta": "132.98",
+              "total_delta": "4010.60",
+              "contribution_pct": "3.315713359597067770408417693"
+            },
+            {
+              "group": "BA",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "30278.85",
+              "current": "34970.44",
+              "delta": "4691.59",
+              "total_delta": "4010.60",
+              "contribution_pct": "116.9797536528200269286391064"
+            },
+            {
+              "group": "CE",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "16421.94",
+              "current": "11930.56",
+              "delta": "-4491.38",
+              "total_delta": "4010.60",
+              "contribution_pct": "-111.9877325088515434099635965"
+            },
+            {
+              "group": "DF",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "18186.79",
+              "current": "25182.60",
+              "delta": "6995.81",
+              "total_delta": "4010.60",
+              "contribution_pct": "174.4330025432603600458784222"
+            },
+            {
+              "group": "ES",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "15564.57",
+              "current": "18652.84",
+              "delta": "3088.27",
+              "total_delta": "4010.60",
+              "contribution_pct": "77.00269286391063681244701541"
+            },
+            {
+              "group": "GO",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "18838.67",
+              "current": "23905.25",
+              "delta": "5066.58",
+              "total_delta": "4010.60",
+              "contribution_pct": "126.3297262255024185907345534"
+            },
+            {
+              "group": "MA",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "7929.93",
+              "current": "7084.04",
+              "delta": "-845.89",
+              "total_delta": "4010.60",
+              "contribution_pct": "-21.09135790156086371116541166"
+            },
+            {
+              "group": "MG",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "109851.50",
+              "current": "101778.35",
+              "delta": "-8073.15",
+              "total_delta": "4010.60",
+              "contribution_pct": "-201.2953174088665037650226899"
+            },
+            {
+              "group": "MS",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "5875.85",
+              "current": "9923.06",
+              "delta": "4047.21",
+              "total_delta": "4010.60",
+              "contribution_pct": "100.9128309978556824415299456"
+            },
+            {
+              "group": "MT",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "11354.49",
+              "current": "12261.85",
+              "delta": "907.36",
+              "total_delta": "4010.60",
+              "contribution_pct": "22.62404627736498279559168204"
+            },
+            {
+              "group": "PA",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "11155.98",
+              "current": "7455.64",
+              "delta": "-3700.34",
+              "total_delta": "4010.60",
+              "contribution_pct": "-92.26400039894280157582406622"
+            },
+            {
+              "group": "PB",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "4215.25",
+              "current": "4860.44",
+              "delta": "645.19",
+              "total_delta": "4010.60",
+              "contribution_pct": "16.08711913429412058046177629"
+            },
+            {
+              "group": "PE",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "17071.61",
+              "current": "13584.03",
+              "delta": "-3487.58",
+              "total_delta": "4010.60",
+              "contribution_pct": "-86.95905849498828105520371017"
+            },
+            {
+              "group": "PI",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "10365.04",
+              "current": "6675.71",
+              "delta": "-3689.33",
+              "total_delta": "4010.60",
+              "contribution_pct": "-91.98947788360843764025332868"
+            },
+            {
+              "group": "PR",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "65914.88",
+              "current": "46153.08",
+              "delta": "-19761.80",
+              "total_delta": "4010.60",
+              "contribution_pct": "-492.7392410113200019947140079"
+            },
+            {
+              "group": "RJ",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "119055.34",
+              "current": "124102.10",
+              "delta": "5046.76",
+              "total_delta": "4010.60",
+              "contribution_pct": "125.8355358300503665286989478"
+            },
+            {
+              "group": "RN",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "6001.74",
+              "current": "4233.02",
+              "delta": "-1768.72",
+              "total_delta": "4010.60",
+              "contribution_pct": "-44.10113200019947140078791203"
+            },
+            {
+              "group": "RO",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "3499.77",
+              "current": "2255.24",
+              "delta": "-1244.53",
+              "total_delta": "4010.60",
+              "contribution_pct": "-31.03101780282252032114895527"
+            },
+            {
+              "group": "RR",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "712.65",
+              "current": "89.90",
+              "delta": "-622.75",
+              "total_delta": "4010.60",
+              "contribution_pct": "-15.52760185508402732758190794"
+            },
+            {
+              "group": "RS",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "50165.45",
+              "current": "50501.55",
+              "delta": "336.10",
+              "total_delta": "4010.60",
+              "contribution_pct": "8.380292225602154291128509450"
+            },
+            {
+              "group": "SC",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "44555.86",
+              "current": "35704.00",
+              "delta": "-8851.86",
+              "total_delta": "4010.60",
+              "contribution_pct": "-220.7116142223108761781279609"
+            },
+            {
+              "group": "SE",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "3109.42",
+              "current": "1083.18",
+              "delta": "-2026.24",
+              "total_delta": "4010.60",
+              "contribution_pct": "-50.52211639156235974667132100"
+            },
+            {
+              "group": "SP",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "391246.99",
+              "current": "424628.36",
+              "delta": "33381.37",
+              "total_delta": "4010.60",
+              "contribution_pct": "832.3285792649478880965441580"
+            },
+            {
+              "group": "TO",
+              "base_period": "2018-04~2018-04",
+              "current_period": "2018-05~2018-05",
+              "base": "4291.82",
+              "current": "2739.99",
+              "delta": "-1551.83",
+              "total_delta": "4010.60",
+              "contribution_pct": "-38.69321298558819129307335561"
+            }
+          ],
+          "source_fact_ids": [
+            "F-6c8a602323aa37cf583dd34e",
+            "F-5971681883820ab66568d5a5",
+            "F-d59bb56834789965b8498082",
+            "F-5e34049b662879d2ae5d50ca",
+            "F-d8869524ac1c17a32fd6fa86",
+            "F-9e6500cd06348c82a8d470d1",
+            "F-dcd09a7d1c0240cc10ffe611",
+            "F-13918cfc30790537365d5716",
+            "F-9ae55d60aaeb65813e07ebe3",
+            "F-608879679284851d0fe31d11",
+            "F-4518e6ae0086c00f5bb90454",
+            "F-3ac13d87046bf1e4e7ac6bce",
+            "F-649fc16b8651d19c4f10522d",
+            "F-a30de048ac72aa787a707858",
+            "F-d9d0946d8534b796751055f3",
+            "F-47aba43a8976eacafdbd9ffa",
+            "F-da8b15f2d713322b897bc57e",
+            "F-97310cb36f212468cc687b01",
+            "F-a24d520967e0962baf8f21ad",
+            "F-b860438b12259dc640fbb559",
+            "F-2d25e5b5584c8ef74d695500",
+            "F-f0b2790826757f66d1bfde1a",
+            "F-0b6acba882d33896dc12c308",
+            "F-92c87688d0ab27ba214df4e1",
+            "F-7f0d4b5833088061702a0a19",
+            "F-b105162fcef8cf713a9b728d",
+            "F-5a44c4fc574efa6c0bc2987f",
+            "F-5a2cd4474e1196e13fbeff5c",
+            "F-ea01af11fee73b47b331993e",
+            "F-2d78debc35b61a2f59eae549",
+            "F-80918e394d75c2191c1df5af",
+            "F-49515b2c5cce14d98f2e33af",
+            "F-e2e7a85535bf5a787256bc6b",
+            "F-49e7f62a8a7aedd61c8aba9a",
+            "F-75854de6ad62275922636922",
+            "F-1ce045b43675dec9752f1c6c",
+            "F-dcba3f5a684a84a1ccf19489",
+            "F-16b1f05d7a7bedb5f0c5ccb2",
+            "F-bbb9dcb14484fcc277b2a0f2",
+            "F-f2bf7ea5ac7ab4870d075bea",
+            "F-cb30b58948f3d45b2fcf4136",
+            "F-bd08614f8432a24e330ca245",
+            "F-96edb4eccb47d41ce9bcb85d",
+            "F-0fb140433579d86be20d75d7",
+            "F-8933a97ae6e1a6fe9fb57801",
+            "F-d7068d88026c5c6600ffbb21",
+            "F-e74666b612c06f74c21947ac",
+            "F-0783bbdf44f4e787419c1bbd",
+            "F-302da463eb87220a7b12b6f3",
+            "F-c67a8f084853b90cd379199d",
+            "F-8626a397be9007b429e374a8",
+            "F-0b5b2f84ddc8573f141ec12b",
+            "F-99e23d2f429063fc02baa79a",
+            "F-e3ec7eaafb464e92c4b15171"
+          ],
+          "source_evidence_ids": [
+            "d0b1d0756b93-E2",
+            "d0b1d0756b93-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "d0b1d0756b93-E2",
+              "periods": [
+                [
+                  "2018-05",
+                  "2018-05"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            },
+            {
+              "evidence_id": "d0b1d0756b93-E1",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 贡献为分组净变化/返回集净变化；可能为负或超过100%，总净变化为0时未定义，不代表因果贡献。"
+        }
+      ],
+      "excluded_evidence": {},
+      "prose_verified": false
+    },
+    "context_retrieval": {
+      "mode": "top5",
+      "candidate_ids": [
+        "category_sales_share",
+        "average_order_value",
+        "seller_sales",
+        "sales_amount",
+        "items_sold"
+      ],
+      "candidate_count": 5,
+      "catalog_size": 25,
+      "target_k": 5,
+      "explicit_pins": [
+        "sales_amount"
+      ],
+      "inherited_pins": [],
+      "ranked_ids": [
+        "category_sales_share",
+        "average_order_value",
+        "seller_sales",
+        "sales_amount",
+        "items_sold",
+        "spend_per_user",
+        "seller_orders",
+        "review_coverage",
+        "active_sellers",
+        "sold_products"
+      ],
+      "dense_status": "ready",
+      "fallback_reason": null,
+      "seconds": 0.012,
+      "searches": [],
+      "outside_initial_selection": [],
+      "exact_focus": true,
+      "backend_knowledge_mode": "unified"
+    },
+    "request_decision": null,
+    "premise_checks": [],
+    "risk_budget": {
+      "revision": "risk-execution-1",
+      "reserved": {
+        "model": 4,
+        "sql": 2,
+        "reference": 0
+      },
+      "limits": {
+        "model": 15,
+        "sql": 8,
+        "reference": 2
+      },
+      "denied": []
+    },
+    "revision": "main-agent-fact-report-1",
+    "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+    "answer": "**程序核对的分析结果**\n\n**商品销售额 · 净变化贡献**（2018-05；未限定客户州；分组 state / 2018-04；未限定客户州；分组 state） [事实 D-22a1ddb42a37bc5d3bf2e308]\n\n2018-04~2018-04 → 2018-05~2018-05；总净变化（分母）：**4010.6 BRL**。\n\n| 分组 | 基期 | 本期 | 净变化 | 净变化贡献率 |\n| --- | --- | --- | --- | --- |\n| AC | 422.98 BRL | 1364.89 BRL | 941.91 BRL | 23.49 % |\n| AL | 5956.23 BRL | 3657.09 BRL | -2299.14 BRL | -57.33 % |\n| AM | 667.79 BRL | 1811.8 BRL | 1144.01 BRL | 28.52 % |\n| AP | 822.7 BRL | 955.68 BRL | 132.98 BRL | 3.32 % |\n| BA | 30278.85 BRL | 34970.44 BRL | 4691.59 BRL | 116.98 % |\n| CE | 16421.94 BRL | 11930.56 BRL | -4491.38 BRL | -111.99 % |\n| DF | 18186.79 BRL | 25182.6 BRL | 6995.81 BRL | 174.43 % |\n| ES | 15564.57 BRL | 18652.84 BRL | 3088.27 BRL | 77 % |\n| GO | 18838.67 BRL | 23905.25 BRL | 5066.58 BRL | 126.33 % |\n| MA | 7929.93 BRL | 7084.04 BRL | -845.89 BRL | -21.09 % |\n| MG | 109851.5 BRL | 101778.35 BRL | -8073.15 BRL | -201.3 % |\n| MS | 5875.85 BRL | 9923.06 BRL | 4047.21 BRL | 100.91 % |\n| MT | 11354.49 BRL | 12261.85 BRL | 907.36 BRL | 22.62 % |\n| PA | 11155.98 BRL | 7455.64 BRL | -3700.34 BRL | -92.26 % |\n| PB | 4215.25 BRL | 4860.44 BRL | 645.19 BRL | 16.09 % |\n| PE | 17071.61 BRL | 13584.03 BRL | -3487.58 BRL | -86.96 % |\n| PI | 10365.04 BRL | 6675.71 BRL | -3689.33 BRL | -91.99 % |\n| PR | 65914.88 BRL | 46153.08 BRL | -19761.8 BRL | -492.74 % |\n| RJ | 119055.34 BRL | 124102.1 BRL | 5046.76 BRL | 125.84 % |\n| RN | 6001.74 BRL | 4233.02 BRL | -1768.72 BRL | -44.1 % |\n| RO | 3499.77 BRL | 2255.24 BRL | -1244.53 BRL | -31.03 % |\n| RR | 712.65 BRL | 89.9 BRL | -622.75 BRL | -15.53 % |\n| RS | 50165.45 BRL | 50501.55 BRL | 336.1 BRL | 8.38 % |\n| SC | 44555.86 BRL | 35704 BRL | -8851.86 BRL | -220.71 % |\n| SE | 3109.42 BRL | 1083.18 BRL | -2026.24 BRL | -50.52 % |\n| SP | 391246.99 BRL | 424628.36 BRL | 33381.37 BRL | 832.33 % |\n| TO | 4291.82 BRL | 2739.99 BRL | -1551.83 BRL | -38.69 % |\n\n口径：仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 贡献为分组净变化/返回集净变化；可能为负或超过100%，总净变化为0时未定义，不代表因果贡献。\n\n程序已满足模型声明的任务契约；不证明该契约覆盖全部用户意图。 数值展示最多保留两位小数；不证明源数据绝对正确或因果关系。",
+    "status": "partial",
+    "evidence": [
+      {
+        "status": "success",
+        "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+        "events": [
+          {
+            "stage": "compiler_guard",
+            "seconds": 0.002823
+          },
+          {
+            "stage": "database",
+            "seconds": 0.214201
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 0.000108
+          }
+        ],
+        "attempts": [
+          {
+            "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "dimension": "state",
+        "customer_state": null,
+        "columns": [
+          "state",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "AC",
+            "422.98"
+          ],
+          [
+            "AL",
+            "5956.23"
+          ],
+          [
+            "AM",
+            "667.79"
+          ],
+          [
+            "AP",
+            "822.70"
+          ],
+          [
+            "BA",
+            "30278.85"
+          ],
+          [
+            "CE",
+            "16421.94"
+          ],
+          [
+            "DF",
+            "18186.79"
+          ],
+          [
+            "ES",
+            "15564.57"
+          ],
+          [
+            "GO",
+            "18838.67"
+          ],
+          [
+            "MA",
+            "7929.93"
+          ],
+          [
+            "MG",
+            "109851.50"
+          ],
+          [
+            "MS",
+            "5875.85"
+          ],
+          [
+            "MT",
+            "11354.49"
+          ],
+          [
+            "PA",
+            "11155.98"
+          ],
+          [
+            "PB",
+            "4215.25"
+          ],
+          [
+            "PE",
+            "17071.61"
+          ],
+          [
+            "PI",
+            "10365.04"
+          ],
+          [
+            "PR",
+            "65914.88"
+          ],
+          [
+            "RJ",
+            "119055.34"
+          ],
+          [
+            "RN",
+            "6001.74"
+          ],
+          [
+            "RO",
+            "3499.77"
+          ],
+          [
+            "RR",
+            "712.65"
+          ],
+          [
+            "RS",
+            "50165.45"
+          ],
+          [
+            "SC",
+            "44555.86"
+          ],
+          [
+            "SE",
+            "3109.42"
+          ],
+          [
+            "SP",
+            "391246.99"
+          ],
+          [
+            "TO",
+            "4291.82"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-04', '2018-04']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "id": "d0b1d0756b93-E1",
+        "metric": "sales_amount",
+        "grain": "period",
+        "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。"
+      },
+      {
+        "status": "success",
+        "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-06-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+        "events": [
+          {
+            "stage": "compiler_guard",
+            "seconds": 0.002867
+          },
+          {
+            "stage": "database",
+            "seconds": 0.036507
+          },
+          {
+            "stage": "result_validation",
+            "seconds": 0.000132
+          }
+        ],
+        "attempts": [
+          {
+            "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-06-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "dimension": "state",
+        "customer_state": null,
+        "columns": [
+          "state",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "AC",
+            "1364.89"
+          ],
+          [
+            "AL",
+            "3657.09"
+          ],
+          [
+            "AM",
+            "1811.80"
+          ],
+          [
+            "AP",
+            "955.68"
+          ],
+          [
+            "BA",
+            "34970.44"
+          ],
+          [
+            "CE",
+            "11930.56"
+          ],
+          [
+            "DF",
+            "25182.60"
+          ],
+          [
+            "ES",
+            "18652.84"
+          ],
+          [
+            "GO",
+            "23905.25"
+          ],
+          [
+            "MA",
+            "7084.04"
+          ],
+          [
+            "MG",
+            "101778.35"
+          ],
+          [
+            "MS",
+            "9923.06"
+          ],
+          [
+            "MT",
+            "12261.85"
+          ],
+          [
+            "PA",
+            "7455.64"
+          ],
+          [
+            "PB",
+            "4860.44"
+          ],
+          [
+            "PE",
+            "13584.03"
+          ],
+          [
+            "PI",
+            "6675.71"
+          ],
+          [
+            "PR",
+            "46153.08"
+          ],
+          [
+            "RJ",
+            "124102.10"
+          ],
+          [
+            "RN",
+            "4233.02"
+          ],
+          [
+            "RO",
+            "2255.24"
+          ],
+          [
+            "RR",
+            "89.90"
+          ],
+          [
+            "RS",
+            "50501.55"
+          ],
+          [
+            "SC",
+            "35704.00"
+          ],
+          [
+            "SE",
+            "1083.18"
+          ],
+          [
+            "SP",
+            "424628.36"
+          ],
+          [
+            "TO",
+            "2739.99"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-05', '2018-05']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "id": "d0b1d0756b93-E2",
+        "metric": "sales_amount",
+        "grain": "period",
+        "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。"
+      }
+    ],
+    "views": [
+      {
+        "id": "d0b1d0756b93-E1",
+        "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+        "metric": "sales_amount",
+        "grain": "period",
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "columns": [
+          "state",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "AC",
+            "422.98"
+          ],
+          [
+            "AL",
+            "5956.23"
+          ],
+          [
+            "AM",
+            "667.79"
+          ],
+          [
+            "AP",
+            "822.70"
+          ],
+          [
+            "BA",
+            "30278.85"
+          ],
+          [
+            "CE",
+            "16421.94"
+          ],
+          [
+            "DF",
+            "18186.79"
+          ],
+          [
+            "ES",
+            "15564.57"
+          ],
+          [
+            "GO",
+            "18838.67"
+          ],
+          [
+            "MA",
+            "7929.93"
+          ],
+          [
+            "MG",
+            "109851.50"
+          ],
+          [
+            "MS",
+            "5875.85"
+          ],
+          [
+            "MT",
+            "11354.49"
+          ],
+          [
+            "PA",
+            "11155.98"
+          ],
+          [
+            "PB",
+            "4215.25"
+          ],
+          [
+            "PE",
+            "17071.61"
+          ],
+          [
+            "PI",
+            "10365.04"
+          ],
+          [
+            "PR",
+            "65914.88"
+          ],
+          [
+            "RJ",
+            "119055.34"
+          ],
+          [
+            "RN",
+            "6001.74"
+          ],
+          [
+            "RO",
+            "3499.77"
+          ],
+          [
+            "RR",
+            "712.65"
+          ],
+          [
+            "RS",
+            "50165.45"
+          ],
+          [
+            "SC",
+            "44555.86"
+          ],
+          [
+            "SE",
+            "3109.42"
+          ],
+          [
+            "SP",
+            "391246.99"
+          ],
+          [
+            "TO",
+            "4291.82"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-04', '2018-04']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_compiler",
+        "dimension": "state",
+        "customer_state": null,
+        "compiler_revision": "compiler-2",
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": false
+      },
+      {
+        "id": "d0b1d0756b93-E2",
+        "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+        "metric": "sales_amount",
+        "grain": "period",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "columns": [
+          "state",
+          "sales_amount"
+        ],
+        "rows": [
+          [
+            "AC",
+            "1364.89"
+          ],
+          [
+            "AL",
+            "3657.09"
+          ],
+          [
+            "AM",
+            "1811.80"
+          ],
+          [
+            "AP",
+            "955.68"
+          ],
+          [
+            "BA",
+            "34970.44"
+          ],
+          [
+            "CE",
+            "11930.56"
+          ],
+          [
+            "DF",
+            "25182.60"
+          ],
+          [
+            "ES",
+            "18652.84"
+          ],
+          [
+            "GO",
+            "23905.25"
+          ],
+          [
+            "MA",
+            "7084.04"
+          ],
+          [
+            "MG",
+            "101778.35"
+          ],
+          [
+            "MS",
+            "9923.06"
+          ],
+          [
+            "MT",
+            "12261.85"
+          ],
+          [
+            "PA",
+            "7455.64"
+          ],
+          [
+            "PB",
+            "4860.44"
+          ],
+          [
+            "PE",
+            "13584.03"
+          ],
+          [
+            "PI",
+            "6675.71"
+          ],
+          [
+            "PR",
+            "46153.08"
+          ],
+          [
+            "RJ",
+            "124102.10"
+          ],
+          [
+            "RN",
+            "4233.02"
+          ],
+          [
+            "RO",
+            "2255.24"
+          ],
+          [
+            "RR",
+            "89.90"
+          ],
+          [
+            "RS",
+            "50501.55"
+          ],
+          [
+            "SC",
+            "35704.00"
+          ],
+          [
+            "SE",
+            "1083.18"
+          ],
+          [
+            "SP",
+            "424628.36"
+          ],
+          [
+            "TO",
+            "2739.99"
+          ]
+        ],
+        "numeric": [
+          "sales_amount"
+        ],
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-05', '2018-05']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "comparison": null,
+        "execution_path": "deterministic_compiler",
+        "dimension": "state",
+        "customer_state": null,
+        "compiler_revision": "compiler-2",
+        "semantic_verification": null,
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        },
+        "source_evidence_ids": null,
+        "units": null,
+        "chart": false
+      }
+    ],
+    "ranks": [],
+    "trace": [
+      {
+        "tool": "declare_analysis",
+        "args": {
+          "requirements": [
+            {
+              "operation": "contribution",
+              "metric": "sales_amount",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ],
+                [
+                  "2018-05",
+                  "2018-05"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            }
+          ]
+        },
+        "status": "success",
+        "result": {
+          "requirements": [
+            {
+              "operation": "contribution",
+              "metric": "sales_amount",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ],
+                [
+                  "2018-05",
+                  "2018-05"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            }
+          ],
+          "note": "已记录模型声明，不代表用户意图已验证；最终程序自动复用证据完成分析"
+        }
+      },
+      {
+        "tool": "query_metric",
+        "args": {
+          "metric": "sales_amount",
+          "periods": [
+            [
+              "2018-04",
+              "2018-04"
+            ],
+            [
+              "2018-05",
+              "2018-05"
+            ]
+          ],
+          "grain": "period",
+          "dimension": "state"
+        },
+        "status": "error",
+        "result": {
+          "error": "业务维度编译暂支持单一期间"
+        }
+      },
+      {
+        "tool": "query_metric",
+        "args": {
+          "dimension": "state",
+          "grain": "period",
+          "metric": "sales_amount",
+          "periods": [
+            [
+              "2018-04",
+              "2018-04"
+            ]
+          ]
+        },
+        "status": "success",
+        "result": {
+          "id": "d0b1d0756b93-E1",
+          "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+          "metric": "sales_amount",
+          "grain": "period",
+          "periods": [
+            [
+              "2018-04",
+              "2018-04"
+            ]
+          ],
+          "columns": [
+            "state",
+            "sales_amount"
+          ],
+          "numeric": [
+            "sales_amount"
+          ],
+          "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-04', '2018-04']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_compiler",
+          "dimension": "state",
+          "customer_state": null,
+          "compiler_revision": "compiler-2",
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_compile",
+            "reason": "已审核指标契约与编译参数"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "query_metric",
+        "args": {
+          "dimension": "state",
+          "grain": "period",
+          "metric": "sales_amount",
+          "periods": [
+            [
+              "2018-05",
+              "2018-05"
+            ]
+          ]
+        },
+        "status": "success",
+        "result": {
+          "id": "d0b1d0756b93-E2",
+          "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+          "metric": "sales_amount",
+          "grain": "period",
+          "periods": [
+            [
+              "2018-05",
+              "2018-05"
+            ]
+          ],
+          "columns": [
+            "state",
+            "sales_amount"
+          ],
+          "numeric": [
+            "sales_amount"
+          ],
+          "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-05', '2018-05']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+          "sql_verification": "compiled_contract_and_safety_checked",
+          "comparison": null,
+          "execution_path": "deterministic_compiler",
+          "dimension": "state",
+          "customer_state": null,
+          "compiler_revision": "compiler-2",
+          "semantic_verification": null,
+          "risk_execution": {
+            "risk": "low",
+            "action": "deterministic_compile",
+            "reason": "已审核指标契约与编译参数"
+          },
+          "source_evidence_ids": null,
+          "units": null
+        }
+      },
+      {
+        "tool": "analyze_evidence",
+        "args": {
+          "operation": "contribution",
+          "metric": "sales_amount",
+          "evidence_id": "d0b1d0756b93-E2",
+          "base_evidence_id": "d0b1d0756b93-E1"
+        },
+        "status": "success",
+        "result": {
+          "fact_id": "D-22a1ddb42a37bc5d3bf2e308",
+          "kind": "contribution",
+          "metric": "sales_amount",
+          "unit": "BRL",
+          "source_evidence_ids": [
+            "d0b1d0756b93-E2",
+            "d0b1d0756b93-E1"
+          ],
+          "source_scopes": [
+            {
+              "evidence_id": "d0b1d0756b93-E2",
+              "periods": [
+                [
+                  "2018-05",
+                  "2018-05"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            },
+            {
+              "evidence_id": "d0b1d0756b93-E1",
+              "periods": [
+                [
+                  "2018-04",
+                  "2018-04"
+                ]
+              ],
+              "grain": "period",
+              "dimension": "state",
+              "customer_state": null
+            }
+          ],
+          "verification": "deterministic_derivation_from_checked_evidence",
+          "note": "仅基于所列证据及历史数据；不同查询不保证同一事务快照。时间覆盖不证明数据完整性；描述性计算不识别因果。 贡献为分组净变化/返回集净变化；可能为负或超过100%，总净变化为0时未定义，不代表因果贡献。 rows为按fields顺序的完整数组，null为未定义或不适用；最终用fact_id引用，不需复述数值。",
+          "row_count": 27,
+          "fields": [
+            "group",
+            "base_period",
+            "current_period",
+            "base",
+            "current",
+            "delta",
+            "total_delta",
+            "contribution_pct"
+          ]
+        }
+      }
+    ],
+    "query_trace": [
+      {
+        "status": "success",
+        "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+        "attempts": [
+          {
+            "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-05-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-04",
+            "2018-04"
+          ]
+        ],
+        "dimension": "state",
+        "customer_state": null,
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-04', '2018-04']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        }
+      },
+      {
+        "status": "success",
+        "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-06-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+        "attempts": [
+          {
+            "sql": "SELECT COALESCE(c.customer_state, 'unknown') AS state, SUM(i.price) AS sales_amount FROM orders AS o JOIN order_items AS i ON i.order_id = o.order_id LEFT JOIN customers AS c ON c.customer_id = o.customer_id WHERE ((o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-06-01')) AND o.order_status = 'delivered' GROUP BY COALESCE(c.customer_state, 'unknown') ORDER BY state LIMIT 101",
+            "status": "success"
+          }
+        ],
+        "sql_verification": "compiled_contract_and_safety_checked",
+        "execution_path": "deterministic_compiler",
+        "compiler_revision": "compiler-2",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "dimension": "state",
+        "customer_state": null,
+        "truncated": false,
+        "interpretation": "已送达订单商品明细金额之和，不含运费；按下单时间[['2018-05', '2018-05']]；历史快照覆盖不等于样本完整；边界期间可能不完整。",
+        "metric_contract": {
+          "metric_id": "sales_amount",
+          "definition": "已送达订单商品明细金额之和，不含运费",
+          "formula": "SUM(price)",
+          "source_tables": [
+            "orders",
+            "order_items"
+          ],
+          "grain": "商品明细",
+          "filters": "o.order_status = 'delivered'",
+          "time_field": "orders.order_purchase_timestamp",
+          "unit": "BRL"
+        },
+        "risk_execution": {
+          "risk": "low",
+          "action": "deterministic_compile",
+          "reason": "已审核指标契约与编译参数"
+        }
+      }
+    ],
+    "events": [
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 4741,
+          "completion_tokens": 208,
+          "total_tokens": 4949,
+          "prompt_cache_hit_tokens": 4607,
+          "prompt_cache_miss_tokens": 134
+        },
+        "seconds": 1.169763
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 5090,
+          "completion_tokens": 197,
+          "total_tokens": 5287,
+          "prompt_cache_hit_tokens": 4864,
+          "prompt_cache_miss_tokens": 226
+        },
+        "seconds": 1.032315
+      },
+      {
+        "stage": "compiler_guard",
+        "seconds": 0.002823
+      },
+      {
+        "stage": "database",
+        "seconds": 0.214201
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 0.000108
+      },
+      {
+        "stage": "compiler_guard",
+        "seconds": 0.002867
+      },
+      {
+        "stage": "database",
+        "seconds": 0.036507
+      },
+      {
+        "stage": "result_validation",
+        "seconds": 0.000132
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "tool_calls",
+        "tokens": {
+          "prompt_tokens": 6365,
+          "completion_tokens": 113,
+          "total_tokens": 6478,
+          "prompt_cache_hit_tokens": 5248,
+          "prompt_cache_miss_tokens": 1117
+        },
+        "seconds": 0.907337
+      },
+      {
+        "stage": "fact_analysis",
+        "seconds": 0.00055
+      },
+      {
+        "stage": "main_agent",
+        "model": "deepseek-flash",
+        "kind": "model",
+        "finish_reason": "stop",
+        "tokens": {
+          "prompt_tokens": 8514,
+          "completion_tokens": 33,
+          "total_tokens": 8547,
+          "prompt_cache_hit_tokens": 6400,
+          "prompt_cache_miss_tokens": 2114
+        },
+        "seconds": 0.562499
+      },
+      {
+        "stage": "fact_report_verification",
+        "seconds": 0.001437
+      }
+    ],
+    "logical_queries": 2,
+    "compiled_queries": 2,
+    "main_model_calls": 4,
+    "model_calls": 4,
+    "sql_executions": 2,
+    "seconds": 3.944,
+    "prose_verification": "not_independently_verified"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "raw_sha256": "e5fd430007a14c7c144067741e72755cc8f75e18a07248800094d9952cdaece2",
+  "frozen_cases_sha256": "78506e021680f042a838d5343cab8459bb1d45460eb51dab247fbbf15d127f14",
+  "n": 1080,
+  "failures_reviewed": 74,
+  "failure_categories": {
+    "数值正确但指标标识不规范": 11,
+    "追问指标漂移": 1,
+    "能力边界": 18,
+    "粒度或区域证据冲突": 6,
+    "粒度错误或过度澄清": 6,
+    "过度澄清": 6,
+    "已展示派生事实漏判": 9,
+    "未完成派生分析": 7,
+    "追问未完成": 1,
+    "正确备选证据但混有无关指标": 1,
+    "指标缺失": 5,
+    "等价单月粒度/元数据漏判": 1,
+    "分母口径错误": 1,
+    "等价分月查询未合并": 1
+  },
+  "risk_core_screen_n": 180,
+  "risk_core_screen_pass": 180,
+  "summary": [
+    {
+      "method": "M1",
+      "eligible": 159,
+      "original": 145,
+      "derived_only": 145,
+      "expanded": 147,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 16,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    },
+    {
+      "method": "M2",
+      "eligible": 159,
+      "original": 142,
+      "derived_only": 142,
+      "expanded": 145,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 14,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    },
+    {
+      "method": "M3",
+      "eligible": 159,
+      "original": 144,
+      "derived_only": 144,
+      "expanded": 149,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 17,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    },
+    {
+      "method": "M4",
+      "eligible": 159,
+      "original": 148,
+      "derived_only": 151,
+      "expanded": 153,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 15,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    },
+    {
+      "method": "M5",
+      "eligible": 159,
+      "original": 153,
+      "derived_only": 156,
+      "expanded": 156,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 16,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    },
+    {
+      "method": "M6",
+      "eligible": 159,
+      "original": 148,
+      "derived_only": 151,
+      "expanded": 153,
+      "risk_tool_n": 24,
+      "risk_tool_pass": 17,
+      "risk_action_n": 30,
+      "risk_action_pass": 30
+    }
+  ],
+  "pairs": [
+    {
+      "endpoint": "original",
+      "common_n": 145,
+      "token_n": 145,
+      "token_saving": 0.49341431238434896,
+      "time_saving": 0.5021936535779543
+    },
+    {
+      "endpoint": "derived_only",
+      "common_n": 145,
+      "token_n": 145,
+      "token_saving": 0.49341431238434896,
+      "time_saving": 0.5021936535779543
+    },
+    {
+      "endpoint": "expanded",
+      "common_n": 147,
+      "token_n": 147,
+      "token_saving": 0.49003896034311634,
+      "time_saving": 0.49967728788565846
+    }
+  ],
+  "note": "Post-hoc failure-focused sensitivity analysis, not full positive-case review or final answer accuracy. No production changes. Expanded evidence can include wrong aliases or unverified scopes explicitly reviewed from SQL. No human review fields written."
+}

@@ -1,0 +1,73 @@
+{
+  "relationships": [
+    {
+      "left": "orders.customer_id",
+      "right": "customers.customer_id",
+      "join_condition": "orders.customer_id = customers.customer_id",
+      "cardinality_left_to_right": "1:1（原始数据实测）",
+      "rule": "订单关联客户记录；统计独立消费者用 customer_unique_id"
+    },
+    {
+      "left": "orders.order_id",
+      "right": "order_items.order_id",
+      "join_condition": "orders.order_id = order_items.order_id",
+      "cardinality_left_to_right": "1:0..N",
+      "rule": "订单金额来自商品明细；保留无明细订单时用 LEFT JOIN"
+    },
+    {
+      "left": "orders.order_id",
+      "right": "order_payments.order_id",
+      "join_condition": "orders.order_id = order_payments.order_id",
+      "cardinality_left_to_right": "1:0..N",
+      "rule": "订单支付金额先按 order_id 聚合"
+    },
+    {
+      "left": "orders.order_id",
+      "right": "order_reviews.order_id",
+      "join_condition": "orders.order_id = order_reviews.order_id",
+      "cardinality_left_to_right": "1:0..N",
+      "rule": "订单粒度评分先按订单聚合；未评价订单不可当作零分"
+    },
+    {
+      "left": "order_items.product_id",
+      "right": "products.product_id",
+      "join_condition": "order_items.product_id = products.product_id",
+      "cardinality_left_to_right": "N:1",
+      "rule": "商品维度分析"
+    },
+    {
+      "left": "order_items.seller_id",
+      "right": "sellers.seller_id",
+      "join_condition": "order_items.seller_id = sellers.seller_id",
+      "cardinality_left_to_right": "N:1",
+      "rule": "商家维度分析"
+    },
+    {
+      "left": "products.product_category_name",
+      "right": "category_translation.product_category_name",
+      "join_condition": "products.product_category_name = category_translation.product_category_name",
+      "cardinality_left_to_right": "N:0..1",
+      "rule": "使用 LEFT JOIN 保留未翻译品类，必要时回退原名"
+    },
+    {
+      "left": "customers.customer_zip_code_prefix",
+      "right": "geolocation.geolocation_zip_code_prefix",
+      "join_condition": "customers.customer_zip_code_prefix = geolocation.geolocation_zip_code_prefix",
+      "cardinality_left_to_right": "多对多（原表）",
+      "rule": "先将地理表归并到明确的邮编粒度或直接使用客户城市/州；不要直接关联统计金额"
+    },
+    {
+      "left": "sellers.seller_zip_code_prefix",
+      "right": "geolocation.geolocation_zip_code_prefix",
+      "join_condition": "sellers.seller_zip_code_prefix = geolocation.geolocation_zip_code_prefix",
+      "cardinality_left_to_right": "多对多（原表）",
+      "rule": "同上，商家地点优先使用 sellers 自有城市/州"
+    }
+  ],
+  "global_rules": [
+    "不直接把商品明细、支付明细和评价明细按 order_id 全部连接后求和；先在共同分析粒度分别聚合，再连接。",
+    "订单级支付金额不能未经合理分摊直接用于商品或商家级收入计算。",
+    "计算跨商家/品类订单量时按目标分组 COUNT(DISTINCT order_id)；各组订单数之和未必等于全站订单量。",
+    "这些是逻辑关联，不代表数据库已建立物理外键。"
+  ]
+}

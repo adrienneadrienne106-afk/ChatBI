@@ -1,0 +1,13 @@
+# ChatBI V6.0.4
+
+Incremental patch for V6.0.3. Stop Streamlit, back up the source, extract into the ChatBI project root. No database or session schema change. The old V5 files remain unchanged.
+
+Run `python evaluation/test_v6.py`, `python evaluation/test_v602.py`, `python evaluation/test_v603.py`, `python evaluation/test_v604.py`, then `python -m streamlit run app_v6.py --server.port 8506`.
+
+- Default balanced mode adds one bounded evidence-gap checkpoint before the dedicated report call for diagnostic questions; the model can query or stop. Brief skips that checkpoint; deep adds it for all evidence-bearing Agent tasks. Limits (planning rounds/tools/soft seconds): brief 5/6/90, balanced 8/12/150, deep 10/16/210. Counts exclude the separate reporting request and NL2SQL subcalls; time limits are checked between calls, not hard cancellation. No guaranteed latency. A budget-limited incomplete review is marked partial for diagnostic balanced/deep tasks.
+- New analyze_results tool calculates range, top/bottom, and unweighted group median/mean from compatible nontruncated returned numeric columns. It does not prove the source SQL correct, or compute arbitrary causal effects. Existing Fact Bank comparisons/contributions remain in place. No general statistical significance or arbitrary ratio tool added.
+- Report prose gets conservative keyword-based business inference warnings; flagged reports are partial and the original wording is displayed with a warning. This is not full semantic verification; may miss errors or flag negated statements. No additional model critic is called.
+- Overview cards and table for fixed comparisons, category delta chart for compatible fixed category sales evidence, partial category label mapping, collapsed detailed evidence. Original SQL and trace available; existing history remains readable. Other result types retain existing chart controls.
+- Real previous V6 logs are used as offline evidence fixtures by existing tests. The new exploration test uses a mocked model/queries; live MySQL/DeepSeek, Streamlit rendering and SQLGlot integration must be tested locally. No new real-data queries were executed here.
+
+Acceptance: repeat quarterly follow-up (Q2 sales, compare Q1, why/risk) and monthly fulfillment/review analysis, plus a follow-up exploring delivery time vs negative reviews. Inspect exploration trace and new queries, not only success flag. Verify units, data scope, and whether remaining recommendations are external or unexecuted; compare time/token cost across depths. Keep V6.0.3 as baseline. V6.1 semantic SQL verification remains pending.

@@ -1,0 +1,450 @@
+{
+    "database": "olist",
+    "tables": {
+        "category_translation": {
+            "columns": [
+                {
+                    "name": "product_category_name",
+                    "type": "varchar(100)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "product_category_name_english",
+                    "type": "varchar(100)",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "product_category_name"
+            ],
+            "indexes": {}
+        },
+        "customers": {
+            "columns": [
+                {
+                    "name": "customer_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "customer_unique_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "customer_zip_code_prefix",
+                    "type": "bigint",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "customer_city",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "customer_state",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "customer_id"
+            ],
+            "indexes": {
+                "idx_unique_customer": {
+                    "unique": false,
+                    "columns": [
+                        "customer_unique_id"
+                    ]
+                }
+            }
+        },
+        "geolocation": {
+            "columns": [
+                {
+                    "name": "geolocation_zip_code_prefix",
+                    "type": "bigint",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "geolocation_lat",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "geolocation_lng",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "geolocation_city",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "geolocation_state",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [],
+            "indexes": {
+                "idx_zip_code": {
+                    "unique": false,
+                    "columns": [
+                        "geolocation_zip_code_prefix"
+                    ]
+                }
+            }
+        },
+        "order_items": {
+            "columns": [
+                {
+                    "name": "order_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "order_item_id",
+                    "type": "bigint",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "product_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "seller_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "shipping_limit_date",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "price",
+                    "type": "decimal(12,2)",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "freight_value",
+                    "type": "decimal(12,2)",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "order_id",
+                "order_item_id"
+            ],
+            "indexes": {
+                "idx_product": {
+                    "unique": false,
+                    "columns": [
+                        "product_id"
+                    ]
+                },
+                "idx_seller": {
+                    "unique": false,
+                    "columns": [
+                        "seller_id"
+                    ]
+                }
+            }
+        },
+        "order_payments": {
+            "columns": [
+                {
+                    "name": "order_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "payment_sequential",
+                    "type": "bigint",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "payment_type",
+                    "type": "varchar(20)",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "payment_installments",
+                    "type": "bigint",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "payment_value",
+                    "type": "decimal(12,2)",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "order_id",
+                "payment_sequential"
+            ],
+            "indexes": {}
+        },
+        "order_reviews": {
+            "columns": [
+                {
+                    "name": "review_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "order_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "review_score",
+                    "type": "bigint",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "review_comment_title",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "review_comment_message",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "review_creation_date",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "review_answer_timestamp",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "review_id",
+                "order_id"
+            ],
+            "indexes": {
+                "idx_order": {
+                    "unique": false,
+                    "columns": [
+                        "order_id"
+                    ]
+                }
+            }
+        },
+        "orders": {
+            "columns": [
+                {
+                    "name": "order_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "customer_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "order_status",
+                    "type": "varchar(20)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "order_purchase_timestamp",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "order_approved_at",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "order_delivered_carrier_date",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "order_delivered_customer_date",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "order_estimated_delivery_date",
+                    "type": "datetime",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "order_id"
+            ],
+            "indexes": {
+                "idx_customer": {
+                    "unique": false,
+                    "columns": [
+                        "customer_id"
+                    ]
+                },
+                "idx_order_status": {
+                    "unique": false,
+                    "columns": [
+                        "order_status"
+                    ]
+                },
+                "idx_purchase_time": {
+                    "unique": false,
+                    "columns": [
+                        "order_purchase_timestamp"
+                    ]
+                }
+            }
+        },
+        "products": {
+            "columns": [
+                {
+                    "name": "product_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "product_category_name",
+                    "type": "varchar(100)",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_name_lenght",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_description_lenght",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_photos_qty",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_weight_g",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_length_cm",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_height_cm",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "product_width_cm",
+                    "type": "double",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "product_id"
+            ],
+            "indexes": {
+                "idx_category": {
+                    "unique": false,
+                    "columns": [
+                        "product_category_name"
+                    ]
+                }
+            }
+        },
+        "sellers": {
+            "columns": [
+                {
+                    "name": "seller_id",
+                    "type": "char(32)",
+                    "nullable": false,
+                    "description": ""
+                },
+                {
+                    "name": "seller_zip_code_prefix",
+                    "type": "bigint",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "seller_city",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                },
+                {
+                    "name": "seller_state",
+                    "type": "text",
+                    "nullable": true,
+                    "description": ""
+                }
+            ],
+            "primary_key": [
+                "seller_id"
+            ],
+            "indexes": {}
+        }
+    }
+}

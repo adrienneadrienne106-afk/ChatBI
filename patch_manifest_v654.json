@@ -1,0 +1,66 @@
+{
+  "version": "6.5.4",
+  "base": "6.5.3",
+  "files": [
+    {
+      "path": "app_agent_lab.py",
+      "sha256": "f2f738d3bc408ae548da4f09aac601b38de257737cd02934427caea8ad7d82a7",
+      "base_sha256": "ca16ec731097061d570f6a947cc05357baf74d574776ce583cebe9fc4ecf47f8"
+    },
+    {
+      "path": "src/chatbi_main_agent.py",
+      "sha256": "f004d2211cc2e659bd5f78ac6624153547cec4c44e222302948554c6f5050d15",
+      "base_sha256": "b9355c45d295337e8aa840c9a8508cc706326e04b68d9b9ed9abaab080863940"
+    },
+    {
+      "path": "src/chatbi_answer_contract.py",
+      "sha256": "c83ef76c21ea3ff31419664d38606519ad8094c6120f3a6ae8b1ed20394817b5",
+      "base_sha256": "6313d083092eb44300fd8dfced5b6e88153f577653179594392b6495fe06e3de"
+    },
+    {
+      "path": "src/chatbi_fact_bank.py",
+      "sha256": "ec4697e5d9b33efe65b9bf55ca2c0471a9f40e0ac568f7538b4ecb01879e622c",
+      "base_sha256": "4739054a4d36f9a76b135f88fa92807db984efbce385042917dbef7a3fabb203"
+    },
+    {
+      "path": "src/chatbi_fact_report.py",
+      "sha256": "37307e9542ef54f1784eb9885292eb9f6e5276d78a3d3ab07e5396f01cc24a00",
+      "base_sha256": "533e0d079f3c625f3bb06c18ccdbfb4663a471cf59fdba4ba5ab997bcf3a1e22"
+    },
+    {
+      "path": "src/chatbi_conclusion.py",
+      "sha256": "2be57113c2722899f8ce52dd1d838c356a6716ef76aa3f00979881d77e57c1be",
+      "base_sha256": "ab9fa8826524c192940b3c6b75d84e87b3d4aa8d01a301c6802a559ea68850cb"
+    },
+    {
+      "path": "src/chatbi_plan_review.py",
+      "sha256": "f500cfe394167dc885419d8acea23fe512c749763f27b210437d89a1a9a3997a",
+      "base_sha256": "31b5e9f45ebc60b63d471a5904caeca3d0e0b677834c297728c31d79ce7f92f4"
+    },
+    {
+      "path": "src/chatbi_enterprise_ui.py",
+      "sha256": "beea513ac062ba6f514f8b11b0416997eb4b2550d0f8f817867fc09d44aa6ff9",
+      "base_sha256": "ca1c72de9ba60aa785c400d151a6f2600f5670c473ec53eb3dbdff401112f464"
+    },
+    {
+      "path": "src/chatbi_business_insights.py",
+      "sha256": "2273914ce361ad70df582c3e1f077097bb1132583c70834623ffbcbe4daeca5b",
+      "base_sha256": null
+    },
+    {
+      "path": "src/chatbi_recovery_status.py",
+      "sha256": "04c63a5a65b246f7c93070b59ad28d4b4dac8b37d6dc06eef1f808cd8b4e570d",
+      "base_sha256": null
+    },
+    {
+      "path": "evaluation/test_enterprise_ui.py",
+      "sha256": "798c24302b8fbaa04a785edb505a965db02495b961eb6e6a468627f0e11003bb",
+      "base_sha256": "61a9f4adb894f4d9db2f1a3021da97a31a268ed8b8c9c3b62236f7d474e5e0aa"
+    },
+    {
+      "path": "evaluation/test_v654_finish.py",
+      "sha256": "dc9a3273f165647ce720701b325752959285a5baf2d0f2f000b4fd1e48d57bc2",
+      "base_sha256": null
+    }
+  ]
+}

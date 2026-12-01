@@ -1,0 +1,514 @@
+{
+  "note": "人工设计相关性标签；无数据库、无LLM；指标检索排名不等于SQL或问答正确；保留集非外部盲测。注入覆盖包含全量回退，知识UTF-8字节数不是Token。",
+  "dense_statuses": [
+    "ready"
+  ],
+  "all": {
+    "n": 60,
+    "ranking": {
+      "alias": {
+        "status": "measured",
+        "recall_at_5": 0.55,
+        "precision_at_5": 0.136667,
+        "all_hit_at_5": 0.55,
+        "hit_at_1": 0.55,
+        "mrr": 0.55
+      },
+      "bm25": {
+        "status": "measured",
+        "recall_at_5": 0.975,
+        "precision_at_5": 0.226667,
+        "all_hit_at_5": 0.966667,
+        "hit_at_1": 0.833333,
+        "mrr": 0.891793
+      },
+      "dense": {
+        "status": "measured",
+        "recall_at_5": 0.958333,
+        "precision_at_5": 0.223333,
+        "all_hit_at_5": 0.95,
+        "hit_at_1": 0.783333,
+        "mrr": 0.853367
+      },
+      "rrf": {
+        "status": "measured",
+        "recall_at_5": 0.975,
+        "precision_at_5": 0.226667,
+        "all_hit_at_5": 0.966667,
+        "hit_at_1": 0.85,
+        "mrr": 0.905913
+      }
+    },
+    "selection": {
+      "full": {
+        "effective_modes": [
+          "full"
+        ],
+        "all_gold_covered": 1,
+        "mean_recall": 1.0,
+        "mean_injected_metrics": 25,
+        "mean_knowledge_bytes": 35773,
+        "mean_seconds": 0.001028,
+        "fallback_n": 0
+      },
+      "retrieval": {
+        "effective_modes": [
+          "retrieval"
+        ],
+        "all_gold_covered": 1,
+        "mean_recall": 1.0,
+        "mean_injected_metrics": 12.5,
+        "mean_knowledge_bytes": 28889.3,
+        "mean_seconds": 0.000966,
+        "fallback_n": 27
+      },
+      "hybrid": {
+        "effective_modes": [
+          "rrf"
+        ],
+        "all_gold_covered": 1,
+        "mean_recall": 1.0,
+        "mean_injected_metrics": 15.2333,
+        "mean_knowledge_bytes": 30636.33,
+        "mean_seconds": 0.118325,
+        "fallback_n": 27
+      }
+    },
+    "expansion_ablation": {
+      "seeds_only": {
+        "all_gold_covered": 0.966667,
+        "mean_recall": 0.975,
+        "mean_metrics": 5
+      },
+      "seeds_plus_dependencies": {
+        "all_gold_covered": 0.983333,
+        "mean_recall": 0.983333,
+        "mean_metrics": 7.3333
+      }
+    }
+  },
+  "by_kind": {
+    "explicit": {
+      "n": 25,
+      "ranking": {
+        "alias": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 1.0,
+          "mrr": 1.0
+        },
+        "bm25": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.92,
+          "mrr": 0.953333
+        },
+        "dense": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.96,
+          "mrr": 0.98
+        },
+        "rrf": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.96,
+          "mrr": 0.98
+        }
+      },
+      "selection": {
+        "full": {
+          "effective_modes": [
+            "full"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.001024,
+          "fallback_n": 0
+        },
+        "retrieval": {
+          "effective_modes": [
+            "retrieval"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 2,
+          "mean_knowledge_bytes": 23038,
+          "mean_seconds": 0.000972,
+          "fallback_n": 0
+        },
+        "hybrid": {
+          "effective_modes": [
+            "rrf"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 7.2,
+          "mean_knowledge_bytes": 26365.56,
+          "mean_seconds": 0.101083,
+          "fallback_n": 0
+        }
+      },
+      "expansion_ablation": {
+        "seeds_only": {
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_metrics": 5
+        },
+        "seeds_plus_dependencies": {
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_metrics": 7.2
+        }
+      }
+    },
+    "multi": {
+      "n": 10,
+      "ranking": {
+        "alias": {
+          "status": "measured",
+          "recall_at_5": 0.8,
+          "precision_at_5": 0.32,
+          "all_hit_at_5": 0.8,
+          "hit_at_1": 0.8,
+          "mrr": 0.8
+        },
+        "bm25": {
+          "status": "measured",
+          "recall_at_5": 0.95,
+          "precision_at_5": 0.38,
+          "all_hit_at_5": 0.9,
+          "hit_at_1": 0.9,
+          "mrr": 0.95
+        },
+        "dense": {
+          "status": "measured",
+          "recall_at_5": 0.95,
+          "precision_at_5": 0.38,
+          "all_hit_at_5": 0.9,
+          "hit_at_1": 0.9,
+          "mrr": 0.95
+        },
+        "rrf": {
+          "status": "measured",
+          "recall_at_5": 0.95,
+          "precision_at_5": 0.38,
+          "all_hit_at_5": 0.9,
+          "hit_at_1": 0.9,
+          "mrr": 0.95
+        }
+      },
+      "selection": {
+        "full": {
+          "effective_modes": [
+            "full"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.001022,
+          "fallback_n": 0
+        },
+        "retrieval": {
+          "effective_modes": [
+            "retrieval"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 7.5,
+          "mean_knowledge_bytes": 26308.3,
+          "mean_seconds": 0.000969,
+          "fallback_n": 2
+        },
+        "hybrid": {
+          "effective_modes": [
+            "rrf"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 10.9,
+          "mean_knowledge_bytes": 28471.6,
+          "mean_seconds": 0.120864,
+          "fallback_n": 2
+        }
+      },
+      "expansion_ablation": {
+        "seeds_only": {
+          "all_gold_covered": 0.9,
+          "mean_recall": 0.95,
+          "mean_metrics": 5
+        },
+        "seeds_plus_dependencies": {
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_metrics": 7.4
+        }
+      }
+    },
+    "paraphrase": {
+      "n": 25,
+      "ranking": {
+        "alias": {
+          "status": "measured",
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "all_hit_at_5": 0.0,
+          "hit_at_1": 0.0,
+          "mrr": 0
+        },
+        "bm25": {
+          "status": "measured",
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "all_hit_at_5": 0.96,
+          "hit_at_1": 0.72,
+          "mrr": 0.80697
+        },
+        "dense": {
+          "status": "measured",
+          "recall_at_5": 0.92,
+          "precision_at_5": 0.184,
+          "all_hit_at_5": 0.92,
+          "hit_at_1": 0.56,
+          "mrr": 0.688081
+        },
+        "rrf": {
+          "status": "measured",
+          "recall_at_5": 0.96,
+          "precision_at_5": 0.192,
+          "all_hit_at_5": 0.96,
+          "hit_at_1": 0.72,
+          "mrr": 0.81419
+        }
+      },
+      "selection": {
+        "full": {
+          "effective_modes": [
+            "full"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.001035,
+          "fallback_n": 0
+        },
+        "retrieval": {
+          "effective_modes": [
+            "retrieval"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.000957,
+          "fallback_n": 25
+        },
+        "hybrid": {
+          "effective_modes": [
+            "rrf"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.134551,
+          "fallback_n": 25
+        }
+      },
+      "expansion_ablation": {
+        "seeds_only": {
+          "all_gold_covered": 0.96,
+          "mean_recall": 0.96,
+          "mean_metrics": 5
+        },
+        "seeds_plus_dependencies": {
+          "all_gold_covered": 0.96,
+          "mean_recall": 0.96,
+          "mean_metrics": 7.44
+        }
+      }
+    }
+  },
+  "by_split": {
+    "dev": {
+      "n": 40,
+      "ranking": {
+        "alias": {
+          "status": "measured",
+          "recall_at_5": 0.55,
+          "precision_at_5": 0.135,
+          "all_hit_at_5": 0.55,
+          "hit_at_1": 0.55,
+          "mrr": 0.55
+        },
+        "bm25": {
+          "status": "measured",
+          "recall_at_5": 0.9625,
+          "precision_at_5": 0.22,
+          "all_hit_at_5": 0.95,
+          "hit_at_1": 0.8,
+          "mrr": 0.868939
+        },
+        "dense": {
+          "status": "measured",
+          "recall_at_5": 0.9375,
+          "precision_at_5": 0.215,
+          "all_hit_at_5": 0.925,
+          "hit_at_1": 0.75,
+          "mrr": 0.832134
+        },
+        "rrf": {
+          "status": "measured",
+          "recall_at_5": 0.9625,
+          "precision_at_5": 0.22,
+          "all_hit_at_5": 0.95,
+          "hit_at_1": 0.825,
+          "mrr": 0.883869
+        }
+      },
+      "selection": {
+        "full": {
+          "effective_modes": [
+            "full"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.001032,
+          "fallback_n": 0
+        },
+        "retrieval": {
+          "effective_modes": [
+            "retrieval"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 12.475,
+          "mean_knowledge_bytes": 28873.78,
+          "mean_seconds": 0.000971,
+          "fallback_n": 18
+        },
+        "hybrid": {
+          "effective_modes": [
+            "rrf"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 15.1,
+          "mean_knowledge_bytes": 30536.53,
+          "mean_seconds": 0.118362,
+          "fallback_n": 18
+        }
+      },
+      "expansion_ablation": {
+        "seeds_only": {
+          "all_gold_covered": 0.95,
+          "mean_recall": 0.9625,
+          "mean_metrics": 5
+        },
+        "seeds_plus_dependencies": {
+          "all_gold_covered": 0.975,
+          "mean_recall": 0.975,
+          "mean_metrics": 7.275
+        }
+      }
+    },
+    "holdout": {
+      "n": 20,
+      "ranking": {
+        "alias": {
+          "status": "measured",
+          "recall_at_5": 0.55,
+          "precision_at_5": 0.14,
+          "all_hit_at_5": 0.55,
+          "hit_at_1": 0.55,
+          "mrr": 0.55
+        },
+        "bm25": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.24,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.9,
+          "mrr": 0.9375
+        },
+        "dense": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.24,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.85,
+          "mrr": 0.895833
+        },
+        "rrf": {
+          "status": "measured",
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.24,
+          "all_hit_at_5": 1.0,
+          "hit_at_1": 0.9,
+          "mrr": 0.95
+        }
+      },
+      "selection": {
+        "full": {
+          "effective_modes": [
+            "full"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 25,
+          "mean_knowledge_bytes": 35773,
+          "mean_seconds": 0.00102,
+          "fallback_n": 0
+        },
+        "retrieval": {
+          "effective_modes": [
+            "retrieval"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 12.55,
+          "mean_knowledge_bytes": 28920.35,
+          "mean_seconds": 0.000954,
+          "fallback_n": 9
+        },
+        "hybrid": {
+          "effective_modes": [
+            "rrf"
+          ],
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_injected_metrics": 15.5,
+          "mean_knowledge_bytes": 30835.95,
+          "mean_seconds": 0.118251,
+          "fallback_n": 9
+        }
+      },
+      "expansion_ablation": {
+        "seeds_only": {
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_metrics": 5
+        },
+        "seeds_plus_dependencies": {
+          "all_gold_covered": 1,
+          "mean_recall": 1.0,
+          "mean_metrics": 7.45
+        }
+      }
+    }
+  }
+}

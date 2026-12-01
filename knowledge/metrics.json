@@ -1,0 +1,584 @@
+{
+  "database": "olist",
+  "version": "1.0",
+  "note": "项目定义，非Olist官方指标。默认全历史，金额BRL，时间按订单下单时间。比率单位为百分数。无有效分母返回NULL。",
+  "metrics": [
+    {
+      "metric_id": "total_orders",
+      "label_zh": "总订单量",
+      "domain": "交易",
+      "definition": "全部状态的订单数量",
+      "formula": "COUNT(*)",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "全部订单",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "笔",
+      "dimensions": [],
+      "aliases": [
+        "总订单量"
+      ],
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders o",
+      "example_question": "历史总订单量是多少？",
+      "note": ""
+    },
+    {
+      "metric_id": "delivered_orders",
+      "label_zh": "已送达订单量",
+      "domain": "交易",
+      "definition": "状态为delivered的订单数",
+      "formula": "COUNT(*)",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "笔",
+      "dimensions": [],
+      "aliases": [
+        "已送达订单量"
+      ],
+      "sql": "SELECT COUNT(*) AS delivered_orders FROM orders o WHERE o.order_status = 'delivered'",
+      "example_question": "已送达订单有多少笔？",
+      "note": ""
+    },
+    {
+      "metric_id": "sales_amount",
+      "label_zh": "商品销售额",
+      "domain": "交易",
+      "definition": "已送达订单商品明细金额之和，不含运费",
+      "formula": "SUM(price)",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商品明细",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL",
+      "dimensions": [],
+      "aliases": [
+        "商品销售额"
+      ],
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达订单的商品销售额是多少？",
+      "note": "不等于平台净收入或支付金额。"
+    },
+    {
+      "metric_id": "payment_amount",
+      "label_zh": "支付金额",
+      "domain": "交易",
+      "definition": "已送达订单对应支付记录金额合计",
+      "formula": "SUM(payment_value)",
+      "source_tables": [
+        "orders",
+        "order_payments"
+      ],
+      "grain": "支付记录",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL",
+      "dimensions": [],
+      "aliases": [
+        "支付金额"
+      ],
+      "sql": "SELECT SUM(p.payment_value) AS payment_amount FROM orders o JOIN order_payments p ON o.order_id = p.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达订单对应的支付金额是多少？",
+      "note": "支付金额可能含运费；不代表退款后净收入。若询问全部订单支付金额，需明确取消等状态的处理。"
+    },
+    {
+      "metric_id": "average_order_value",
+      "label_zh": "客单价",
+      "domain": "交易",
+      "definition": "已送达订单中有商品明细的订单平均商品金额",
+      "formula": "商品销售额 / 有商品明细的已送达订单数",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "订单（由明细汇总）",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL/笔",
+      "dimensions": [],
+      "aliases": [
+        "客单价"
+      ],
+      "sql": "SELECT ROUND(SUM(i.price)/NULLIF(COUNT(DISTINCT i.order_id),0),2) AS average_order_value FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达订单的平均客单价是多少？",
+      "note": "本项目指订单均价；人均消费金额另有定义。"
+    },
+    {
+      "metric_id": "average_item_price",
+      "label_zh": "件单价",
+      "domain": "交易",
+      "definition": "已送达订单的平均商品明细金额",
+      "formula": "SUM(price) / COUNT(*)",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商品明细",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL/件",
+      "dimensions": [],
+      "aliases": [
+        "件单价"
+      ],
+      "sql": "SELECT ROUND(AVG(i.price),2) AS average_item_price FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达商品平均件单价是多少？",
+      "note": "明细行视作一件；金额字段不能为空，AVG忽略NULL。"
+    },
+    {
+      "metric_id": "ordering_users",
+      "label_zh": "下单用户数",
+      "domain": "用户",
+      "definition": "至少有一笔订单的独立消费者数",
+      "formula": "COUNT(DISTINCT customer_unique_id)",
+      "source_tables": [
+        "orders",
+        "customers"
+      ],
+      "grain": "消费者",
+      "filters": "全部订单",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "人",
+      "dimensions": [],
+      "aliases": [
+        "下单用户数"
+      ],
+      "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS ordering_users FROM orders o JOIN customers c ON o.customer_id = c.customer_id",
+      "example_question": "历史下单用户数是多少？",
+      "note": ""
+    },
+    {
+      "metric_id": "purchasing_users",
+      "label_zh": "购买用户数",
+      "domain": "用户",
+      "definition": "至少有一笔已送达订单的独立消费者数",
+      "formula": "COUNT(DISTINCT customer_unique_id)",
+      "source_tables": [
+        "orders",
+        "customers"
+      ],
+      "grain": "消费者",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "人",
+      "dimensions": [],
+      "aliases": [
+        "购买用户数"
+      ],
+      "sql": "SELECT COUNT(DISTINCT c.customer_unique_id) AS purchasing_users FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_status = 'delivered'",
+      "example_question": "历史购买用户数是多少？",
+      "note": ""
+    },
+    {
+      "metric_id": "repeat_users",
+      "label_zh": "复购用户数",
+      "domain": "用户",
+      "definition": "期间内有至少两笔已送达订单的独立消费者数量",
+      "formula": "COUNT(消费者 WHERE 订单数>=2)",
+      "source_tables": [
+        "orders",
+        "customers"
+      ],
+      "grain": "消费者",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "人",
+      "dimensions": [],
+      "aliases": [
+        "复购用户数"
+      ],
+      "sql": "SELECT COUNT(*) AS repeat_users FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_status = 'delivered' GROUP BY c.customer_unique_id HAVING COUNT(DISTINCT o.order_id)>=2) u",
+      "example_question": "历史复购用户有多少？",
+      "note": "按customer_unique_id识别，不是按customer_id。"
+    },
+    {
+      "metric_id": "repeat_rate",
+      "label_zh": "复购率",
+      "domain": "用户",
+      "definition": "复购用户占购买用户比例",
+      "formula": "复购用户数 / 购买用户数 * 100",
+      "source_tables": [
+        "orders",
+        "customers"
+      ],
+      "grain": "消费者",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "复购率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN n>=2 THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS repeat_rate FROM (SELECT c.customer_unique_id, COUNT(DISTINCT o.order_id) AS n FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_status = 'delivered' GROUP BY c.customer_unique_id) u",
+      "example_question": "历史购买用户复购率是多少？",
+      "note": "按同一统计期间内的已送达订单计数，不是跨期留存。"
+    },
+    {
+      "metric_id": "spend_per_user",
+      "label_zh": "人均消费金额",
+      "domain": "用户",
+      "definition": "已送达商品金额除以有商品明细的独立购买用户数",
+      "formula": "商品销售额 / 对应独立购买用户数",
+      "source_tables": [
+        "orders",
+        "order_items",
+        "customers"
+      ],
+      "grain": "消费者",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL/人",
+      "dimensions": [],
+      "aliases": [
+        "人均消费金额"
+      ],
+      "sql": "SELECT ROUND(SUM(i.price)/NULLIF(COUNT(DISTINCT c.customer_unique_id),0),2) AS spend_per_user FROM orders o JOIN order_items i ON o.order_id = i.order_id JOIN customers c ON o.customer_id=c.customer_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达商品的人均消费金额是多少？",
+      "note": ""
+    },
+    {
+      "metric_id": "items_sold",
+      "label_zh": "商品销量",
+      "domain": "商品",
+      "definition": "已送达订单中的商品明细行数",
+      "formula": "COUNT(*)",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商品明细",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "件",
+      "dimensions": [],
+      "aliases": [
+        "商品销量"
+      ],
+      "sql": "SELECT COUNT(*) AS items_sold FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "已送达商品销量是多少？",
+      "note": "数据没有独立quantity字段，明细行按一件统计。"
+    },
+    {
+      "metric_id": "sold_products",
+      "label_zh": "成交商品数",
+      "domain": "商品",
+      "definition": "至少出现在一个已送达订单中的不同商品ID数量",
+      "formula": "COUNT(DISTINCT product_id)",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商品",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "个",
+      "dimensions": [],
+      "aliases": [
+        "成交商品数"
+      ],
+      "sql": "SELECT COUNT(DISTINCT i.product_id) AS sold_products FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "有多少种商品发生已送达成交？",
+      "note": "不是在售SKU数，数据没有在售状态。"
+    },
+    {
+      "metric_id": "category_sales_share",
+      "label_zh": "品类销售额占比",
+      "domain": "商品",
+      "definition": "各品类已送达商品金额占全部已送达商品金额比例",
+      "formula": "品类销售额 / 全部商品销售额 * 100",
+      "source_tables": [
+        "orders",
+        "order_items",
+        "products",
+        "category_translation"
+      ],
+      "grain": "品类",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [
+        "category"
+      ],
+      "aliases": [
+        "品类销售额占比"
+      ],
+      "sql": "WITH cat AS (SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category, SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON o.order_id = i.order_id JOIN products p ON i.product_id = p.product_id LEFT JOIN category_translation t ON p.product_category_name = t.product_category_name WHERE o.order_status = 'delivered' GROUP BY COALESCE(t.product_category_name_english, p.product_category_name, 'unknown'))\nSELECT category, sales_amount, ROUND(100.0*sales_amount/NULLIF(SUM(sales_amount) OVER (),0),2) AS category_sales_share FROM cat ORDER BY sales_amount DESC, category",
+      "example_question": "各商品品类的销售额及占比是多少？",
+      "note": "缺失品类归unknown，未翻译品类保留原名；分母为所有品类金额。"
+    },
+    {
+      "metric_id": "active_sellers",
+      "label_zh": "活跃商家数",
+      "domain": "商家",
+      "definition": "有已送达商品明细的商家数",
+      "formula": "COUNT(DISTINCT seller_id)",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商家",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "家",
+      "dimensions": [],
+      "aliases": [
+        "活跃商家数"
+      ],
+      "sql": "SELECT COUNT(DISTINCT i.seller_id) AS active_sellers FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered'",
+      "example_question": "有已送达订单的活跃商家有多少？",
+      "note": ""
+    },
+    {
+      "metric_id": "seller_sales",
+      "label_zh": "商家销售额",
+      "domain": "商家",
+      "definition": "每个商家对应的已送达商品金额",
+      "formula": "SUM(price) GROUP BY seller_id",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商家",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "BRL",
+      "dimensions": [
+        "seller_id"
+      ],
+      "aliases": [
+        "商家销售额"
+      ],
+      "sql": "SELECT i.seller_id, SUM(i.price) AS seller_sales FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered' GROUP BY i.seller_id ORDER BY seller_sales DESC, i.seller_id",
+      "example_question": "各商家的商品销售额排名如何？",
+      "note": "不代表商家结算净收入。"
+    },
+    {
+      "metric_id": "seller_orders",
+      "label_zh": "商家订单量",
+      "domain": "商家",
+      "definition": "每个商家参与的已送达订单去重数量",
+      "formula": "COUNT(DISTINCT order_id) GROUP BY seller_id",
+      "source_tables": [
+        "orders",
+        "order_items"
+      ],
+      "grain": "商家",
+      "filters": "o.order_status = 'delivered'",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "笔",
+      "dimensions": [
+        "seller_id"
+      ],
+      "aliases": [
+        "商家订单量"
+      ],
+      "sql": "SELECT i.seller_id, COUNT(DISTINCT i.order_id) AS seller_orders FROM orders o JOIN order_items i ON o.order_id = i.order_id WHERE o.order_status = 'delivered' GROUP BY i.seller_id ORDER BY seller_orders DESC, i.seller_id",
+      "example_question": "各商家的已送达订单量排名如何？",
+      "note": "跨商家订单可能被多个商家计数；商家订单量之和不是全站订单量。"
+    },
+    {
+      "metric_id": "delivery_rate",
+      "label_zh": "订单送达率",
+      "domain": "物流",
+      "definition": "状态为delivered的订单占全部订单的比例",
+      "formula": "delivered订单量 / 全部订单量 * 100",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "全部订单（分子按状态）",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "订单送达率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN o.order_status='delivered' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS delivery_rate FROM orders o",
+      "example_question": "订单送达率是多少？",
+      "note": "反映历史数据快照状态，并非实时或最终履约概率。"
+    },
+    {
+      "metric_id": "cancellation_rate",
+      "label_zh": "订单取消率",
+      "domain": "物流",
+      "definition": "状态为canceled的订单占全部订单的比例",
+      "formula": "canceled订单量 / 全部订单量 * 100",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "全部订单（分子按状态）",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "订单取消率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN o.order_status='canceled' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS cancellation_rate FROM orders o",
+      "example_question": "订单取消率是多少？",
+      "note": "反映历史数据快照状态，并非实时或最终履约概率。"
+    },
+    {
+      "metric_id": "unavailable_rate",
+      "label_zh": "无法履约率",
+      "domain": "物流",
+      "definition": "状态为unavailable的订单占全部订单的比例",
+      "formula": "unavailable订单量 / 全部订单量 * 100",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "全部订单（分子按状态）",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "无法履约率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN o.order_status='unavailable' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS unavailable_rate FROM orders o",
+      "example_question": "无法履约率是多少？",
+      "note": "反映历史数据快照状态，并非实时或最终履约概率。"
+    },
+    {
+      "metric_id": "average_fulfillment_days",
+      "label_zh": "平均履约时长",
+      "domain": "物流",
+      "definition": "已送达且下单、送达时间有效的订单平均下单至送达天数",
+      "formula": "AVG(时间差秒数 / 86400)",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "天",
+      "dimensions": [],
+      "aliases": [
+        "平均履约时长"
+      ],
+      "sql": "SELECT ROUND(AVG(TIMESTAMPDIFF(SECOND,o.order_purchase_timestamp,o.order_delivered_customer_date)/86400.0),2) AS average_fulfillment_days FROM orders o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp",
+      "example_question": "平均下单至送达耗时多少天？",
+      "note": "不将缺失时长填成0；只核对这两个端点的顺序。"
+    },
+    {
+      "metric_id": "late_delivery_rate",
+      "label_zh": "配送超时率",
+      "domain": "物流",
+      "definition": "有效已送达订单中实际送达自然日晚于预计送达自然日的比例",
+      "formula": "超时订单数 / 有效已送达订单数 * 100",
+      "source_tables": [
+        "orders"
+      ],
+      "grain": "订单",
+      "filters": "o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "配送超时率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN DATE(o.order_delivered_customer_date)>DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS late_delivery_rate FROM orders o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL",
+      "example_question": "已送达订单的配送超时率是多少？",
+      "note": "按自然日判断，同日送达不算超时。"
+    },
+    {
+      "metric_id": "average_review_score",
+      "label_zh": "评价平均分",
+      "domain": "服务",
+      "definition": "有效评价关联记录的平均评分",
+      "formula": "AVG(review_score)",
+      "source_tables": [
+        "orders",
+        "order_reviews"
+      ],
+      "grain": "评价-订单关联",
+      "filters": "评分1至5；全部状态",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "分",
+      "dimensions": [],
+      "aliases": [
+        "评价平均分"
+      ],
+      "sql": "SELECT ROUND(AVG(r.review_score),2) AS average_review_score FROM orders o JOIN order_reviews r ON o.order_id = r.order_id WHERE r.review_score BETWEEN 1 AND 5",
+      "example_question": "平台评价记录的平均评分是多少？",
+      "note": "按评价关联记录加权；不是独立评价ID或订单平均分。"
+    },
+    {
+      "metric_id": "negative_review_rate",
+      "label_zh": "差评率",
+      "domain": "服务",
+      "definition": "有效评价关联记录中评分1或2分的比例",
+      "formula": "1至2分记录数 / 1至5分记录数 * 100",
+      "source_tables": [
+        "orders",
+        "order_reviews"
+      ],
+      "grain": "评价-订单关联",
+      "filters": "评分1至5；全部状态",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "差评率"
+      ],
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN r.review_score<=2 THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS negative_review_rate FROM orders o JOIN order_reviews r ON o.order_id = r.order_id WHERE r.review_score BETWEEN 1 AND 5",
+      "example_question": "平台评价记录的差评率是多少？",
+      "note": "差评阈值为本项目定义。"
+    },
+    {
+      "metric_id": "review_coverage",
+      "label_zh": "订单评价覆盖率",
+      "domain": "服务",
+      "definition": "所有订单中至少有一条有效评分的订单比例",
+      "formula": "有有效评价订单数 / 全部订单数 * 100",
+      "source_tables": [
+        "orders",
+        "order_reviews"
+      ],
+      "grain": "订单",
+      "filters": "全部订单；评价评分1至5",
+      "time_field": "orders.order_purchase_timestamp",
+      "time_scope": "全历史；有时间条件时按下单时间过滤，复购在所选期间内重新计算",
+      "unit": "%",
+      "dimensions": [],
+      "aliases": [
+        "订单评价覆盖率"
+      ],
+      "sql": "SELECT ROUND(100.0*COUNT(DISTINCT r.order_id)/NULLIF(COUNT(DISTINCT o.order_id),0),2) AS review_coverage FROM orders o LEFT JOIN order_reviews r ON o.order_id=r.order_id AND r.review_score BETWEEN 1 AND 5",
+      "example_question": "全部订单中有有效评价的比例是多少？",
+      "note": "未评价订单不作为零分。"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Cumulative upgrade for the original ChatBI.zip source tree. Includes latest versions from V6.1.1 semantic-dialogue3 to V6.2 delivery analysis in chronological order. Extract into the existing project root; overwrite files. No database, raw CSV, .env or history files included. Run python -B -X utf8 evaluation/test_delivery_analysis.py --live, then restart app_agent_lab.py.

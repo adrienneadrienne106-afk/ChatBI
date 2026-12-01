@@ -1,0 +1,177 @@
+{
+  "question": "分析2018年5月和6月的平均履约时长及差评率的变化，并提出核查建议。",
+  "restricted": {
+    "id": "E01",
+    "tool": "query_data",
+    "title": "按月份（2018-05、2018-06）分组，统计已送达订单的平均履约时长（天）、差评率（%）、评价平均分、配送超时率、订单评价覆盖率、已送达订单量",
+    "columns": [
+      "month",
+      "delivered_orders",
+      "average_fulfillment_days",
+      "negative_review_rate",
+      "average_review_score",
+      "late_delivery_rate",
+      "review_coverage"
+    ],
+    "rows": [
+      [
+        "2018-05",
+        6749,
+        "11.41902913",
+        "10.7875",
+        "4.2358",
+        "6.5639",
+        "99.5999"
+      ],
+      [
+        "2018-06",
+        6099,
+        "9.23921660",
+        "9.9819",
+        "4.3075",
+        "1.1647",
+        "99.6065"
+      ]
+    ],
+    "numeric": [
+      "delivered_orders",
+      "average_fulfillment_days",
+      "negative_review_rate",
+      "average_review_score",
+      "late_delivery_rate",
+      "review_coverage"
+    ],
+    "sql": "WITH delivered_orders AS (SELECT o.order_id, DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, o.order_purchase_timestamp, o.order_delivered_customer_date, o.order_estimated_delivery_date FROM orders AS o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-07-01'), review_agg AS (SELECT r.order_id, SUM(CASE WHEN r.review_score BETWEEN 1 AND 5 THEN r.review_score ELSE 0 END) AS score_sum, SUM(CASE WHEN r.review_score BETWEEN 1 AND 5 THEN 1 ELSE 0 END) AS valid_review_cnt, SUM(CASE WHEN r.review_score IN (1, 2) THEN 1 ELSE 0 END) AS negative_review_cnt FROM order_reviews AS r GROUP BY r.order_id) SELECT d.month AS month, COUNT(*) AS delivered_orders, AVG(CASE WHEN NOT d.order_delivered_customer_date IS NULL AND NOT d.order_purchase_timestamp IS NULL AND d.order_delivered_customer_date >= d.order_purchase_timestamp THEN TIMESTAMPDIFF(SECOND, d.order_purchase_timestamp, d.order_delivered_customer_date) / 86400 END) AS average_fulfillment_days, SUM(ra.negative_review_cnt) / NULLIF(SUM(ra.valid_review_cnt), 0) * 100 AS negative_review_rate, SUM(ra.score_sum) / NULLIF(SUM(ra.valid_review_cnt), 0) AS average_review_score, SUM(CASE WHEN NOT d.order_delivered_customer_date IS NULL AND NOT d.order_purchase_timestamp IS NULL AND d.order_delivered_customer_date >= d.order_purchase_timestamp AND NOT d.order_estimated_delivery_date IS NULL AND DATE(d.order_delivered_customer_date) > DATE(d.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN NOT d.order_delivered_customer_date IS NULL AND NOT d.order_purchase_timestamp IS NULL AND d.order_delivered_customer_date >= d.order_purchase_timestamp AND NOT d.order_estimated_delivery_date IS NULL THEN 1 ELSE 0 END), 0) * 100 AS late_delivery_rate, SUM(CASE WHEN ra.valid_review_cnt > 0 THEN 1 ELSE 0 END) / COUNT(*) * 100 AS review_coverage FROM delivered_orders AS d LEFT JOIN review_agg AS ra ON ra.order_id = d.order_id GROUP BY d.month ORDER BY d.month LIMIT 101",
+    "interpretation": "按下单时间筛选 2018-05-01 至 2018-06-30（不含 2018-07-01）的已送达订单，并按 DATE_FORMAT(order_purchase_timestamp, '%Y-%m') 分月。delivered_orders 为已送达订单量；average_fulfillment_days 仅纳入下单、送达时间有效且送达不早于下单的订单；late_delivery_rate 按自然日比较实际送达晚于预计送达日期，分母为相关日期有效的已送达订单；negative_review_rate 为 1-2 分评价记录数占有效评分（1-5）评价记录数比例；average_review_score 为有效评分评价记录的平均分；review_coverage 为至少有一条有效评分的已送达订单占已送达订单比例。比率均以百分数返回。",
+    "truncated": false,
+    "sql_verification": "safety_and_aggregate_gate_only",
+    "units": {
+      "delivered_orders": "笔",
+      "average_fulfillment_days": "天",
+      "negative_review_rate": "%",
+      "average_review_score": "分",
+      "late_delivery_rate": "%",
+      "review_coverage": "%"
+    },
+    "labels": {
+      "delivered_orders": "已送达订单量",
+      "average_fulfillment_days": "平均履约时长",
+      "negative_review_rate": "差评率",
+      "average_review_score": "评价平均分",
+      "late_delivery_rate": "配送超时率",
+      "review_coverage": "订单评价覆盖率"
+    },
+    "mixed_metrics": false
+  },
+  "additional": [
+    {
+      "id": "E04",
+      "tool": "query_data",
+      "title": "按月份（2018-05、2018-06）分组，统计已送达订单中实际送达日期晚于预计送达日期的超时订单数，以及实际送达日期不晚于预计送达日期的按时订单数",
+      "columns": [
+        "month",
+        "late_delivered_orders",
+        "on_time_delivered_orders"
+      ],
+      "rows": [
+        [
+          "2018-05",
+          "443",
+          "6306"
+        ],
+        [
+          "2018-06",
+          "71",
+          "6025"
+        ]
+      ],
+      "numeric": [
+        "late_delivered_orders",
+        "on_time_delivered_orders"
+      ],
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(CASE WHEN DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) AS late_delivered_orders, SUM(CASE WHEN DATE(o.order_delivered_customer_date) <= DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) AS on_time_delivered_orders FROM orders AS o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= '2018-05-01 00:00:00' AND o.order_purchase_timestamp < '2018-07-01 00:00:00' AND NOT o.order_delivered_customer_date IS NULL AND NOT o.order_estimated_delivery_date IS NULL GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+      "interpretation": "口径：按下单时间筛选 2018-05-01 至 2018-06-30（含）的已送达订单；按自然日比较实际送达日期与预计送达日期，实际送达日期晚于预计送达日期计为超时订单，不晚于计为按时订单；仅纳入实际送达日期和预计送达日期均有效的已送达订单；按月下单月份分组。",
+      "truncated": false,
+      "sql_verification": "safety_and_aggregate_gate_only",
+      "units": {},
+      "labels": {},
+      "mixed_metrics": false
+    },
+    {
+      "id": "E05",
+      "tool": "query_data",
+      "title": "按月份（2018-05、2018-06）分组，统计已送达订单的平均下单至批准时长（天）、平均批准至承运商交接时长（天）、平均承运商交接至送达时长（天）",
+      "columns": [
+        "month",
+        "avg_purchase_to_approval_days",
+        "avg_approval_to_carrier_days",
+        "avg_carrier_to_delivery_days"
+      ],
+      "rows": [
+        [
+          "2018-05",
+          "0.37518909",
+          "2.33504489",
+          "8.73461098"
+        ],
+        [
+          "2018-06",
+          "0.36357559",
+          "2.24783452",
+          "6.68400108"
+        ]
+      ],
+      "numeric": [
+        "avg_purchase_to_approval_days",
+        "avg_approval_to_carrier_days",
+        "avg_carrier_to_delivery_days"
+      ],
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, AVG(CASE WHEN NOT o.order_approved_at IS NULL AND o.order_approved_at >= o.order_purchase_timestamp THEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_approved_at) / 86400.0 END) AS avg_purchase_to_approval_days, AVG(CASE WHEN NOT o.order_approved_at IS NULL AND NOT o.order_delivered_carrier_date IS NULL AND o.order_delivered_carrier_date >= o.order_approved_at THEN TIMESTAMPDIFF(SECOND, o.order_approved_at, o.order_delivered_carrier_date) / 86400.0 END) AS avg_approval_to_carrier_days, AVG(CASE WHEN NOT o.order_delivered_carrier_date IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_delivered_carrier_date THEN TIMESTAMPDIFF(SECOND, o.order_delivered_carrier_date, o.order_delivered_customer_date) / 86400.0 END) AS avg_carrier_to_delivery_days FROM orders AS o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= '2018-05-01 00:00:00' AND o.order_purchase_timestamp < '2018-07-01 00:00:00' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+      "interpretation": "按订单下单时间筛选 2018-05-01 至 2018-06-30（<2018-07-01），仅统计 order_status='delivered' 的已送达订单，并按月度分组。平均时长单位为天；下单至批准仅纳入批准时间非空且不早于下单时间的记录；批准至承运商交接仅纳入批准与交接时间非空且交接不早于批准的记录；承运商交接至送达仅纳入交接与送达时间非空且送达不早于交接的记录。仅返回聚合月度指标，不返回实体ID或评论正文。",
+      "truncated": false,
+      "sql_verification": "safety_and_aggregate_gate_only",
+      "units": {},
+      "labels": {},
+      "mixed_metrics": false
+    }
+  ],
+  "standard": {
+    "id": "E01",
+    "tool": "query_data",
+    "title": "2018年5月和2018年6月分别的平均履约时长（天）和差评率（%），按月分组",
+    "columns": [
+      "month",
+      "average_fulfillment_days",
+      "negative_review_rate"
+    ],
+    "rows": [
+      [
+        "2018-05",
+        "11.42",
+        "11.93"
+      ],
+      [
+        "2018-06",
+        "9.24",
+        "10.77"
+      ]
+    ],
+    "numeric": [
+      "average_fulfillment_days",
+      "negative_review_rate"
+    ],
+    "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, ROUND(AVG(CASE WHEN o.order_status = 'delivered' AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp THEN TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0 END), 2) AS average_fulfillment_days, ROUND(100.0 * SUM(COALESCE(rv.neg_cnt, 0)) / NULLIF(SUM(COALESCE(rv.review_cnt, 0)), 0), 2) AS negative_review_rate FROM orders AS o LEFT JOIN (SELECT order_id, COUNT(*) AS review_cnt, SUM(CASE WHEN review_score <= 2 THEN 1 ELSE 0 END) AS neg_cnt FROM order_reviews WHERE review_score BETWEEN 1 AND 5 GROUP BY order_id) AS rv ON rv.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-05-01 00:00:00' AND o.order_purchase_timestamp < '2018-07-01 00:00:00' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+    "interpretation": "时间范围为2018年5月与2018年6月，按下单时间 orders.order_purchase_timestamp 归属月份（月度维度 month）。average_fulfillment_days（平均履约时长）仅纳入状态为已送达、下单与送达时间均有效且送达不早于下单的订单，按下单至送达的自然日差平均值计算，单位为天，缺失时长不计为0。negative_review_rate（差评率）先按 order_id 将有效评分（1至5分）评价记录聚合到订单粒度，再按订单汇总计算1至2分记录数占有评分记录数的比例，以百分数返回，包含全部订单状态。金额无关。",
+    "truncated": false,
+    "sql_verification": "safety_and_aggregate_gate_only",
+    "units": {
+      "average_fulfillment_days": "天",
+      "negative_review_rate": "%"
+    },
+    "labels": {
+      "average_fulfillment_days": "平均履约时长",
+      "negative_review_rate": "差评率"
+    },
+    "mixed_metrics": false
+  }
+}

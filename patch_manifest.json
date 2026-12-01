@@ -1,0 +1,60 @@
+{
+  "version": "6.5.3",
+  "files": [
+    {
+      "path": "app_agent_lab.py",
+      "sha256": "ca16ec731097061d570f6a947cc05357baf74d574776ce583cebe9fc4ecf47f8",
+      "base_sha256": "c3b8dbd372acbb31389f475bce3b37d9472ceb5dae65ede59d50876e4903aece"
+    },
+    {
+      "path": "src/chatbi_main_agent.py",
+      "sha256": "b9355c45d295337e8aa840c9a8508cc706326e04b68d9b9ed9abaab080863940",
+      "base_sha256": "d75b61661bc64f9c8594528d8a431b69ed188c3aebf7a0a20084e41c2f97338b"
+    },
+    {
+      "path": "src/chatbi_answer_contract.py",
+      "sha256": "6313d083092eb44300fd8dfced5b6e88153f577653179594392b6495fe06e3de",
+      "base_sha256": "f398cf1759e3817a6ec13c41bba72c88211a5c12150ce5b01c92c89e9a5f7424"
+    },
+    {
+      "path": "src/chatbi_fact_report.py",
+      "sha256": "533e0d079f3c625f3bb06c18ccdbfb4663a471cf59fdba4ba5ab997bcf3a1e22",
+      "base_sha256": "8cbff5bc80d8838e63bebcb63d4b7972bf80132d7cabe705a4b59a1c800deada"
+    },
+    {
+      "path": "src/chatbi_plan_review.py",
+      "sha256": "31b5e9f45ebc60b63d471a5904caeca3d0e0b677834c297728c31d79ce7f92f4",
+      "base_sha256": null
+    },
+    {
+      "path": "src/chatbi_enterprise_ui.py",
+      "sha256": "ca1c72de9ba60aa785c400d151a6f2600f5670c473ec53eb3dbdff401112f464",
+      "base_sha256": null
+    },
+    {
+      "path": "app_enterprise_preview.py",
+      "sha256": "e49c7711ab7f34560865c74fab446f8d7ea02819df13648114a9e88a408bebca",
+      "base_sha256": null
+    },
+    {
+      "path": "evaluation/test_v653_finish.py",
+      "sha256": "59cfe31f5879b97a21f1b2845b3d979b38613f931cb135d96da46433d1109c73",
+      "base_sha256": null
+    },
+    {
+      "path": "evaluation/test_enterprise_ui.py",
+      "sha256": "61a9f4adb894f4d9db2f1a3021da97a31a268ed8b8c9c3b62236f7d474e5e0aa",
+      "base_sha256": null
+    },
+    {
+      "path": "evaluation/v653_acceptance_gold.json",
+      "sha256": "24889b5849457c2a2dc61db627a402be38ce9a65eebc65e3b42650a3dc675544",
+      "base_sha256": null
+    },
+    {
+      "path": "evaluation/enterprise_preview_cases.json",
+      "sha256": "5d0000feb6f0ad7af71abf759a8fb755c17d605561b974d781af6729caab52ff",
+      "base_sha256": null
+    }
+  ]
+}

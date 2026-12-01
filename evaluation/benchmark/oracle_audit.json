@@ -1,0 +1,13 @@
+{
+  "reference": "Independent hand-authored SQLite reference queries vs pandas gold; raw CSV; not production SQL or MySQL",
+  "analysis_gold_reproduced": true,
+  "metric_tables": 110,
+  "value_groups": 439,
+  "max_abs_error": 2.3283064365386963e-10,
+  "all_match": true,
+  "case_hashes": {
+    "pilot": "ec91508966620b0ba006b96dcb08071b6fd44201be72fbed5c86dca363b355ab",
+    "candidate": "c87c0869b799770326a76899fa507d5d4d9dce86a590d78044e5e74774448eef",
+    "analysis": "cd5c2ce10339723fcf402591db7bf97e4b22ce489203bf69dcf5a7f047b2fe9e"
+  }
+}

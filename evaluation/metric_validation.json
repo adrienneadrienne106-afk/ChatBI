@@ -1,0 +1,365 @@
+{
+  "checked_at": "2026-11-27T14:52:09.301726",
+  "note": "仅验证SQL是否能执行及记录样例；不等于业务正确率。",
+  "results": [
+    {
+      "metric_id": "total_orders",
+      "question": "历史总订单量是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "total_orders": 99441
+        }
+      ]
+    },
+    {
+      "metric_id": "delivered_orders",
+      "question": "已送达订单有多少笔？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "delivered_orders": 96478
+        }
+      ]
+    },
+    {
+      "metric_id": "sales_amount",
+      "question": "已送达订单的商品销售额是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "sales_amount": "13221498.11"
+        }
+      ]
+    },
+    {
+      "metric_id": "payment_amount",
+      "question": "已送达订单对应的支付金额是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "payment_amount": "15422461.77"
+        }
+      ]
+    },
+    {
+      "metric_id": "average_order_value",
+      "question": "已送达订单的平均客单价是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "average_order_value": "137.04"
+        }
+      ]
+    },
+    {
+      "metric_id": "average_item_price",
+      "question": "已送达商品平均件单价是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "average_item_price": "119.98"
+        }
+      ]
+    },
+    {
+      "metric_id": "ordering_users",
+      "question": "历史下单用户数是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "ordering_users": 96096
+        }
+      ]
+    },
+    {
+      "metric_id": "purchasing_users",
+      "question": "历史购买用户数是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "purchasing_users": 93358
+        }
+      ]
+    },
+    {
+      "metric_id": "repeat_users",
+      "question": "历史复购用户有多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "repeat_users": 2801
+        }
+      ]
+    },
+    {
+      "metric_id": "repeat_rate",
+      "question": "历史购买用户复购率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "repeat_rate": "3.00"
+        }
+      ]
+    },
+    {
+      "metric_id": "spend_per_user",
+      "question": "已送达商品的人均消费金额是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "spend_per_user": "141.62"
+        }
+      ]
+    },
+    {
+      "metric_id": "items_sold",
+      "question": "已送达商品销量是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "items_sold": 110197
+        }
+      ]
+    },
+    {
+      "metric_id": "sold_products",
+      "question": "有多少种商品发生已送达成交？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "sold_products": 32216
+        }
+      ]
+    },
+    {
+      "metric_id": "category_sales_share",
+      "question": "各商品品类的销售额及占比是多少？",
+      "status": "executed",
+      "row_count": 74,
+      "sample": [
+        {
+          "category": "health_beauty",
+          "sales_amount": "1233131.72",
+          "category_sales_share": "9.33"
+        },
+        {
+          "category": "watches_gifts",
+          "sales_amount": "1166176.98",
+          "category_sales_share": "8.82"
+        },
+        {
+          "category": "bed_bath_table",
+          "sales_amount": "1023434.76",
+          "category_sales_share": "7.74"
+        },
+        {
+          "category": "sports_leisure",
+          "sales_amount": "954852.55",
+          "category_sales_share": "7.22"
+        },
+        {
+          "category": "computers_accessories",
+          "sales_amount": "888724.61",
+          "category_sales_share": "6.72"
+        }
+      ]
+    },
+    {
+      "metric_id": "active_sellers",
+      "question": "有已送达订单的活跃商家有多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "active_sellers": 2970
+        }
+      ]
+    },
+    {
+      "metric_id": "seller_sales",
+      "question": "各商家的商品销售额排名如何？",
+      "status": "executed",
+      "row_count": 2970,
+      "sample": [
+        {
+          "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+          "seller_sales": "226987.93"
+        },
+        {
+          "seller_id": "53243585a1d6dc2643021fd1853d8905",
+          "seller_sales": "217940.44"
+        },
+        {
+          "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+          "seller_sales": "196882.12"
+        },
+        {
+          "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+          "seller_sales": "190917.14"
+        },
+        {
+          "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+          "seller_sales": "186570.05"
+        }
+      ]
+    },
+    {
+      "metric_id": "seller_orders",
+      "question": "各商家的已送达订单量排名如何？",
+      "status": "executed",
+      "row_count": 2970,
+      "sample": [
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "seller_orders": 1819
+        },
+        {
+          "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+          "seller_orders": 1772
+        },
+        {
+          "seller_id": "cc419e0650a3c5ba77189a1882b7556a",
+          "seller_orders": 1651
+        },
+        {
+          "seller_id": "1f50f920176fa81dab994f9023523100",
+          "seller_orders": 1399
+        },
+        {
+          "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+          "seller_orders": 1311
+        }
+      ]
+    },
+    {
+      "metric_id": "delivery_rate",
+      "question": "订单送达率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "delivery_rate": "97.02"
+        }
+      ]
+    },
+    {
+      "metric_id": "cancellation_rate",
+      "question": "订单取消率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "cancellation_rate": "0.63"
+        }
+      ]
+    },
+    {
+      "metric_id": "unavailable_rate",
+      "question": "无法履约率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "unavailable_rate": "0.61"
+        }
+      ]
+    },
+    {
+      "metric_id": "average_fulfillment_days",
+      "question": "平均下单至送达耗时多少天？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "average_fulfillment_days": "12.56"
+        }
+      ]
+    },
+    {
+      "metric_id": "late_delivery_rate",
+      "question": "已送达订单的配送超时率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "late_delivery_rate": "6.77"
+        }
+      ]
+    },
+    {
+      "metric_id": "average_review_score",
+      "question": "平台评价记录的平均评分是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "average_review_score": "4.09"
+        }
+      ]
+    },
+    {
+      "metric_id": "negative_review_rate",
+      "question": "平台评价记录的差评率是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "negative_review_rate": "14.69"
+        }
+      ]
+    },
+    {
+      "metric_id": "review_coverage",
+      "question": "全部订单中有有效评价的比例是多少？",
+      "status": "executed",
+      "row_count": 1,
+      "sample": [
+        {
+          "review_coverage": "99.23"
+        }
+      ]
+    },
+    {
+      "metric_id": "sales_amount",
+      "question": "2018年1月至8月各月商品销售额是多少？",
+      "status": "executed",
+      "row_count": 8,
+      "sample": [
+        {
+          "month": "2018-01",
+          "sales_amount": "924645.00"
+        },
+        {
+          "month": "2018-02",
+          "sales_amount": "826437.13"
+        },
+        {
+          "month": "2018-03",
+          "sales_amount": "953356.25"
+        },
+        {
+          "month": "2018-04",
+          "sales_amount": "973534.09"
+        },
+        {
+          "month": "2018-05",
+          "sales_amount": "977544.69"
+        }
+      ]
+    }
+  ]
+}

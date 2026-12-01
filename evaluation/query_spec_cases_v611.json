@@ -1,0 +1,1569 @@
+[
+  {
+    "id": "QS01",
+    "category": "single",
+    "split": "dev",
+    "question": "2017年商品销售额是多少？",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS02",
+    "category": "single",
+    "split": "dev",
+    "question": "2018年第二季度客单价是多少",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_order_value"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS03",
+    "category": "single",
+    "split": "dev",
+    "question": "统计2018年5月差评率",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS04",
+    "category": "single",
+    "split": "dev",
+    "question": "2017年总订单量",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS05",
+    "category": "single",
+    "split": "dev",
+    "question": "查询2018年5月平均履约时长",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS06",
+    "category": "single",
+    "split": "dev",
+    "question": "2017年支付金额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "payment_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS07",
+    "category": "single",
+    "split": "dev",
+    "question": "2018年Q2已送达订单量",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "delivered_orders"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS08",
+    "category": "single",
+    "split": "holdout",
+    "question": "请计算2017年购买用户数",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "purchasing_users"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS09",
+    "category": "single",
+    "split": "holdout",
+    "question": "2018-05销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS10",
+    "category": "single",
+    "split": "holdout",
+    "question": "2017年平均商品价格是多少",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_item_price"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS11",
+    "category": "multi",
+    "split": "dev",
+    "question": "2017年销售额和订单量",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount",
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS12",
+    "category": "multi",
+    "split": "dev",
+    "question": "2018年5月和6月平均履约时长及差评率的变化",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS13",
+    "category": "multi",
+    "split": "dev",
+    "question": "对比2018年第一季度和第二季度销售额与客单价",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount",
+        "average_order_value"
+      ],
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS14",
+    "category": "multi",
+    "split": "dev",
+    "question": "2018年5月支付金额与商品销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "payment_amount",
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS15",
+    "category": "multi",
+    "split": "dev",
+    "question": "2017年下单用户数及购买用户数",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "ordering_users",
+        "purchasing_users"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS16",
+    "category": "multi",
+    "split": "dev",
+    "question": "2017年复购率及复购用户数",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "repeat_rate",
+        "repeat_users"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS17",
+    "category": "multi",
+    "split": "dev",
+    "question": "2018年5月送达率和取消率",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "delivery_rate",
+        "cancellation_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS18",
+    "category": "multi",
+    "split": "holdout",
+    "question": "2018年5月和6月差评率与平均评分",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate",
+        "average_review_score"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS19",
+    "category": "multi",
+    "split": "holdout",
+    "question": "2017年订单量、销售额、客单价",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "total_orders",
+        "sales_amount",
+        "average_order_value"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS20",
+    "category": "multi",
+    "split": "holdout",
+    "question": "2018年第二季度商品销量和件单价",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "items_sold",
+        "average_item_price"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS21",
+    "category": "followup",
+    "split": "dev",
+    "question": "跟第一季度相比呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS22",
+    "category": "followup",
+    "split": "dev",
+    "question": "2017",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "跟第一季度相比呢",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "2019年呢",
+        "status": "unsupported",
+        "kind": "notice"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS23",
+    "category": "followup",
+    "split": "dev",
+    "question": "2017年呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "跟第一季度相比呢",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "2019年呢",
+        "status": "unsupported",
+        "kind": "notice"
+      },
+      {
+        "question": "2017",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS24",
+    "category": "followup",
+    "split": "dev",
+    "question": "2019年呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "跟第一季度相比呢",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2019-01",
+          "2019-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "unsupported",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS25",
+    "category": "followup",
+    "split": "dev",
+    "question": "订单量呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS26",
+    "category": "followup",
+    "split": "dev",
+    "question": "改成2018年5月",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS27",
+    "category": "followup",
+    "split": "dev",
+    "question": "2017",
+    "history": [],
+    "expected": {
+      "metrics": [],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "clarify",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS28",
+    "category": "followup",
+    "split": "holdout",
+    "question": "2017年呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      },
+      {
+        "question": "2018年第二季度总订单量",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS29",
+    "category": "followup",
+    "split": "holdout",
+    "question": "和2017年相比呢",
+    "history": [
+      {
+        "question": "2018年销售额",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ],
+        [
+          "2018-01",
+          "2018-12"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS30",
+    "category": "followup",
+    "split": "holdout",
+    "question": "2017年呢",
+    "history": [
+      {
+        "question": "2018年第二季度SP州销售额",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS31",
+    "category": "grain",
+    "split": "dev",
+    "question": "2017年各月销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "month",
+      "state": "ready",
+      "dimensions": [
+        "month"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS32",
+    "category": "grain",
+    "split": "dev",
+    "question": "2017年各季度订单量",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "quarter",
+      "state": "ready",
+      "dimensions": [
+        "quarter"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS33",
+    "category": "grain",
+    "split": "dev",
+    "question": "2017年各月的呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "month",
+      "state": "ready",
+      "dimensions": [
+        "month"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS34",
+    "category": "grain",
+    "split": "dev",
+    "question": "按月呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "month",
+      "state": "ready",
+      "dimensions": [
+        "month"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS35",
+    "category": "grain",
+    "split": "dev",
+    "question": "按州统计2017年销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [
+        "state"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS36",
+    "category": "grain",
+    "split": "dev",
+    "question": "2017年各品类销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [
+        "category"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS37",
+    "category": "grain",
+    "split": "dev",
+    "question": "2017年按支付方式统计支付金额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "payment_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [
+        "payment_type"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS38",
+    "category": "grain",
+    "split": "holdout",
+    "question": "2017年逐月差评率",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "month",
+      "state": "ready",
+      "dimensions": [
+        "month"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS39",
+    "category": "grain",
+    "split": "holdout",
+    "question": "2017年每季度商品销量",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "items_sold"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "trend",
+      "grain": "quarter",
+      "state": "ready",
+      "dimensions": [
+        "quarter"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS40",
+    "category": "grain",
+    "split": "holdout",
+    "question": "按州呢",
+    "history": [
+      {
+        "question": "2018年第二季度商品销售额是多少？",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [
+        "state"
+      ],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS41",
+    "category": "presentation",
+    "split": "dev",
+    "question": "详细画图分析2018年5月和6月的平均履约时长及差评率的变化",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS42",
+    "category": "presentation",
+    "split": "dev",
+    "question": "分析2018年5月和6月的平均履约时长及差评率的变化，绘制柱状图",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS43",
+    "category": "presentation",
+    "split": "dev",
+    "question": "比较2018年5月和6月的平均履约时长及差评率的变化，以图表形式展示",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS44",
+    "category": "presentation",
+    "split": "dev",
+    "question": "简洁展示2017年销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS45",
+    "category": "presentation",
+    "split": "dev",
+    "question": "2017年订单量，用图表展示",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "total_orders"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS46",
+    "category": "presentation",
+    "split": "dev",
+    "question": "对比2018年Q1和Q2销售额，画折线图",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS47",
+    "category": "presentation",
+    "split": "dev",
+    "question": "详细查询2018年5月差评率",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS48",
+    "category": "presentation",
+    "split": "holdout",
+    "question": "可视化展示2017年客单价",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_order_value"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS49",
+    "category": "presentation",
+    "split": "holdout",
+    "question": "请给出2017年商品销售额的数值",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS50",
+    "category": "presentation",
+    "split": "holdout",
+    "question": "2018年5月及6月差评率，图表展示",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": "period",
+      "state": "ready",
+      "dimensions": [],
+      "chart": true
+    }
+  },
+  {
+    "id": "QS51",
+    "category": "complex",
+    "split": "dev",
+    "question": "为什么2018年第二季度销售额增长",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "diagnose",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS52",
+    "category": "complex",
+    "split": "dev",
+    "question": "分析2018年5月和6月配送时长与差评率的关系",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "association",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS53",
+    "category": "complex",
+    "split": "dev",
+    "question": "2017年只看SP州销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS54",
+    "category": "complex",
+    "split": "dev",
+    "question": "2018年第二季度利润增长了多少",
+    "history": [],
+    "expected": {
+      "metrics": [],
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "operation": "compare",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS55",
+    "category": "complex",
+    "split": "dev",
+    "question": "2017年销售额最高的5个品类",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "rank",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS56",
+    "category": "complex",
+    "split": "dev",
+    "question": "2018年5月差评率按配送时长区间分组",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate",
+        "average_fulfillment_days"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS57",
+    "category": "complex",
+    "split": "dev",
+    "question": "2018年5月1日销售额",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "sales_amount"
+      ],
+      "periods": [],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS58",
+    "category": "complex",
+    "split": "holdout",
+    "question": "进一步分析配送时长与差评率之间的关系",
+    "history": [
+      {
+        "question": "分析2018年5月和6月平均履约时长及差评率的变化",
+        "status": "success",
+        "kind": "query"
+      }
+    ],
+    "expected": {
+      "metrics": [
+        "average_fulfillment_days",
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "operation": "association",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS59",
+    "category": "complex",
+    "split": "holdout",
+    "question": "2017年库存",
+    "history": [],
+    "expected": {
+      "metrics": [],
+      "periods": [
+        [
+          "2017-01",
+          "2017-12"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  },
+  {
+    "id": "QS60",
+    "category": "complex",
+    "split": "holdout",
+    "question": "2018年5月差评率，只统计已送达订单",
+    "history": [],
+    "expected": {
+      "metrics": [
+        "negative_review_rate"
+      ],
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "operation": "query",
+      "grain": null,
+      "state": "delegated",
+      "dimensions": [],
+      "chart": false
+    }
+  }
+]

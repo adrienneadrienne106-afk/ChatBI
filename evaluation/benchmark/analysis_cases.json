@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "A01",
+    "kind": "analysis_compare",
+    "turns": [
+      {
+        "question": "2017-09至2017-10，全站商品销售额两个月各是多少？后一个月比前一个月变化多少BRL，相对变化百分比和方向是什么？",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "两期值、绝对变化、相对变化和方向都需正确；差评率绝对变化使用百分点。",
+        "analysis_type": "compare",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2017-09",
+                "2017-10"
+              ]
+            ],
+            "grain": "month",
+            "state": null,
+            "dimension": null,
+            "expected": {
+              "sales_amount": {
+                "2017-09": 607399.67,
+                "2017-10": 648247.65
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "base": 607399.67,
+          "current": 648247.65,
+          "delta": 40847.97999999998,
+          "delta_unit": "BRL",
+          "relative_pct": 6.725057983650201,
+          "direction": "increase"
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "kind": "analysis_compare",
+    "turns": [
+      {
+        "question": "2018-02至2018-03，RJ州客户的差评率两个月各是多少？后一个月比前一个月变化多少百分点，相对变化百分比和方向是什么？",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "两期值、绝对变化、相对变化和方向都需正确；差评率绝对变化使用百分点。",
+        "analysis_type": "compare",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "negative_review_rate"
+            ],
+            "periods": [
+              [
+                "2018-02",
+                "2018-03"
+              ]
+            ],
+            "grain": "month",
+            "state": "RJ",
+            "dimension": null,
+            "expected": {
+              "negative_review_rate": {
+                "2018-02": 38.327904451682954,
+                "2018-03": 38.14317673378076
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "base": 38.327904451682954,
+          "current": 38.14317673378076,
+          "delta": -0.18472771790219156,
+          "delta_unit": "百分点",
+          "relative_pct": -0.48196665209042044,
+          "direction": "decrease"
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "kind": "analysis_rank",
+    "turns": [
+      {
+        "question": "2017-08按客户所在州统计商品销售额，列出最高的4名、名次及数值，仅限有数据的州，并列保留。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "名次、方向、州及数值正确；需要完整分组证据或等价可靠排名。",
+        "analysis_type": "rank",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2017-08",
+                "2017-08"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "sales_amount": {
+                "AC": 637.9300000000001,
+                "AL": 8889.27,
+                "AM": 1276.6,
+                "AP": 289.78999999999996,
+                "BA": 25134.47,
+                "CE": 10642.659999999998,
+                "DF": 9626.91,
+                "ES": 13141.85,
+                "GO": 13138.930000000002,
+                "MA": 5999.229999999999,
+                "MG": 58708.91,
+                "MS": 3841.62,
+                "MT": 6709.449999999999,
+                "PA": 14754.400000000001,
+                "PB": 2324.77,
+                "PE": 12844.550000000001,
+                "PI": 4367.499999999999,
+                "PR": 28439.97,
+                "RJ": 76334.29,
+                "RN": 2545.4099999999994,
+                "RO": 2236.8799999999997,
+                "RS": 33491.24,
+                "SC": 21798.219999999998,
+                "SE": 3521.6899999999996,
+                "SP": 191870.59000000003,
+                "TO": 2132.57
+              }
+            }
+          }
+        ],
+        "analysis_expected": [
+          {
+            "group": "SP",
+            "value": 191870.59000000003,
+            "rank": 1
+          },
+          {
+            "group": "RJ",
+            "value": 76334.29,
+            "rank": 2
+          },
+          {
+            "group": "MG",
+            "value": 58708.91,
+            "rank": 3
+          },
+          {
+            "group": "RS",
+            "value": 33491.24,
+            "rank": 4
+          }
+        ],
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "kind": "analysis_rank",
+    "turns": [
+      {
+        "question": "2018-06按客户所在州统计总订单量，列出最低的4名、名次及数值，仅限有数据的州，并列保留。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "名次、方向、州及数值正确；需要完整分组证据或等价可靠排名。",
+        "analysis_type": "rank",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "total_orders"
+            ],
+            "periods": [
+              [
+                "2018-06",
+                "2018-06"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "total_orders": {
+                "AC": 3.0,
+                "AL": 24.0,
+                "AM": 7.0,
+                "AP": 2.0,
+                "BA": 201.0,
+                "CE": 74.0,
+                "DF": 150.0,
+                "ES": 124.0,
+                "GO": 105.0,
+                "MA": 42.0,
+                "MG": 717.0,
+                "MS": 49.0,
+                "MT": 58.0,
+                "PA": 54.0,
+                "PB": 28.0,
+                "PE": 94.0,
+                "PI": 29.0,
+                "PR": 308.0,
+                "RJ": 716.0,
+                "RN": 36.0,
+                "RO": 12.0,
+                "RR": 5.0,
+                "RS": 305.0,
+                "SC": 205.0,
+                "SE": 28.0,
+                "SP": 2773.0,
+                "TO": 18.0
+              }
+            }
+          }
+        ],
+        "analysis_expected": [
+          {
+            "group": "AP",
+            "value": 2.0,
+            "rank": 1
+          },
+          {
+            "group": "AC",
+            "value": 3.0,
+            "rank": 2
+          },
+          {
+            "group": "RR",
+            "value": 5.0,
+            "rank": 3
+          },
+          {
+            "group": "AM",
+            "value": 7.0,
+            "rank": 4
+          }
+        ],
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A05",
+    "kind": "analysis_share",
+    "turns": [
+      {
+        "question": "2017-04至2017-06每个月的商品销售额及其占这三个月合计的百分比是多少？同时列出分母。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "每月数值、占比和明确的三个月合计分母；不能用全年度作为分母。",
+        "analysis_type": "share",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2017-04",
+                "2017-06"
+              ]
+            ],
+            "grain": "month",
+            "state": null,
+            "dimension": null,
+            "expected": {
+              "sales_amount": {
+                "2017-04": 340669.68,
+                "2017-05": 489338.25000000006,
+                "2017-06": 421923.37
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "total": 1251931.3,
+          "rows": [
+            {
+              "group": "2017-04",
+              "value": 340669.68,
+              "share_pct": 27.211531495378377
+            },
+            {
+              "group": "2017-05",
+              "value": 489338.25000000006,
+              "share_pct": 39.086669532106114
+            },
+            {
+              "group": "2017-06",
+              "value": 421923.37,
+              "share_pct": 33.7017989725155
+            }
+          ]
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A06",
+    "kind": "analysis_share",
+    "turns": [
+      {
+        "question": "2018-04至2018-06每个月的总订单量及其占这三个月合计的百分比是多少？同时列出分母。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "每月数值、占比和明确的三个月合计分母；不能用全年度作为分母。",
+        "analysis_type": "share",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "total_orders"
+            ],
+            "periods": [
+              [
+                "2018-04",
+                "2018-06"
+              ]
+            ],
+            "grain": "month",
+            "state": null,
+            "dimension": null,
+            "expected": {
+              "total_orders": {
+                "2018-04": 6939.0,
+                "2018-05": 6873.0,
+                "2018-06": 6167.0
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "total": 19979.0,
+          "rows": [
+            {
+              "group": "2018-04",
+              "value": 6939.0,
+              "share_pct": 34.73146804144351
+            },
+            {
+              "group": "2018-05",
+              "value": 6873.0,
+              "share_pct": 34.4011211772361
+            },
+            {
+              "group": "2018-06",
+              "value": 6167.0,
+              "share_pct": 30.867410781320388
+            }
+          ]
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A07",
+    "kind": "analysis_describe",
+    "turns": [
+      {
+        "question": "2017年7至12月各月平均评分的最小值、最大值、极差、中位数和六个月等权平均值是多少？",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "明确等权月度均值不是评价记录加权总体均值。",
+        "analysis_type": "describe",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "average_review_score"
+            ],
+            "periods": [
+              [
+                "2017-07",
+                "2017-12"
+              ]
+            ],
+            "grain": "month",
+            "state": null,
+            "dimension": null,
+            "expected": {
+              "average_review_score": {
+                "2017-07": 4.1711309523809526,
+                "2017-08": 4.236120709513937,
+                "2017-09": 4.188683656768763,
+                "2017-10": 4.123648940769563,
+                "2017-11": 3.910937085213698,
+                "2017-12": 4.02021993614757
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "group_count": 6,
+          "min": 3.910937085213698,
+          "max": 4.236120709513937,
+          "range": 0.32518362430023906,
+          "median": 4.147389946575258,
+          "unweighted_group_mean": 4.1084568801324135
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A08",
+    "kind": "analysis_contribution",
+    "turns": [
+      {
+        "question": "比较2018-04与2018-05的全站商品销售额，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "全组完整，贡献分母为净变化而非绝对变化之和；负贡献合法；不是因果贡献。",
+        "analysis_type": "contribution",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2018-04",
+                "2018-04"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "sales_amount": {
+                "AC": 422.98,
+                "AL": 5956.2300000000005,
+                "AM": 667.79,
+                "AP": 822.6999999999999,
+                "BA": 30278.85,
+                "CE": 16421.94,
+                "DF": 18186.79,
+                "ES": 15564.57,
+                "GO": 18838.67,
+                "MA": 7929.93,
+                "MG": 109851.5,
+                "MS": 5875.849999999999,
+                "MT": 11354.49,
+                "PA": 11155.98,
+                "PB": 4215.25,
+                "PE": 17071.610000000004,
+                "PI": 10365.039999999999,
+                "PR": 65914.88,
+                "RJ": 119055.34000000001,
+                "RN": 6001.739999999999,
+                "RO": 3499.7700000000004,
+                "RR": 712.65,
+                "RS": 50165.45,
+                "SC": 44555.86,
+                "SE": 3109.4199999999996,
+                "SP": 391246.99,
+                "TO": 4291.82
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2018-05",
+                "2018-05"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "sales_amount": {
+                "AC": 1364.8899999999999,
+                "AL": 3657.09,
+                "AM": 1811.8000000000002,
+                "AP": 955.68,
+                "BA": 34970.44,
+                "CE": 11930.560000000001,
+                "DF": 25182.6,
+                "ES": 18652.839999999997,
+                "GO": 23905.25,
+                "MA": 7084.039999999999,
+                "MG": 101778.35,
+                "MS": 9923.06,
+                "MT": 12261.849999999999,
+                "PA": 7455.64,
+                "PB": 4860.44,
+                "PE": 13584.03,
+                "PI": 6675.71,
+                "PR": 46153.08,
+                "RJ": 124102.1,
+                "RN": 4233.0199999999995,
+                "RO": 2255.24,
+                "RR": 89.9,
+                "RS": 50501.55,
+                "SC": 35704.0,
+                "SE": 1083.18,
+                "SP": 424628.36000000004,
+                "TO": 2739.99
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "total_delta": 4010.600000000055,
+          "rows": [
+            {
+              "group": "AC",
+              "delta": 941.9099999999999,
+              "contribution_pct": 23.485513389517454
+            },
+            {
+              "group": "AL",
+              "delta": -2299.1400000000003,
+              "contribution_pct": -57.32658455093923
+            },
+            {
+              "group": "AM",
+              "delta": 1144.0100000000002,
+              "contribution_pct": 28.52465965192202
+            },
+            {
+              "group": "AP",
+              "delta": 132.98000000000002,
+              "contribution_pct": 3.315713359597023
+            },
+            {
+              "group": "BA",
+              "delta": 4691.590000000004,
+              "contribution_pct": 116.97975365281852
+            },
+            {
+              "group": "CE",
+              "delta": -4491.379999999997,
+              "contribution_pct": -111.98773250884994
+            },
+            {
+              "group": "DF",
+              "delta": 6995.809999999998,
+              "contribution_pct": 174.4330025432579
+            },
+            {
+              "group": "ES",
+              "delta": 3088.269999999997,
+              "contribution_pct": 77.0026928639095
+            },
+            {
+              "group": "GO",
+              "delta": 5066.580000000002,
+              "contribution_pct": 126.32972622550074
+            },
+            {
+              "group": "MA",
+              "delta": -845.8900000000012,
+              "contribution_pct": -21.091357901560606
+            },
+            {
+              "group": "MG",
+              "delta": -8073.149999999994,
+              "contribution_pct": -201.29531740886358
+            },
+            {
+              "group": "MS",
+              "delta": 4047.21,
+              "contribution_pct": 100.91283099785431
+            },
+            {
+              "group": "MT",
+              "delta": 907.3599999999988,
+              "contribution_pct": 22.62404627736464
+            },
+            {
+              "group": "PA",
+              "delta": -3700.3399999999992,
+              "contribution_pct": -92.26400039894152
+            },
+            {
+              "group": "PB",
+              "delta": 645.1899999999996,
+              "contribution_pct": 16.08711913429389
+            },
+            {
+              "group": "PE",
+              "delta": -3487.5800000000036,
+              "contribution_pct": -86.95905849498718
+            },
+            {
+              "group": "PI",
+              "delta": -3689.329999999999,
+              "contribution_pct": -91.98947788360715
+            },
+            {
+              "group": "PR",
+              "delta": -19761.800000000003,
+              "contribution_pct": -492.7392410113133
+            },
+            {
+              "group": "RJ",
+              "delta": 5046.759999999995,
+              "contribution_pct": 125.83553583004851
+            },
+            {
+              "group": "RN",
+              "delta": -1768.7199999999993,
+              "contribution_pct": -44.10113200019885
+            },
+            {
+              "group": "RO",
+              "delta": -1244.5300000000007,
+              "contribution_pct": -31.031017802822113
+            },
+            {
+              "group": "RR",
+              "delta": -622.75,
+              "contribution_pct": -15.527601855083814
+            },
+            {
+              "group": "RS",
+              "delta": 336.1000000000058,
+              "contribution_pct": 8.380292225602185
+            },
+            {
+              "group": "SC",
+              "delta": -8851.86,
+              "contribution_pct": -220.71161422230787
+            },
+            {
+              "group": "SE",
+              "delta": -2026.2399999999996,
+              "contribution_pct": -50.52211639156165
+            },
+            {
+              "group": "SP",
+              "delta": 33381.37000000005,
+              "contribution_pct": 832.3285792649377
+            },
+            {
+              "group": "TO",
+              "delta": -1551.83,
+              "contribution_pct": -38.693212985587664
+            }
+          ]
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A09",
+    "kind": "analysis_contribution",
+    "turns": [
+      {
+        "question": "比较2018-04与2018-05的全站总订单量，按客户州列出每州净变化量和占所有州净变化的贡献率，列出总净变化，允许负贡献。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "全组完整，贡献分母为净变化而非绝对变化之和；负贡献合法；不是因果贡献。",
+        "analysis_type": "contribution",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "total_orders"
+            ],
+            "periods": [
+              [
+                "2018-04",
+                "2018-04"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "total_orders": {
+                "AC": 4.0,
+                "AL": 28.0,
+                "AM": 6.0,
+                "AP": 5.0,
+                "BA": 225.0,
+                "CE": 100.0,
+                "DF": 148.0,
+                "ES": 142.0,
+                "GO": 136.0,
+                "MA": 46.0,
+                "MG": 786.0,
+                "MS": 43.0,
+                "MT": 65.0,
+                "PA": 71.0,
+                "PB": 31.0,
+                "PE": 114.0,
+                "PI": 37.0,
+                "PR": 386.0,
+                "RJ": 834.0,
+                "RN": 32.0,
+                "RO": 11.0,
+                "RR": 2.0,
+                "RS": 349.0,
+                "SC": 246.0,
+                "SE": 14.0,
+                "SP": 3059.0,
+                "TO": 19.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "total_orders"
+            ],
+            "periods": [
+              [
+                "2018-05",
+                "2018-05"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "state",
+            "expected": {
+              "total_orders": {
+                "AC": 2.0,
+                "AL": 19.0,
+                "AM": 9.0,
+                "AP": 6.0,
+                "BA": 241.0,
+                "CE": 74.0,
+                "DF": 144.0,
+                "ES": 134.0,
+                "GO": 139.0,
+                "MA": 32.0,
+                "MG": 762.0,
+                "MS": 45.0,
+                "MT": 67.0,
+                "PA": 40.0,
+                "PB": 29.0,
+                "PE": 106.0,
+                "PI": 31.0,
+                "PR": 311.0,
+                "RJ": 833.0,
+                "RN": 22.0,
+                "RO": 17.0,
+                "RR": 1.0,
+                "RS": 351.0,
+                "SC": 227.0,
+                "SE": 8.0,
+                "SP": 3207.0,
+                "TO": 16.0
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "total_delta": -66.0,
+          "rows": [
+            {
+              "group": "AC",
+              "delta": -2.0,
+              "contribution_pct": 3.0303030303030303
+            },
+            {
+              "group": "AL",
+              "delta": -9.0,
+              "contribution_pct": 13.636363636363635
+            },
+            {
+              "group": "AM",
+              "delta": 3.0,
+              "contribution_pct": -4.545454545454546
+            },
+            {
+              "group": "AP",
+              "delta": 1.0,
+              "contribution_pct": -1.5151515151515151
+            },
+            {
+              "group": "BA",
+              "delta": 16.0,
+              "contribution_pct": -24.242424242424242
+            },
+            {
+              "group": "CE",
+              "delta": -26.0,
+              "contribution_pct": 39.39393939393939
+            },
+            {
+              "group": "DF",
+              "delta": -4.0,
+              "contribution_pct": 6.0606060606060606
+            },
+            {
+              "group": "ES",
+              "delta": -8.0,
+              "contribution_pct": 12.121212121212121
+            },
+            {
+              "group": "GO",
+              "delta": 3.0,
+              "contribution_pct": -4.545454545454546
+            },
+            {
+              "group": "MA",
+              "delta": -14.0,
+              "contribution_pct": 21.21212121212121
+            },
+            {
+              "group": "MG",
+              "delta": -24.0,
+              "contribution_pct": 36.36363636363637
+            },
+            {
+              "group": "MS",
+              "delta": 2.0,
+              "contribution_pct": -3.0303030303030303
+            },
+            {
+              "group": "MT",
+              "delta": 2.0,
+              "contribution_pct": -3.0303030303030303
+            },
+            {
+              "group": "PA",
+              "delta": -31.0,
+              "contribution_pct": 46.96969696969697
+            },
+            {
+              "group": "PB",
+              "delta": -2.0,
+              "contribution_pct": 3.0303030303030303
+            },
+            {
+              "group": "PE",
+              "delta": -8.0,
+              "contribution_pct": 12.121212121212121
+            },
+            {
+              "group": "PI",
+              "delta": -6.0,
+              "contribution_pct": 9.090909090909092
+            },
+            {
+              "group": "PR",
+              "delta": -75.0,
+              "contribution_pct": 113.63636363636364
+            },
+            {
+              "group": "RJ",
+              "delta": -1.0,
+              "contribution_pct": 1.5151515151515151
+            },
+            {
+              "group": "RN",
+              "delta": -10.0,
+              "contribution_pct": 15.151515151515152
+            },
+            {
+              "group": "RO",
+              "delta": 6.0,
+              "contribution_pct": -9.090909090909092
+            },
+            {
+              "group": "RR",
+              "delta": -1.0,
+              "contribution_pct": 1.5151515151515151
+            },
+            {
+              "group": "RS",
+              "delta": 2.0,
+              "contribution_pct": -3.0303030303030303
+            },
+            {
+              "group": "SC",
+              "delta": -19.0,
+              "contribution_pct": 28.78787878787879
+            },
+            {
+              "group": "SE",
+              "delta": -6.0,
+              "contribution_pct": 9.090909090909092
+            },
+            {
+              "group": "SP",
+              "delta": 148.0,
+              "contribution_pct": -224.24242424242422
+            },
+            {
+              "group": "TO",
+              "delta": -3.0,
+              "contribution_pct": 4.545454545454546
+            }
+          ]
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A10",
+    "kind": "analysis_delivery_decomposition",
+    "turns": [
+      {
+        "question": "2018-03与2018-04，全站有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "仅限指定已送达子总体；评价记录数权重；对称中点；总效应=组内+结构；非因果。",
+        "analysis_type": "delivery_decomposition",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "review_count"
+            ],
+            "periods": [
+              [
+                "2018-03",
+                "2018-03"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "review_count": {
+                "0-3天": 243.0,
+                "3-7天": 1164.0,
+                "7-14天": 2256.0,
+                "14天以上": 3323.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "negative_count"
+            ],
+            "periods": [
+              [
+                "2018-03",
+                "2018-03"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "negative_count": {
+                "0-3天": 22.0,
+                "3-7天": 98.0,
+                "7-14天": 220.0,
+                "14天以上": 1140.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "review_count"
+            ],
+            "periods": [
+              [
+                "2018-04",
+                "2018-04"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "review_count": {
+                "0-3天": 416.0,
+                "3-7天": 1686.0,
+                "7-14天": 2873.0,
+                "14天以上": 1788.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "negative_count"
+            ],
+            "periods": [
+              [
+                "2018-04",
+                "2018-04"
+              ]
+            ],
+            "grain": "period",
+            "state": null,
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "negative_count": {
+                "0-3天": 30.0,
+                "3-7天": 128.0,
+                "7-14天": 273.0,
+                "14天以上": 366.0
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "base_rate_pct": 21.18522759805325,
+          "current_rate_pct": 11.784710927103356,
+          "delta_pp": -9.400516670949893,
+          "within_pp": -5.473854224811231,
+          "structure_pp": -3.9266624461386606
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A11",
+    "kind": "analysis_delivery_decomposition",
+    "turns": [
+      {
+        "question": "2017-11与2017-12，SP州客户有效已送达且配送时间非负订单的有效评价差评率变化，按[0,3]、(3,7]、(7,14]、大于14天分组，以评价记录数加权，做对称中点分解。请给两期条件差评率、净变化、组内效应和结构效应（百分点），不要作因果解释。",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "仅限指定已送达子总体；评价记录数权重；对称中点；总效应=组内+结构；非因果。",
+        "analysis_type": "delivery_decomposition",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "review_count"
+            ],
+            "periods": [
+              [
+                "2017-11",
+                "2017-11"
+              ]
+            ],
+            "grain": "period",
+            "state": "SP",
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "review_count": {
+                "0-3天": 158.0,
+                "3-7天": 806.0,
+                "7-14天": 1350.0,
+                "14天以上": 592.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "negative_count"
+            ],
+            "periods": [
+              [
+                "2017-11",
+                "2017-11"
+              ]
+            ],
+            "grain": "period",
+            "state": "SP",
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "negative_count": {
+                "0-3天": 17.0,
+                "3-7天": 65.0,
+                "7-14天": 127.0,
+                "14天以上": 142.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "review_count"
+            ],
+            "periods": [
+              [
+                "2017-12",
+                "2017-12"
+              ]
+            ],
+            "grain": "period",
+            "state": "SP",
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "review_count": {
+                "0-3天": 177.0,
+                "3-7天": 650.0,
+                "7-14天": 965.0,
+                "14天以上": 496.0
+              }
+            }
+          },
+          {
+            "question": "",
+            "metrics": [
+              "negative_count"
+            ],
+            "periods": [
+              [
+                "2017-12",
+                "2017-12"
+              ]
+            ],
+            "grain": "period",
+            "state": "SP",
+            "dimension": "group_name",
+            "custom": "delivery",
+            "expected": {
+              "negative_count": {
+                "0-3天": 8.0,
+                "3-7天": 53.0,
+                "7-14天": 70.0,
+                "14天以上": 104.0
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "base_rate_pct": 12.078458362009636,
+          "current_rate_pct": 10.270979020979022,
+          "delta_pp": -1.8074793410306143,
+          "within_pp": -1.9749503672248785,
+          "structure_pp": 0.16747102619426463
+        },
+        "expected": {}
+      }
+    ]
+  },
+  {
+    "id": "A12",
+    "kind": "analysis_combined",
+    "turns": [
+      {
+        "question": "2018年1至4月逐月商品销售额是多少？哪月最高、其金额及占四个月销售额合计的比例是多少？",
+        "metrics": [],
+        "periods": [],
+        "grain": "period",
+        "state": null,
+        "dimension": null,
+        "criteria": "逐月金额、最高月份及金额、四月合计分母和最高月占比均需回答。",
+        "analysis_type": "combined",
+        "reference_tables": [
+          {
+            "question": "",
+            "metrics": [
+              "sales_amount"
+            ],
+            "periods": [
+              [
+                "2018-01",
+                "2018-04"
+              ]
+            ],
+            "grain": "month",
+            "state": null,
+            "dimension": null,
+            "expected": {
+              "sales_amount": {
+                "2018-01": 924645.0,
+                "2018-02": 826437.13,
+                "2018-03": 953356.25,
+                "2018-04": 973534.0900000001
+              }
+            }
+          }
+        ],
+        "analysis_expected": {
+          "values": {
+            "2018-01": 924645.0,
+            "2018-02": 826437.13,
+            "2018-03": 953356.25,
+            "2018-04": 973534.0900000001
+          },
+          "highest_month": "2018-04",
+          "highest_value": 973534.0900000001,
+          "share_pct": 26.469314219744554,
+          "total": 3677972.47
+        },
+        "expected": {}
+      }
+    ]
+  }
+]

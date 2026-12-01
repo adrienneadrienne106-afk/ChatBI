@@ -1,0 +1,85 @@
+{
+  "orders": {
+    "label_zh": "订单主表",
+    "grain": "每行一笔订单",
+    "row_count_reference": 99441,
+    "description": "订单状态与生命周期时间",
+    "default_time_field": "order_purchase_timestamp",
+    "primary_key": [
+      "order_id"
+    ]
+  },
+  "customers": {
+    "label_zh": "订单关联客户表",
+    "grain": "每行一个 customer_id（本数据中与订单一一对应）",
+    "row_count_reference": 99441,
+    "description": "客户标识与订单关联地点；独立消费者按 customer_unique_id 识别",
+    "primary_key": [
+      "customer_id"
+    ]
+  },
+  "order_items": {
+    "label_zh": "订单商品明细表",
+    "grain": "每行一个订单商品明细 (order_id, order_item_id)",
+    "row_count_reference": 112650,
+    "description": "商品、商家、商品金额、运费",
+    "primary_key": [
+      "order_id",
+      "order_item_id"
+    ]
+  },
+  "order_payments": {
+    "label_zh": "支付明细表",
+    "grain": "每行一条订单支付记录 (order_id, payment_sequential)",
+    "row_count_reference": 103886,
+    "description": "支付方式、金额和分期",
+    "primary_key": [
+      "order_id",
+      "payment_sequential"
+    ]
+  },
+  "order_reviews": {
+    "label_zh": "订单评价关联表",
+    "grain": "每行一个评价与订单的关联 (review_id, order_id)",
+    "row_count_reference": 99224,
+    "description": "评分、评价文本及相关时间；review_id 并非单独唯一",
+    "primary_key": [
+      "review_id",
+      "order_id"
+    ]
+  },
+  "products": {
+    "label_zh": "商品表",
+    "grain": "每行一个商品",
+    "row_count_reference": 32951,
+    "description": "商品品类和商品属性",
+    "primary_key": [
+      "product_id"
+    ]
+  },
+  "sellers": {
+    "label_zh": "商家表",
+    "grain": "每行一个商家",
+    "row_count_reference": 3095,
+    "description": "商家标识和地点",
+    "primary_key": [
+      "seller_id"
+    ]
+  },
+  "category_translation": {
+    "label_zh": "品类翻译表",
+    "grain": "每行一个葡萄牙语品类",
+    "row_count_reference": 71,
+    "description": "葡萄牙语品类至英语名称的映射",
+    "primary_key": [
+      "product_category_name"
+    ]
+  },
+  "geolocation": {
+    "label_zh": "地理位置表",
+    "grain": "每行一条地理位置记录，邮编前缀非唯一",
+    "row_count_reference": 1000163,
+    "description": "邮编前缀、经纬度、城市和州；不能直接作为唯一邮编维表",
+    "primary_key": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "V6.0.5 previously successful user export chatbi_96a9edfc.json; replay only, not newly queried",
+  "evidence": [
+    {
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, ROUND(AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0), 2) AS average_fulfillment_days FROM orders AS o WHERE o.order_status = 'delivered' AND NOT o.order_purchase_timestamp IS NULL AND NOT o.order_delivered_customer_date IS NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_purchase_timestamp >= '2018-05-01 00:00:00' AND o.order_purchase_timestamp < '2018-07-01 00:00:00' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') ORDER BY month LIMIT 101",
+      "rows": [
+        [
+          "2018-05",
+          "11.42"
+        ],
+        [
+          "2018-06",
+          "9.24"
+        ]
+      ],
+      "columns": [
+        "month",
+        "average_fulfillment_days"
+      ],
+      "numeric": [
+        "average_fulfillment_days"
+      ],
+      "interpretation": "按订单下单时间（orders.order_purchase_timestamp）限定2018年5月和6月，按月度汇总。平均履约时长口径：仅纳入订单状态为已送达、下单时间与客户送达时间均非空且送达时间不早于下单时间的订单，计算订单下单至送达的秒数差除以86400后取平均（单位：天，保留两位小数）。仅返回月度原值，不计算跨期差值。差评率因不在本次标准指标范围内，未包含在本查询中，需单独查询。"
+    },
+    {
+      "sql": "WITH review_agg AS (SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS review_record_count, SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) AS negative_review_count FROM orders AS o JOIN order_reviews AS r ON o.order_id = r.order_id WHERE r.review_score BETWEEN 1 AND 5 AND o.order_purchase_timestamp >= '2018-05-01 00:00:00' AND o.order_purchase_timestamp < '2018-07-01 00:00:00' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')) SELECT month, ROUND(100.0 * negative_review_count / NULLIF(review_record_count, 0), 2) AS negative_review_rate, review_record_count AS review_record_count, negative_review_count AS negative_review_count FROM review_agg ORDER BY month LIMIT 101",
+      "rows": [
+        [
+          "2018-05",
+          "11.93",
+          6848,
+          "817"
+        ],
+        [
+          "2018-06",
+          "10.77",
+          6147,
+          "662"
+        ]
+      ],
+      "columns": [
+        "month",
+        "negative_review_rate",
+        "review_record_count",
+        "negative_review_count"
+      ],
+      "numeric": [
+        "negative_review_rate",
+        "review_record_count",
+        "negative_review_count"
+      ],
+      "interpretation": "口径：差评率 = 有效评价关联记录中评分1-2分的记录数 / 评分1-5分的记录数 × 100（%），全部订单状态；按订单下单时间过滤2018-05-01至2018-06-30（含6月整月，边界月数据可能不完整）；粒度：评价-订单关联，按自然月汇总。仅返回月度聚合值，不含实体ID或评论正文。平均履约时长不在本次标准指标契约内，需由独立查询完成。"
+    }
+  ],
+  "rejected_sql": "WITH months AS (SELECT '2018-05' AS month UNION ALL SELECT '2018-06' AS month), fulfillment AS (SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')), reviews AS (SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate, COUNT(*) AS review_record_count FROM orders o JOIN order_reviews r ON o.order_id = r.order_id WHERE o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5 GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')) SELECT m.month, ROUND(f.average_fulfillment_days, 2) AS average_fulfillment_days, ROUND(r.negative_review_rate, 2) AS negative_review_rate FROM months m LEFT JOIN fulfillment f ON m.month = f.month LEFT JOIN reviews r ON m.month = r.month ORDER BY m.month"
+}

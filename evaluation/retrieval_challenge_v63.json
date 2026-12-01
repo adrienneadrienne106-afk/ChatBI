@@ -1,0 +1,552 @@
+[
+  {
+    "id": "E01",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度总订单量是多少？",
+    "gold": [
+      "total_orders"
+    ]
+  },
+  {
+    "id": "E02",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度已送达订单量是多少？",
+    "gold": [
+      "delivered_orders"
+    ]
+  },
+  {
+    "id": "E03",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度商品销售额是多少？",
+    "gold": [
+      "sales_amount"
+    ]
+  },
+  {
+    "id": "E04",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度支付金额是多少？",
+    "gold": [
+      "payment_amount"
+    ]
+  },
+  {
+    "id": "E05",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度客单价是多少？",
+    "gold": [
+      "average_order_value"
+    ]
+  },
+  {
+    "id": "E06",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度件单价是多少？",
+    "gold": [
+      "average_item_price"
+    ]
+  },
+  {
+    "id": "E07",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度下单用户数是多少？",
+    "gold": [
+      "ordering_users"
+    ]
+  },
+  {
+    "id": "E08",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度购买用户数是多少？",
+    "gold": [
+      "purchasing_users"
+    ]
+  },
+  {
+    "id": "E09",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度复购用户数是多少？",
+    "gold": [
+      "repeat_users"
+    ]
+  },
+  {
+    "id": "E10",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度复购率是多少？",
+    "gold": [
+      "repeat_rate"
+    ]
+  },
+  {
+    "id": "E11",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度人均消费金额是多少？",
+    "gold": [
+      "spend_per_user"
+    ]
+  },
+  {
+    "id": "E12",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度商品销量是多少？",
+    "gold": [
+      "items_sold"
+    ]
+  },
+  {
+    "id": "E13",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度成交商品数是多少？",
+    "gold": [
+      "sold_products"
+    ]
+  },
+  {
+    "id": "E14",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度品类销售额占比是多少？",
+    "gold": [
+      "category_sales_share"
+    ]
+  },
+  {
+    "id": "E15",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度活跃商家数是多少？",
+    "gold": [
+      "active_sellers"
+    ]
+  },
+  {
+    "id": "E16",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度商家销售额是多少？",
+    "gold": [
+      "seller_sales"
+    ]
+  },
+  {
+    "id": "E17",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度商家订单量是多少？",
+    "gold": [
+      "seller_orders"
+    ]
+  },
+  {
+    "id": "E18",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度订单送达率是多少？",
+    "gold": [
+      "delivery_rate"
+    ]
+  },
+  {
+    "id": "E19",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度订单取消率是多少？",
+    "gold": [
+      "cancellation_rate"
+    ]
+  },
+  {
+    "id": "E20",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度无法履约率是多少？",
+    "gold": [
+      "unavailable_rate"
+    ]
+  },
+  {
+    "id": "E21",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度平均履约时长是多少？",
+    "gold": [
+      "average_fulfillment_days"
+    ]
+  },
+  {
+    "id": "E22",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度配送超时率是多少？",
+    "gold": [
+      "late_delivery_rate"
+    ]
+  },
+  {
+    "id": "E23",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度评价平均分是多少？",
+    "gold": [
+      "average_review_score"
+    ]
+  },
+  {
+    "id": "E24",
+    "kind": "explicit",
+    "split": "holdout",
+    "question": "2018年第二季度差评率是多少？",
+    "gold": [
+      "negative_review_rate"
+    ]
+  },
+  {
+    "id": "E25",
+    "kind": "explicit",
+    "split": "dev",
+    "question": "2018年第二季度订单评价覆盖率是多少？",
+    "gold": [
+      "review_coverage"
+    ]
+  },
+  {
+    "id": "P01",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "所有状态加起来一共下了多少单？",
+    "gold": [
+      "total_orders"
+    ]
+  },
+  {
+    "id": "P02",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "最终成功交到买家手中的单子有几笔？",
+    "gold": [
+      "delivered_orders"
+    ]
+  },
+  {
+    "id": "P03",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "货物本身卖了多少钱，不把运费算进去？",
+    "gold": [
+      "sales_amount"
+    ]
+  },
+  {
+    "id": "P04",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "顾客实际付出去的钱加总是多少？",
+    "gold": [
+      "payment_amount"
+    ]
+  },
+  {
+    "id": "P05",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "每张有货品的成功订单平均花了多少钱？",
+    "gold": [
+      "average_order_value"
+    ]
+  },
+  {
+    "id": "P06",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "每一件卖出去的货平均值多少钱？",
+    "gold": [
+      "average_item_price"
+    ]
+  },
+  {
+    "id": "P07",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "不论最后成功与否，有多少不同的人下过单？",
+    "gold": [
+      "ordering_users"
+    ]
+  },
+  {
+    "id": "P08",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "有多少不同的消费者实际买到货了？",
+    "gold": [
+      "purchasing_users"
+    ]
+  },
+  {
+    "id": "P09",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "有几个人在这个期间成功买过至少两次？",
+    "gold": [
+      "repeat_users"
+    ]
+  },
+  {
+    "id": "P10",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "实际买过货的人中再次成功下单的人占多少？",
+    "gold": [
+      "repeat_rate"
+    ]
+  },
+  {
+    "id": "P11",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "每个实际购买且有商品明细的消费者平均花多少钱？",
+    "gold": [
+      "spend_per_user"
+    ]
+  },
+  {
+    "id": "P12",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "成功交付的货品一共多少件？",
+    "gold": [
+      "items_sold"
+    ]
+  },
+  {
+    "id": "P13",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "卖出去的货里不同的款式ID有多少种？",
+    "gold": [
+      "sold_products"
+    ]
+  },
+  {
+    "id": "P14",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "不同商品分类分别贡献了货品收入的多少比例？",
+    "gold": [
+      "category_sales_share"
+    ]
+  },
+  {
+    "id": "P15",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "有多少店家真正卖出了货？",
+    "gold": [
+      "active_sellers"
+    ]
+  },
+  {
+    "id": "P16",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "各家店分别卖出了多少钱的货？",
+    "gold": [
+      "seller_sales"
+    ]
+  },
+  {
+    "id": "P17",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "每家店参与的成功交易有几笔？",
+    "gold": [
+      "seller_orders"
+    ]
+  },
+  {
+    "id": "P18",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "所有下单中最终收到货的有多大比例？",
+    "gold": [
+      "delivery_rate"
+    ]
+  },
+  {
+    "id": "P19",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "被撤销的交易占全部下单的百分之几？",
+    "gold": [
+      "cancellation_rate"
+    ]
+  },
+  {
+    "id": "P20",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "因不可用而无法完成的单子占几成？",
+    "gold": [
+      "unavailable_rate"
+    ]
+  },
+  {
+    "id": "P21",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "从买家下单到收到货平均经过几天？",
+    "gold": [
+      "average_fulfillment_days"
+    ]
+  },
+  {
+    "id": "P22",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "实际到货比预定日期晚的单子占几成？",
+    "gold": [
+      "late_delivery_rate"
+    ]
+  },
+  {
+    "id": "P23",
+    "kind": "paraphrase",
+    "split": "holdout",
+    "question": "顾客给出的有效星级平均是几分？",
+    "gold": [
+      "average_review_score"
+    ]
+  },
+  {
+    "id": "P24",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "有效打分里一星和二星加起来占多少？",
+    "gold": [
+      "negative_review_rate"
+    ]
+  },
+  {
+    "id": "P25",
+    "kind": "paraphrase",
+    "split": "dev",
+    "question": "有多少比例的订单至少被打过一次有效分？",
+    "gold": [
+      "review_coverage"
+    ]
+  },
+  {
+    "id": "M01",
+    "kind": "multi",
+    "split": "holdout",
+    "question": "比较2018年两个季度的销售额与客单价",
+    "gold": [
+      "sales_amount",
+      "average_order_value"
+    ]
+  },
+  {
+    "id": "M02",
+    "kind": "multi",
+    "split": "dev",
+    "question": "总订单量和已送达订单量分别是多少？",
+    "gold": [
+      "total_orders",
+      "delivered_orders"
+    ]
+  },
+  {
+    "id": "M03",
+    "kind": "multi",
+    "split": "dev",
+    "question": "复购率和人均消费的变化",
+    "gold": [
+      "repeat_rate",
+      "spend_per_user"
+    ]
+  },
+  {
+    "id": "M04",
+    "kind": "multi",
+    "split": "holdout",
+    "question": "差评率与平均履约时长之间的关系",
+    "gold": [
+      "negative_review_rate",
+      "average_fulfillment_days"
+    ]
+  },
+  {
+    "id": "M05",
+    "kind": "multi",
+    "split": "dev",
+    "question": "2018年各月支付金额与商品销售额对照",
+    "gold": [
+      "payment_amount",
+      "sales_amount"
+    ]
+  },
+  {
+    "id": "M06",
+    "kind": "multi",
+    "split": "dev",
+    "question": "活跃商家数量与商家销售额",
+    "gold": [
+      "active_sellers",
+      "seller_sales"
+    ]
+  },
+  {
+    "id": "M07",
+    "kind": "multi",
+    "split": "holdout",
+    "question": "送达率和取消率分别是多少",
+    "gold": [
+      "delivery_rate",
+      "cancellation_rate"
+    ]
+  },
+  {
+    "id": "M08",
+    "kind": "multi",
+    "split": "dev",
+    "question": "商品销量与成交商品种类",
+    "gold": [
+      "items_sold",
+      "sold_products"
+    ]
+  },
+  {
+    "id": "M09",
+    "kind": "multi",
+    "split": "dev",
+    "question": "看有多少不同的人下过单、又有多少人真的收到过货",
+    "gold": [
+      "ordering_users",
+      "purchasing_users"
+    ]
+  },
+  {
+    "id": "M10",
+    "kind": "multi",
+    "split": "holdout",
+    "question": "有效评价里低分占比和打分覆盖订单的程度",
+    "gold": [
+      "negative_review_rate",
+      "review_coverage"
+    ]
+  }
+]

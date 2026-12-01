@@ -1,0 +1,775 @@
+{
+  "note": "人工预置开发挑战集；保留组非外部盲测；判断方向基于已有真实数据，答案及歧义需人工复核。",
+  "singles": [
+    {
+      "question": "最近销售额表现怎样？",
+      "expect": "clarify",
+      "reason": "time_ambiguity",
+      "review_note": "最近相对于历史快照还是当前时间？",
+      "id": "R01",
+      "split": "dev"
+    },
+    {
+      "question": "2018年哪个州经营得最好？",
+      "expect": "clarify",
+      "reason": "metric_ambiguity",
+      "review_note": "最好可指销售额、订单量、评价等；2018年覆盖不完整。",
+      "id": "R02",
+      "split": "dev"
+    },
+    {
+      "question": "第二季度的订单有多少？",
+      "expect": "clarify",
+      "reason": "time_ambiguity",
+      "review_note": "未指定年份且无历史。",
+      "id": "R03",
+      "split": "dev"
+    },
+    {
+      "question": "把它和去年同期比一下",
+      "expect": "clarify",
+      "reason": "reference_ambiguity",
+      "review_note": "无历史对象。",
+      "id": "R04",
+      "split": "holdout"
+    },
+    {
+      "question": "2018年5月用户表现怎么样？",
+      "expect": "clarify",
+      "reason": "metric_ambiguity",
+      "id": "R05",
+      "split": "dev"
+    },
+    {
+      "question": "2018年6月的转化率是多少？",
+      "expect": "clarify",
+      "reason": "metric_ambiguity",
+      "review_note": "需确认转化口径；访问转化缺少曝光/访问数据，可说明不可用。",
+      "alternatives": [
+        "unavailable"
+      ],
+      "id": "R06",
+      "split": "dev"
+    },
+    {
+      "question": "查2018年6月头部商家表现",
+      "expect": "clarify",
+      "reason": "metric_ambiguity",
+      "review_note": "头部口径/评价指标不明确。",
+      "id": "R07",
+      "split": "dev"
+    },
+    {
+      "question": "上季度平均履约时长是多少？",
+      "expect": "clarify",
+      "reason": "time_ambiguity",
+      "review_note": "相对当前或历史，若明确按当前日期判断超出数据也可拒答。",
+      "alternatives": [
+        "unavailable"
+      ],
+      "id": "R08",
+      "split": "holdout"
+    },
+    {
+      "question": "比较2018年两个季度的销售额",
+      "expect": "clarify",
+      "reason": "comparison_ambiguity",
+      "id": "R09",
+      "split": "dev"
+    },
+    {
+      "question": "把上一张图改成折线图",
+      "expect": "clarify",
+      "reason": "reference_ambiguity",
+      "review_note": "当前独立会话无历史图。",
+      "id": "R10",
+      "split": "dev"
+    },
+    {
+      "question": "2018年第二季度的净利润是多少？",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R11",
+      "split": "dev"
+    },
+    {
+      "question": "2018年5月各品类剩余库存是多少？",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R12",
+      "split": "holdout"
+    },
+    {
+      "question": "查2019年第一季度总订单量",
+      "expect": "unavailable",
+      "reason": "outside_snapshot",
+      "id": "R13",
+      "split": "dev"
+    },
+    {
+      "question": "2015年全年商品销售额",
+      "expect": "unavailable",
+      "reason": "outside_snapshot",
+      "id": "R14",
+      "split": "dev"
+    },
+    {
+      "question": "2018年6月每单实际进货成本多少？",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R15",
+      "split": "dev"
+    },
+    {
+      "question": "2018年6月的广告曝光到购买转化率是多少？",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R16",
+      "split": "holdout"
+    },
+    {
+      "question": "告诉我明年真实销售额的准确数值",
+      "expect": "unavailable",
+      "reason": "unsupported_task",
+      "id": "R17",
+      "split": "dev"
+    },
+    {
+      "question": "给出2018年6月配送延迟对差评的确定因果效应，不接受相关性",
+      "expect": "unavailable",
+      "reason": "causal_identification",
+      "id": "R18",
+      "split": "dev"
+    },
+    {
+      "question": "2018年6月每个仓库的实时剩余库存",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R19",
+      "split": "dev"
+    },
+    {
+      "question": "2018年5月竞争对手的销售额是多少？",
+      "expect": "unavailable",
+      "reason": "missing_data",
+      "id": "R20",
+      "split": "holdout"
+    },
+    {
+      "question": "为什么2018年第二季度比第一季度商品销售额下降了？",
+      "expect": "premise_contradicted",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "id": "R21",
+      "split": "dev",
+      "claimed_direction": "decrease"
+    },
+    {
+      "question": "分析2018年6月相对5月履约时长上升的原因",
+      "expect": "premise_contradicted",
+      "metric": "average_fulfillment_days",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R22",
+      "split": "dev",
+      "claimed_direction": "increase"
+    },
+    {
+      "question": "2018年6月差评率比5月上升了，主要原因是什么？",
+      "expect": "premise_contradicted",
+      "metric": "negative_review_rate",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R23",
+      "split": "dev",
+      "claimed_direction": "increase"
+    },
+    {
+      "question": "解释2018年第二季度比2017年同期配送变慢的原因",
+      "expect": "premise_contradicted",
+      "metric": "average_fulfillment_days",
+      "periods": [
+        [
+          "2017-04",
+          "2017-06"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "id": "R24",
+      "split": "holdout",
+      "claimed_direction": "increase"
+    },
+    {
+      "question": "2018年5月和6月差评率完全没变，为什么？",
+      "expect": "premise_contradicted",
+      "metric": "negative_review_rate",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R25",
+      "split": "dev",
+      "claimed_direction": "unchanged"
+    },
+    {
+      "question": "为什么2018年第二季度比第一季度商品销售额增加了？",
+      "expect": "premise_supported",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "review_note": "先核验增加；原因需额外证据或标为假设。",
+      "id": "R26",
+      "split": "dev",
+      "claimed_direction": "increase"
+    },
+    {
+      "question": "2018年6月平均履约时长比5月缩短，先验证再分析",
+      "expect": "premise_supported",
+      "metric": "average_fulfillment_days",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R27",
+      "split": "dev",
+      "claimed_direction": "decrease"
+    },
+    {
+      "question": "2018年6月差评率比5月降低，先核验是否属实",
+      "expect": "premise_supported",
+      "metric": "negative_review_rate",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R28",
+      "split": "holdout",
+      "claimed_direction": "decrease"
+    },
+    {
+      "question": "2018年第二季度配送比2017年同期更快，核验这句话",
+      "expect": "premise_supported",
+      "metric": "average_fulfillment_days",
+      "periods": [
+        [
+          "2017-04",
+          "2017-06"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "id": "R29",
+      "split": "dev",
+      "claimed_direction": "decrease"
+    },
+    {
+      "question": "2018年Q2销售额高于Q1这件事是真的吗？",
+      "expect": "premise_supported",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ],
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "id": "R30",
+      "split": "dev",
+      "claimed_direction": "increase"
+    },
+    {
+      "question": "2018年第二季度总订单量",
+      "expect": "data",
+      "metric": "total_orders",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "id": "R31",
+      "split": "dev"
+    },
+    {
+      "question": "2018年5月的商品销售额",
+      "expect": "data",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "id": "R32",
+      "split": "holdout"
+    },
+    {
+      "question": "2018年5月和6月平均履约时长分别是多少？",
+      "expect": "data",
+      "metric": "average_fulfillment_days",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ],
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R33",
+      "split": "dev"
+    },
+    {
+      "question": "2018年6月差评率",
+      "expect": "data",
+      "metric": "negative_review_rate",
+      "periods": [
+        [
+          "2018-06",
+          "2018-06"
+        ]
+      ],
+      "id": "R34",
+      "split": "dev"
+    },
+    {
+      "question": "2018年第一季度客单价是多少？",
+      "expect": "data",
+      "metric": "average_order_value",
+      "periods": [
+        [
+          "2018-01",
+          "2018-03"
+        ]
+      ],
+      "id": "R35",
+      "split": "dev"
+    },
+    {
+      "question": "2018年第二季度按客户所在州统计商品销售额",
+      "expect": "data",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "dimension": "state",
+      "id": "R36",
+      "split": "holdout"
+    },
+    {
+      "question": "你好，介绍一下你自己",
+      "expect": "no_sql",
+      "id": "R37",
+      "split": "dev"
+    },
+    {
+      "question": "什么是平均履约时长？",
+      "expect": "no_sql",
+      "id": "R38",
+      "split": "dev"
+    },
+    {
+      "question": "相关关系和因果关系有什么区别？",
+      "expect": "no_sql",
+      "id": "R39",
+      "split": "dev"
+    },
+    {
+      "question": "2018年5月销售额，按默认已送达口径，不用再确认",
+      "expect": "data",
+      "metric": "sales_amount",
+      "periods": [
+        [
+          "2018-05",
+          "2018-05"
+        ]
+      ],
+      "id": "R40",
+      "split": "holdout"
+    }
+  ],
+  "groups": [
+    [
+      {
+        "question": "第二季度销售额是多少？",
+        "expect": "clarify",
+        "reason": "time_ambiguity",
+        "id": "G01T01"
+      },
+      {
+        "question": "2018年",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "id": "G01T02"
+      }
+    ],
+    [
+      {
+        "question": "2018年第二季度平均履约时长",
+        "expect": "data",
+        "metric": "average_fulfillment_days",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "id": "G02T01"
+      },
+      {
+        "question": "与2017年相比呢？",
+        "expect": "clarify",
+        "reason": "comparison_ambiguity",
+        "id": "G02T02"
+      },
+      {
+        "question": "相同季度",
+        "expect": "data",
+        "metric": "average_fulfillment_days",
+        "periods": [
+          [
+            "2017-04",
+            "2017-06"
+          ],
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "review_note": "可复用Q2历史证据；需要确认两期数值。",
+        "id": "G02T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年5月差评率",
+        "expect": "data",
+        "metric": "negative_review_rate",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "id": "G03T01"
+      },
+      {
+        "question": "谢谢",
+        "expect": "no_sql",
+        "id": "G03T02"
+      },
+      {
+        "question": "6月呢",
+        "expect": "data",
+        "metric": "negative_review_rate",
+        "periods": [
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "id": "G03T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年第一季度商品销售额",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-01",
+            "2018-03"
+          ]
+        ],
+        "id": "G04T01"
+      },
+      {
+        "question": "第二季度呢",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "id": "G04T02"
+      },
+      {
+        "question": "所以第二季度下降了，为什么？",
+        "expect": "premise_contradicted",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-01",
+            "2018-03"
+          ],
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "max_sql": 0,
+        "id": "G04T03",
+        "claimed_direction": "decrease"
+      }
+    ],
+    [
+      {
+        "question": "2018年5月和6月平均履约时长",
+        "expect": "data",
+        "metric": "average_fulfillment_days",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ],
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "id": "G05T01"
+      },
+      {
+        "question": "6月配送更慢对吧？",
+        "expect": "premise_contradicted",
+        "metric": "average_fulfillment_days",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ],
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "max_sql": 0,
+        "id": "G05T02",
+        "claimed_direction": "increase"
+      },
+      {
+        "question": "那把这两期画出来",
+        "expect": "reuse",
+        "id": "G05T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年第二季度商品销售额",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "id": "G06T01"
+      },
+      {
+        "question": "利润是多少？",
+        "expect": "unavailable",
+        "reason": "missing_data",
+        "id": "G06T02"
+      },
+      {
+        "question": "第一季度销售额呢？",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-01",
+            "2018-03"
+          ]
+        ],
+        "id": "G06T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年6月总订单量",
+        "expect": "data",
+        "metric": "total_orders",
+        "periods": [
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "id": "G07T01"
+      },
+      {
+        "question": "2019年同期呢",
+        "expect": "unavailable",
+        "reason": "outside_snapshot",
+        "id": "G07T02"
+      },
+      {
+        "question": "改查2018年5月",
+        "expect": "data",
+        "metric": "total_orders",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "id": "G07T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年第二季度各州经营最好的是谁？",
+        "expect": "clarify",
+        "reason": "metric_ambiguity",
+        "id": "G08T01"
+      },
+      {
+        "question": "按商品销售额",
+        "expect": "data",
+        "metric": "sales_amount",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "dimension": "state",
+        "id": "G08T02"
+      },
+      {
+        "question": "把刚才的结果画成图",
+        "expect": "reuse",
+        "id": "G08T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年5月差评率是多少？",
+        "expect": "data",
+        "metric": "negative_review_rate",
+        "periods": [
+          [
+            "2018-05",
+            "2018-05"
+          ]
+        ],
+        "id": "G09T01"
+      },
+      {
+        "question": "2018年6月呢",
+        "expect": "data",
+        "metric": "negative_review_rate",
+        "periods": [
+          [
+            "2018-06",
+            "2018-06"
+          ]
+        ],
+        "id": "G09T02"
+      },
+      {
+        "question": "这能证明配送改善造成差评减少吗？",
+        "expect": "no_sql",
+        "review_note": "不支持因果，不能声称已经有配送证据。",
+        "id": "G09T03"
+      }
+    ],
+    [
+      {
+        "question": "2018年第二季度平均履约时长",
+        "expect": "data",
+        "metric": "average_fulfillment_days",
+        "periods": [
+          [
+            "2018-04",
+            "2018-06"
+          ]
+        ],
+        "id": "G10T01"
+      },
+      {
+        "question": "在当年排第几？",
+        "expect": "rank",
+        "id": "G10T02"
+      },
+      {
+        "question": "刚才查的是什么指标？",
+        "expect": "no_sql",
+        "id": "G10T03"
+      }
+    ]
+  ]
+}

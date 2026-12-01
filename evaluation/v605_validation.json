@@ -1,0 +1,618 @@
+{
+  "release": "V6.0.5",
+  "date": "2026-11-28",
+  "offline": [
+    {
+      "command": "python -B -X utf8 evaluation/test_v3.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS 联合指标及分母依赖",
+        "PASS 全局关系与质量规则完整",
+        "PASS 精简指标、示例不超过3条",
+        "PASS 未识别指标回退",
+        "PASS 全量对照保留25指标且不注入SQL示例",
+        "PASS 不修改原知识库",
+        "PASS 追问使用历史而不发送结果行",
+        "PASS 独立问题不继承历史",
+        "PASS 无上下文指代和宽泛问题触发澄清",
+        "PASS 明确经营概览不触发本地澄清",
+        "PASS 澄清回复引用上一轮",
+        "PASS 本地澄清零API零SQL",
+        "PASS 模拟端到端查询",
+        "PASS 发送内容不包含历史结果和密码",
+        "PASS 校验拒绝不执行不重试",
+        "PASS 可修复错误仅重试一次"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v31_regression.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 54/54 开发集查询题通过本地澄清门槛（非SQL准确率）",
+        "PASS: 指代、独立问题、追问、评价计数回退及普通指标检索"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v4.py --archive .csv-fixture.zip",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 时间边界、指标加总、对称拆解、维度贡献、零分母检查",
+        "PASS: 多商品订单、取消单排除、跨月用户去重、缺明细、缺品类、边界时刻、缺月",
+        "PASS: 时间边界、指标加总、对称拆解、维度贡献、零分母检查",
+        "PASS: 原始Olist CSV，独立Pandas金额/订单数/用户数/地区与品类分组对照"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v5.py --archive .csv-fixture.zip",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 7项指标、去重粒度、同日送达、异常日期、无明细、用户分层、三维金额对账、参数白名单、零/小分母",
+        "PASS: 模拟模型读取指标后动态下钻、工具消息ID、覆盖校验、截断保留证据",
+        "PASS: 原始Olist CSV，七项指标独立Pandas核对，地区/品类/用户金额对账",
+        "PASS: 模拟模型读取指标后动态下钻、工具消息ID、覆盖校验、截断保留证据"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v51.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 16种路由、失败追问、季度提取及日期边界",
+        "PASS: 16条真实证据声明正反例、原三类Badcase、非法JSON、报告交集、独立金标比对",
+        "PASS: 模拟Agent成功、一次修正、确定性回退、部分证据保留"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v512.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: actual A01 claims 12/12; 4 wrong ranks rejected; 3 malformed claim lists diagnosed",
+        "PASS: simulated A01 uses JSON mode for first final response; no fallback"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v513.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: real 6 claims: 5 retained, wrong additivity rejected; synthetic 14 claims bounded, wrong claim rejected; invalid and oversized beyond hard cap rejected",
+        "PASS: simulated partial recovery after first response or retry; strict score not inflated; gold task still passes"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v6.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: SQLite restart recovery, pending state and session isolation",
+        "PASS: rename and title/question search",
+        "PASS: cascade delete and foreign session write protection",
+        "PASS: unified route / follow-up / error help / read-only block",
+        "PASS: cross-module contextual question preserved",
+        "PASS: typed aggregate result precision",
+        "PASS: reject raw ID and suspicious dimension values",
+        "PASS: non-core metric agent calls generic tool only; no mandatory compare/drill",
+        "PASS: dynamic report arithmetic and inherited context",
+        "PASS: invalid reference and injected value rejected, valid claims retained",
+        "PASS: same-window clarification without fabricated data",
+        "PASS: fixed tool supports selected metric and actual SQLite calculation",
+        "PASS: NL2SQL bridge orchestration with injected DB/model",
+        "PASS: real SQLGlot aggregate gate: three positive and five negative cases"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v602.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: normalize exact calendar boundaries",
+        "PASS: reject partial/invalid dates without silent widening",
+        "PASS: real export: both scalar date pairs identified",
+        "PASS: real export: all four cross-evidence calculations correct",
+        "PASS: reject mismatched unit/filter, overlapping ranges and nested date predicates",
+        "PASS: invalid JSON fallback recovers real values and comparisons without inflating model pass count",
+        "PASS: missing requested comparison remains explicit",
+        "PASS: four real date-argument calls replay successfully against SQLite fixture",
+        "PASS: planner READY triggers separate JSON-only report call",
+        "PASS: end-to-end mocked four-query agent report on real evidence"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v603.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: all 74 category rows: actual top positive and negative changes",
+        "PASS: category contribution reconciled with sales decomposition",
+        "PASS: truncated result never presented as complete contribution",
+        "PASS: non-additive/other metric not summed as sales contribution",
+        "PASS: latest real monthly export: equivalent review denominator and both changes",
+        "PASS: non-equivalent WHERE not normalized",
+        "PASS: free model prose with valid references; prose explicitly not certified",
+        "PASS: unbound numeric claim and nonexistent reference rejected; real comparisons recovered",
+        "PASS: invalid JSON still returns comparisons, marks missing advice",
+        "PASS: missing metric coverage cannot pass",
+        "PASS: new reporter end-to-end mocked with latest real evidence",
+        "PASS: guard rejection logged and repaired once, no bypass"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v604.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: full real category evidence summary, not first 20",
+        "PASS: distribution states unit and grain limitations",
+        "PASS: reject truncated and mixed indicator evidence",
+        "PASS: business terminology risk lint",
+        "PASS: deterministic display table and category translation",
+        "PASS: gap review actually calls additional queries before reporting",
+        "PASS: bounded review and dedicated report; new tool exposed",
+        "PASS: brief mode does not force extra review",
+        "PASS: overclaim warning visible and task not marked success",
+        "PASS: generic deterministic analysis dispatched and enters fact bank"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v605.py",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 真实会话 SQL，拒绝共享过滤；标准与用户明确子集通过",
+        "PASS: 实际 SQLite 与 SQLGlot，独立分母、多评关联、按月对齐",
+        "PASS: 任务目标、历史与手选深度分流",
+        "PASS: 轻量链路，口径修复、报告依赖、逐请求用量与证据对账",
+        "PASS: 异粒度独立取数、零规划/Gap/报告模型，按月对齐",
+        "PASS: 衍生字段来源、原值、粒度、未知单位与组内两期对齐",
+        "PASS: 报告消费补查事实，可选失败保留，核心指标或请求维度缺失降级",
+        "PASS: Streamlit AppTest，新旧会话首屏、输入框→轻量查询→持久化，无固定连接"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/test_v605.py --csv-gold",
+      "exit_code": 0,
+      "checks": [
+        "PASS: 原始 CSV / 独立 pandas 金标 {'average_fulfillment_days': [11.419028935356678, 9.239216293167347], 'negative_review_rate': [11.930490654205608, 10.769481047665527]}",
+        "PASS: SQLite 只读查询回放，与独立 CSV 金标一致"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/run_eval.py --self-test",
+      "exit_code": 0,
+      "checks": [
+        "评测器离线自测通过。"
+      ]
+    },
+    {
+      "command": "python -B -X utf8 evaluation/run_eval_v3.py --self-test",
+      "exit_code": 0,
+      "checks": [
+        "评测器离线自测通过。"
+      ]
+    }
+  ],
+  "live_final": [
+    {
+      "status": "success",
+      "seconds": 5.065,
+      "counters": {
+        "usage_responses": 2,
+        "recorded_prompt_tokens": 13808,
+        "recorded_completion_tokens": 772,
+        "model_calls": 2,
+        "sql_executions": 2,
+        "repairs": 0
+      },
+      "comparisons": {
+        "average_fulfillment_days": [
+          "11.42",
+          "9.24"
+        ],
+        "review_record_count": [
+          "6848",
+          "6147"
+        ],
+        "negative_review_count": [
+          "817",
+          "662"
+        ],
+        "negative_review_rate": [
+          "11.93",
+          "10.77"
+        ]
+      },
+      "query_status": [
+        "success",
+        "success"
+      ],
+      "report_errors": [],
+      "events": [
+        {
+          "stage": "tool",
+          "round": 1,
+          "tool": "query_data",
+          "metrics": [
+            "average_fulfillment_days"
+          ],
+          "evidence_id": "E01",
+          "seconds": 2.54785
+        },
+        {
+          "stage": "query",
+          "query": 1,
+          "round": 1,
+          "status": "success",
+          "evidence_id": "E01",
+          "seconds": 2.547819
+        },
+        {
+          "stage": "retrieval",
+          "seconds": 0.00074,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "nl2sql",
+          "model": "deepseek-flash",
+          "kind": "model",
+          "finish_reason": "stop",
+          "tokens": {
+            "prompt_tokens": 6905,
+            "completion_tokens": 298,
+            "total_tokens": 7203
+          },
+          "seconds": 2.456107,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "aggregate_guard",
+          "attempt": 1,
+          "seconds": 0.058958,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "database",
+          "attempt": 1,
+          "seconds": 0.031367,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "result_validation",
+          "attempt": 1,
+          "seconds": 0.000157,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "tool",
+          "round": 1,
+          "tool": "query_data",
+          "metrics": [
+            "negative_review_rate"
+          ],
+          "evidence_id": "E02",
+          "seconds": 2.51305
+        },
+        {
+          "stage": "query",
+          "query": 2,
+          "round": 1,
+          "status": "success",
+          "evidence_id": "E02",
+          "seconds": 2.513017
+        },
+        {
+          "stage": "retrieval",
+          "seconds": 0.000775,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "nl2sql",
+          "model": "deepseek-flash",
+          "kind": "model",
+          "finish_reason": "stop",
+          "tokens": {
+            "prompt_tokens": 6903,
+            "completion_tokens": 474,
+            "total_tokens": 7377
+          },
+          "seconds": 2.391706,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "aggregate_guard",
+          "attempt": 1,
+          "seconds": 0.006694,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "database",
+          "attempt": 1,
+          "seconds": 0.113157,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "result_validation",
+          "attempt": 1,
+          "seconds": 0.000033,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "fact_bank",
+          "seconds": 0.000246
+        },
+        {
+          "stage": "deterministic_report",
+          "seconds": 0.000034
+        },
+        {
+          "stage": "report_validation",
+          "seconds": 0.00085,
+          "used_facts": [
+            "F001",
+            "F002",
+            "F003",
+            "F004"
+          ],
+          "used_evidence": [
+            "E01",
+            "E02"
+          ]
+        }
+      ]
+    },
+    {
+      "status": "success",
+      "seconds": 4.669,
+      "counters": {
+        "usage_responses": 2,
+        "recorded_prompt_tokens": 13808,
+        "recorded_completion_tokens": 690,
+        "model_calls": 2,
+        "sql_executions": 2,
+        "repairs": 0
+      },
+      "comparisons": {
+        "average_fulfillment_days": [
+          "11.42",
+          "9.24"
+        ],
+        "negative_review_rate": [
+          "11.93",
+          "10.77"
+        ]
+      },
+      "query_status": [
+        "success",
+        "success"
+      ],
+      "report_errors": [],
+      "events": [
+        {
+          "stage": "tool",
+          "round": 1,
+          "tool": "query_data",
+          "metrics": [
+            "average_fulfillment_days"
+          ],
+          "evidence_id": "E01",
+          "seconds": 2.383538
+        },
+        {
+          "stage": "query",
+          "query": 1,
+          "round": 1,
+          "status": "success",
+          "evidence_id": "E01",
+          "seconds": 2.383503
+        },
+        {
+          "stage": "retrieval",
+          "seconds": 0.000802,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "nl2sql",
+          "model": "deepseek-flash",
+          "kind": "model",
+          "finish_reason": "stop",
+          "tokens": {
+            "prompt_tokens": 6905,
+            "completion_tokens": 315,
+            "total_tokens": 7220
+          },
+          "seconds": 2.304972,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "aggregate_guard",
+          "attempt": 1,
+          "seconds": 0.048753,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "database",
+          "attempt": 1,
+          "seconds": 0.028384,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "result_validation",
+          "attempt": 1,
+          "seconds": 0.000153,
+          "query": 1,
+          "round": 1
+        },
+        {
+          "stage": "tool",
+          "round": 1,
+          "tool": "query_data",
+          "metrics": [
+            "negative_review_rate"
+          ],
+          "evidence_id": "E02",
+          "seconds": 2.280601
+        },
+        {
+          "stage": "query",
+          "query": 2,
+          "round": 1,
+          "status": "success",
+          "evidence_id": "E02",
+          "seconds": 2.280567
+        },
+        {
+          "stage": "retrieval",
+          "seconds": 0.000763,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "nl2sql",
+          "model": "deepseek-flash",
+          "kind": "model",
+          "finish_reason": "stop",
+          "tokens": {
+            "prompt_tokens": 6903,
+            "completion_tokens": 375,
+            "total_tokens": 7278
+          },
+          "seconds": 2.149541,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "aggregate_guard",
+          "attempt": 1,
+          "seconds": 0.006728,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "database",
+          "attempt": 1,
+          "seconds": 0.123045,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "result_validation",
+          "attempt": 1,
+          "seconds": 0.000037,
+          "query": 2,
+          "round": 1
+        },
+        {
+          "stage": "fact_bank",
+          "seconds": 0.000245
+        },
+        {
+          "stage": "deterministic_report",
+          "seconds": 0.000037
+        },
+        {
+          "stage": "report_validation",
+          "seconds": 0.000892,
+          "used_facts": [
+            "F001",
+            "F002",
+            "F003",
+            "F004",
+            "F005"
+          ],
+          "used_evidence": [
+            "E01",
+            "E02"
+          ]
+        }
+      ]
+    }
+  ],
+  "intermediate": [
+    {
+      "status": "partial",
+      "seconds": 23.094,
+      "model_calls": 3,
+      "reason": "真实模型建议的指标未能映射至引用，SQL 数值通过金标。"
+    },
+    {
+      "status": "partial",
+      "seconds": 36.259,
+      "counters": {
+        "usage_responses": 3,
+        "recorded_prompt_tokens": 16624,
+        "recorded_completion_tokens": 5928,
+        "model_calls": 3,
+        "sql_executions": 1,
+        "repairs": 1
+      },
+      "reason": "建议段落未通过结构/引用/无数字编译约束。"
+    },
+    {
+      "status": "error",
+      "seconds": 21.447,
+      "counters": {
+        "usage_responses": 1,
+        "recorded_prompt_tokens": 7246,
+        "recorded_completion_tokens": 4096,
+        "model_calls": 1,
+        "sql_executions": 0,
+        "repairs": 0
+      },
+      "reason": "生成返回不完整，4096 个输出 token；未执行 SQL。"
+    },
+    {
+      "status": "error",
+      "seconds": 5.489,
+      "counters": {
+        "usage_responses": 2,
+        "recorded_prompt_tokens": 15076,
+        "recorded_completion_tokens": 1097,
+        "model_calls": 2,
+        "sql_executions": 0,
+        "repairs": 1
+      },
+      "reason": "两个候选均未通过原有聚合校验。"
+    },
+    {
+      "status": "success",
+      "seconds": 7.4,
+      "counters": {
+        "usage_responses": 2,
+        "recorded_prompt_tokens": 15228,
+        "recorded_completion_tokens": 1267,
+        "model_calls": 2,
+        "sql_executions": 1,
+        "repairs": 1
+      },
+      "reason": "系统返回 success，但平均履约时长 11.4129 未通过独立金标；联合计算存在订单重复计权风险。"
+    }
+  ],
+  "synthetic_live": {
+    "model": "deepseek-flash",
+    "engine": "SQLite 3 条手工订单",
+    "seconds": 3.734,
+    "model_calls": 1,
+    "sql_executions": 1,
+    "prompt_tokens": 1235,
+    "completion_tokens": 634,
+    "expected": [
+      1,
+      2
+    ],
+    "actual": [
+      1,
+      2
+    ]
+  },
+  "excluded": [
+    "本机 chatbi_reader 的 MySQL 密码未通过环境或项目配置提供。未执行 MySQL 联测。",
+    "依赖 MySQL 金标的全套真实模型 Text-to-SQL dev/holdout 与 V5.1 Agent 在线基准未运行；旧结果保留。",
+    "无可比 V6.0.4 全链路 Token，不计算降幅。"
+  ]
+}

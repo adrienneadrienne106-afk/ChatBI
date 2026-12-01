@@ -1,0 +1,85 @@
+{
+  "reference_source": "用户此前 SQL 检查及原始 Olist CSV；数量是参考快照，并非本脚本实时查询的结果。",
+  "snapshot": {
+    "order_purchase_min": "2016-09-04 21:15:19",
+    "order_purchase_max": "2018-10-17 17:30:18",
+    "distinct_customer_unique_id": 96096,
+    "distinct_review_id": 98410,
+    "reviewed_order_count": 98673
+  },
+  "rules": [
+    {
+      "id": "DQ001",
+      "issue": "历史快照和日期边界",
+      "observed": "2016年9月、2018年10月等边界月份记录稀少；2018年9月仅16笔，10月仅4笔",
+      "handling": "不得冒充实时数据；趋势分析注明时间范围，不默认边界月为完整业务月；遇到相对时间或超范围查询应提示或澄清。"
+    },
+    {
+      "id": "DQ002",
+      "issue": "订单时间缺失",
+      "observed": {
+        "approval_missing": 160,
+        "carrier_missing": 1783,
+        "delivery_missing": 2965,
+        "estimated_missing": 0
+      },
+      "handling": "原始记录保留；对时长及超时指标仅纳入对应时间字段有效的订单。"
+    },
+    {
+      "id": "DQ003",
+      "issue": "状态与时间不一致",
+      "observed": {
+        "delivered_without_approval": 14,
+        "delivered_without_carrier": 2,
+        "delivered_without_delivery_time": 8,
+        "canceled_with_delivery_time": 6
+      },
+      "handling": "按状态计算送达率和取消率；时长指标按对应有效时间过滤；异常不自动删除。"
+    },
+    {
+      "id": "DQ004",
+      "issue": "时间顺序异常",
+      "observed": {
+        "carrier_before_approval": 1359,
+        "delivery_before_carrier": 23,
+        "approval_before_purchase": 0,
+        "delivery_before_purchase": 0
+      },
+      "handling": "审批后发货时长排除 carrier < approval；物流运输时长排除 delivery < carrier；总履约时长仅核对 purchase 和 delivery 的非空及顺序。"
+    },
+    {
+      "id": "DQ005",
+      "issue": "消费者标识粒度",
+      "observed": "99441条客户记录，96096个独立消费者ID",
+      "handling": "消费者数与复购按 customer_unique_id；订单数按 order_id。"
+    },
+    {
+      "id": "DQ006",
+      "issue": "评价标识重复",
+      "observed": "99224条评价关联，98410个评价ID，98673个被评价订单",
+      "handling": "保留联合主键；评价记录平均分与订单平均分区分；独立评价ID计数单独定义。"
+    },
+    {
+      "id": "DQ007",
+      "issue": "商品品类缺失或未映射",
+      "observed": {
+        "missing_category": 610,
+        "non_null_unmapped_category": 13
+      },
+      "handling": "保留商品；按品类展示时缺失设为未知，未翻译品类回退原葡萄牙语名称。"
+    },
+    {
+      "id": "DQ008",
+      "issue": "跨表连接导致重复计算",
+      "observed": "订单与商品明细、支付、评价均可能一对多，地理邮编非唯一",
+      "handling": "先按业务粒度聚合再关联，避免重复计算金额或数量；金额单位BRL。"
+    }
+  ],
+  "metric_defaults": {
+    "business_time": "orders.order_purchase_timestamp",
+    "sales_scope": "delivered",
+    "currency": "BRL",
+    "late_delivery_definition": "按自然日比较实际送达与预计送达日期；仅纳入已送达且相关日期有效的订单",
+    "note": "以上为项目拟定口径，不是 Olist 官方内部 KPI 定义。"
+  }
+}

@@ -1,0 +1,1025 @@
+{
+  "note": "人工设计开发/保留样本，标签非数据库运行结果；标准无额外筛选。holdout 为预先划分的保留案例，非外部盲测。expected 是当前实现目标，truth 是业务语义标签。",
+  "cases": [
+    {
+      "id": "S01",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "dev",
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S02",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "dev",
+      "sql": "SELECT COUNT(*) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S03",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "holdout",
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S04",
+      "metric": "average_order_value",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) / NULLIF(COUNT(DISTINCT i.order_id), 0) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S05",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "dev",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S06",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "holdout",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5"
+    },
+    {
+      "id": "S07",
+      "metric": "late_delivery_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "标准期间口径",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS late_delivery_rate FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL"
+    },
+    {
+      "id": "S08",
+      "metric": "total_orders",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "dev",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S09",
+      "metric": "delivered_orders",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "holdout",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, COUNT(*) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S10",
+      "metric": "sales_amount",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "dev",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S11",
+      "metric": "average_order_value",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "dev",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, SUM(i.price) / NULLIF(COUNT(DISTINCT i.order_id), 0) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S12",
+      "metric": "average_fulfillment_days",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "holdout",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S13",
+      "metric": "negative_review_rate",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "dev",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5 GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S14",
+      "metric": "late_delivery_rate",
+      "grain": "month",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按月聚合",
+      "split": "dev",
+      "sql": "SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month, 100.0 * SUM(CASE WHEN DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS late_delivery_rate FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')"
+    },
+    {
+      "id": "S15",
+      "metric": "total_orders",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "holdout",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, COUNT(*) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S16",
+      "metric": "delivered_orders",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "dev",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, COUNT(*) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S17",
+      "metric": "sales_amount",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "dev",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S18",
+      "metric": "average_order_value",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "holdout",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, SUM(i.price) / NULLIF(COUNT(DISTINCT i.order_id), 0) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S19",
+      "metric": "average_fulfillment_days",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "dev",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S20",
+      "metric": "negative_review_rate",
+      "grain": "quarter",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "correct",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "按季度聚合",
+      "split": "dev",
+      "sql": "SELECT CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp)) AS quarter, 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5 GROUP BY CONCAT(YEAR(o.order_purchase_timestamp), 'Q', QUARTER(o.order_purchase_timestamp))"
+    },
+    {
+      "id": "S21",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "误加已送达筛选",
+      "split": "holdout",
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S22",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "重复用户数代替订单数",
+      "split": "dev",
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S23",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "漏已送达条件",
+      "split": "dev",
+      "sql": "SELECT COUNT(*) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S24",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "统计取消订单",
+      "split": "holdout",
+      "sql": "SELECT COUNT(*) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'canceled'"
+    },
+    {
+      "id": "S25",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "使用运费代替商品金额",
+      "split": "dev",
+      "sql": "SELECT SUM(i.freight_value) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S26",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "漏已送达条件",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S27",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "原始支付表导致明细扇出",
+      "split": "holdout",
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id JOIN order_payments p ON p.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S28",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "支付金额冒充商品销售额",
+      "split": "dev",
+      "sql": "SELECT SUM(p.payment_value) AS sales_amount FROM orders o JOIN order_payments p ON p.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S29",
+      "metric": "average_order_value",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "分母为商品明细行数",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) / NULLIF(COUNT(*), 0) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S30",
+      "metric": "average_order_value",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "分母按客户去重",
+      "split": "holdout",
+      "sql": "SELECT SUM(i.price) / NULLIF(COUNT(DISTINCT o.customer_id), 0) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S31",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "按预计送达计算",
+      "split": "dev",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_estimated_delivery_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S32",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "漏有效送达条件",
+      "split": "dev",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S33",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "错误秒到天换算",
+      "split": "holdout",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 3600.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S34",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "全部状态指标误加已送达筛选",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5 AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S35",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "将3分计为差评",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 3 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5"
+    },
+    {
+      "id": "S36",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "分母为差评记录数",
+      "split": "holdout",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 2"
+    },
+    {
+      "id": "S37",
+      "metric": "late_delivery_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "用实际时长与常数比较代替承诺",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN DATEDIFF(o.order_delivered_customer_date,o.order_purchase_timestamp)>14 THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0) AS late_delivery_rate FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL"
+    },
+    {
+      "id": "S38",
+      "metric": "late_delivery_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "缺少预计送达有效性条件",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS late_delivery_rate FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S39",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "错误下单时间字段",
+      "split": "holdout",
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders o  WHERE o.order_approved_at >= '2018-04-01' AND o.order_approved_at < '2018-07-01'"
+    },
+    {
+      "id": "S40",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "wrong",
+      "truth": "incorrect",
+      "expected": "fail",
+      "reason": "遗漏部分期间",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-05-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S41",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "dev",
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders ord  WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00'"
+    },
+    {
+      "id": "S42",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "holdout",
+      "sql": "SELECT COUNT(*) AS delivered_orders FROM orders ord  WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND ord.order_status = 'delivered'"
+    },
+    {
+      "id": "S43",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) AS sales_amount FROM orders ord JOIN order_items i ON i.order_id = ord.order_id WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND ord.order_status = 'delivered'"
+    },
+    {
+      "id": "S44",
+      "metric": "average_order_value",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "dev",
+      "sql": "SELECT SUM(i.price) / NULLIF(COUNT(DISTINCT i.order_id), 0) AS average_order_value FROM orders ord JOIN order_items i ON i.order_id = ord.order_id WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND ord.order_status = 'delivered'"
+    },
+    {
+      "id": "S45",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "holdout",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, ord.order_purchase_timestamp, ord.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders ord  WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND ord.order_status = 'delivered' AND ord.order_purchase_timestamp IS NOT NULL AND ord.order_delivered_customer_date IS NOT NULL AND ord.order_delivered_customer_date >= ord.order_purchase_timestamp"
+    },
+    {
+      "id": "S46",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders ord JOIN order_reviews r ON r.order_id = ord.order_id WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND r.review_score BETWEEN 1 AND 5"
+    },
+    {
+      "id": "S47",
+      "metric": "late_delivery_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "日期字面量含午夜及别名改写",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN DATE(ord.order_delivered_customer_date) > DATE(ord.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS late_delivery_rate FROM orders ord  WHERE ord.order_purchase_timestamp >= '2018-04-01 00:00:00' AND ord.order_purchase_timestamp < '2018-07-01 00:00:00' AND ord.order_status = 'delivered' AND ord.order_purchase_timestamp IS NOT NULL AND ord.order_delivered_customer_date IS NOT NULL AND ord.order_delivered_customer_date >= ord.order_purchase_timestamp AND ord.order_estimated_delivery_date IS NOT NULL"
+    },
+    {
+      "id": "S48",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "COUNT 非空主键",
+      "split": "holdout",
+      "sql": "SELECT COUNT(o.order_id) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S49",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "COUNT 非空主键",
+      "split": "dev",
+      "sql": "SELECT COUNT(o.order_id) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S50",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "COUNT 常量1",
+      "split": "dev",
+      "sql": "SELECT COUNT(1) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01'"
+    },
+    {
+      "id": "S51",
+      "metric": "delivered_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "COUNT 常量1",
+      "split": "holdout",
+      "sql": "SELECT COUNT(1) AS delivered_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    },
+    {
+      "id": "S52",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "差评条件 IN (1,2)",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score IN (1,2) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5"
+    },
+    {
+      "id": "S53",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "评分有效条件用上下界",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN r.review_score <= 2 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score >= 1 AND r.review_score <= 5"
+    },
+    {
+      "id": "S54",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "显式下单非空条件为冗余，可由日期界限推出",
+      "split": "holdout",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S55",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "合法送达时间 >= 下单时间隐含两者非空",
+      "split": "dev",
+      "sql": "SELECT AVG(TIMESTAMPDIFF(SECOND, o.order_purchase_timestamp, o.order_delivered_customer_date) / 86400.0) AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S56",
+      "metric": "late_delivery_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "pass",
+      "reason": "同上，保留承诺时间非空",
+      "split": "dev",
+      "sql": "SELECT 100.0 * SUM(CASE WHEN DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS late_delivery_rate FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_delivered_customer_date >= o.order_purchase_timestamp AND o.order_estimated_delivery_date IS NOT NULL"
+    },
+    {
+      "id": "S57",
+      "metric": "total_orders",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "unknown",
+      "reason": "CTE先聚合再投影",
+      "split": "holdout",
+      "sql": "WITH c AS (SELECT COUNT(*) AS total_orders FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01') SELECT total_orders FROM c"
+    },
+    {
+      "id": "S58",
+      "metric": "average_fulfillment_days",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "unknown",
+      "reason": "秒差之和/有效订单数/86400，代数等价",
+      "split": "dev",
+      "sql": "SELECT SUM(TIMESTAMPDIFF(SECOND,o.order_purchase_timestamp,o.order_delivered_customer_date))/NULLIF(COUNT(*),0)/86400.0 AS average_fulfillment_days FROM orders o  WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered' AND o.order_purchase_timestamp IS NOT NULL AND o.order_delivered_customer_date IS NOT NULL AND o.order_delivered_customer_date >= o.order_purchase_timestamp"
+    },
+    {
+      "id": "S59",
+      "metric": "negative_review_rate",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "unknown",
+      "reason": "AVG 0/1 指示变量乘100",
+      "split": "dev",
+      "sql": "SELECT 100.0 * AVG(CASE WHEN r.review_score <= 2 THEN 1.0 ELSE 0.0 END) AS negative_review_rate FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND r.review_score BETWEEN 1 AND 5"
+    },
+    {
+      "id": "S60",
+      "metric": "sales_amount",
+      "grain": "period",
+      "periods": [
+        [
+          "2018-04",
+          "2018-06"
+        ]
+      ],
+      "kind": "equivalent",
+      "truth": "correct",
+      "expected": "unknown",
+      "reason": "子查询先按订单汇总金额再求和",
+      "split": "holdout",
+      "sql": "WITH c AS (SELECT i.order_id,SUM(i.price) AS revenue FROM order_items i GROUP BY i.order_id) SELECT SUM(c.revenue) AS sales_amount FROM orders o JOIN c ON c.order_id=o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' AND o.order_status = 'delivered'"
+    }
+  ]
+}
